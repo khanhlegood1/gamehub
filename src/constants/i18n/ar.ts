@@ -6990,6 +6990,34 @@ const ar: Catalogue = {
         "يُفتح في {date}",
     "edu.subject.history":
         "التاريخ",
+    "chipQuiz.hubTitle":
+        "كل الاختبارات القصيرة",
+    "chipQuiz.progress":
+        "أنهيت {n} من {total} اختبارًا",
+    "chipQuiz.local":
+        "يُحفظ على هذا الجهاز فقط، دون درجات.",
+    "chipQuiz.all":
+        "الكل",
+    "chipQuiz.other":
+        "أخرى",
+    "chipQuiz.done":
+        "مكتمل",
+    "chipQuiz.questions":
+        "{n} أسئلة",
+    "chipQuiz.invite":
+        "اختبر ما تعرفه عن هذه اللعبة. يمكنك المحاولة كما تشاء.",
+    "chipQuiz.share":
+        "شارك الاختبار",
+    "chipQuiz.copied":
+        "تم نسخ الرابط",
+    "chipQuiz.next":
+        "اختبار آخر لم تحله",
+    "chipQuiz.back":
+        "كل الاختبارات",
+    "seo.chipQuizGame.title":
+        "اختبار {game}: Chip يسألك",
+    "seo.chipQuizGame.description":
+        "ثلاثة أسئلة قصيرة عن {game} على Game9K. دون درجات، وحاول كما تشاء.",
 };
 
 export default ar;

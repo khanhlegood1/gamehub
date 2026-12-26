@@ -6990,6 +6990,34 @@ const fr: Catalogue = {
         "Ouvre le {date}",
     "edu.subject.history":
         "Histoire",
+    "chipQuiz.hubTitle":
+        "Tous les quiz",
+    "chipQuiz.progress":
+        "Vous avez terminé {n} quiz sur {total}",
+    "chipQuiz.local":
+        "Enregistré sur cet appareil uniquement. Aucune note.",
+    "chipQuiz.all":
+        "Tous",
+    "chipQuiz.other":
+        "Autres",
+    "chipQuiz.done":
+        "Terminé",
+    "chipQuiz.questions":
+        "{n} questions",
+    "chipQuiz.invite":
+        "Voyez ce que vous savez de ce jeu. Essayez autant de fois que vous voulez.",
+    "chipQuiz.share":
+        "Partager ce quiz",
+    "chipQuiz.copied":
+        "Lien copié",
+    "chipQuiz.next":
+        "Un autre quiz à essayer",
+    "chipQuiz.back":
+        "Tous les quiz",
+    "seo.chipQuizGame.title":
+        "Quiz {game} : Chip vous interroge",
+    "seo.chipQuizGame.description":
+        "Trois petites questions sur {game} sur Game9K. Aucune note, essayez à volonté.",
 };
 
 export default fr;

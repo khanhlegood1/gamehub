@@ -27,7 +27,7 @@ const MAIN = `inline-flex min-h-12 items-center justify-center rounded-lg bg-col
  * "Chip đố bạn" (doc 118): the questions of one wiki page, one at a time, after the reading. No grade, no clock, nothing
  * saved or sent (rule P8): a wrong answer is crossed out and the reader picks again.
  */
-export function WikiQuiz({ questions, copy }: { questions: WikiQuestion[]; copy: WikiQuizCopy }) {
+export function WikiQuiz({ questions, copy, onDone }: { questions: WikiQuestion[]; copy: WikiQuizCopy; onDone?: () => void }) {
     /** -1: not started; questions.length: finished. */
     const [at, setAt] = useState(-1);
     const [tried, setTried] = useState<number[]>([]);
@@ -43,6 +43,7 @@ export function WikiQuiz({ questions, copy }: { questions: WikiQuestion[]; copy:
         setTried([]);
         if (to === 0) setMissed([]);
         setAt(to);
+        if (to === questions.length) onDone?.();
     };
     const question = questions[at];
     const last = tried.at(-1);
@@ -64,6 +65,15 @@ export function WikiQuiz({ questions, copy }: { questions: WikiQuestion[]; copy:
                     {question ? <p className="text-sm text-color_text_sec">{copy.step.replace('{n}', String(at + 1)).replace('{total}', String(questions.length))}</p> : null}
                 </div>
             </div>
+
+            {/* One bar per question: where the reader is, never how well they did. */}
+            {question ? (
+                <div aria-hidden="true" className="mt-3 flex gap-1.5">
+                    {questions.map((q, i) => (
+                        <span key={q.ask} className={`h-1.5 flex-1 rounded-full ${i < at || (i === at && solved) ? 'bg-color_accent' : 'bg-border_detail'}`} />
+                    ))}
+                </div>
+            ) : null}
 
             {at < 0 ? (
                 <>

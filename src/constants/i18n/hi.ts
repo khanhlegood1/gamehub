@@ -6990,6 +6990,34 @@ const hi: Catalogue = {
         "{date} को खुलेगा",
     "edu.subject.history":
         "इतिहास",
+    "chipQuiz.hubTitle":
+        "सभी क्विज़",
+    "chipQuiz.progress":
+        "आपने {total} में से {n} क्विज़ पूरी की हैं",
+    "chipQuiz.local":
+        "केवल इसी डिवाइस पर सहेजा जाता है। कोई अंक नहीं।",
+    "chipQuiz.all":
+        "सभी",
+    "chipQuiz.other":
+        "अन्य",
+    "chipQuiz.done":
+        "पूरी हुई",
+    "chipQuiz.questions":
+        "{n} सवाल",
+    "chipQuiz.invite":
+        "देखें कि आप इस गेम के बारे में क्या जानते हैं। जितनी बार चाहें कोशिश करें।",
+    "chipQuiz.share":
+        "क्विज़ साझा करें",
+    "chipQuiz.copied":
+        "लिंक कॉपी हो गया",
+    "chipQuiz.next":
+        "अगली बाकी क्विज़",
+    "chipQuiz.back":
+        "सभी क्विज़",
+    "seo.chipQuizGame.title":
+        "{game} क्विज़: Chip का सवाल",
+    "seo.chipQuizGame.description":
+        "Game9K के {game} पर तीन छोटे सवाल। कोई अंक नहीं, जितनी बार चाहें आज़माएँ।",
 };
 
 export default hi;

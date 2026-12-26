@@ -6990,6 +6990,34 @@ const ru: Catalogue = {
         "Откроется {date}",
     "edu.subject.history":
         "История",
+    "chipQuiz.hubTitle":
+        "Все викторины",
+    "chipQuiz.progress":
+        "Пройдено викторин: {n} из {total}",
+    "chipQuiz.local":
+        "Сохраняется только на этом устройстве. Без оценок.",
+    "chipQuiz.all":
+        "Все",
+    "chipQuiz.other":
+        "Другое",
+    "chipQuiz.done":
+        "Пройдено",
+    "chipQuiz.questions":
+        "Вопросов: {n}",
+    "chipQuiz.invite":
+        "Проверьте, что вы знаете об этой игре. Пробовать можно сколько угодно.",
+    "chipQuiz.share":
+        "Поделиться викториной",
+    "chipQuiz.copied":
+        "Ссылка скопирована",
+    "chipQuiz.next":
+        "Следующая викторина",
+    "chipQuiz.back":
+        "Все викторины",
+    "seo.chipQuizGame.title":
+        "Викторина по игре {game}: вопросы от Chip",
+    "seo.chipQuizGame.description":
+        "Три коротких вопроса об игре {game} на Game9K. Без оценок, пробуйте сколько угодно.",
 };
 
 export default ru;

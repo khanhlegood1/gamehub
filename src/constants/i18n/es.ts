@@ -6990,6 +6990,34 @@ const es: Catalogue = {
         "Se abre el {date}",
     "edu.subject.history":
         "Historia",
+    "chipQuiz.hubTitle":
+        "Todos los cuestionarios",
+    "chipQuiz.progress":
+        "Has terminado {n} de {total} cuestionarios",
+    "chipQuiz.local":
+        "Se guarda solo en este dispositivo. Sin notas.",
+    "chipQuiz.all":
+        "Todos",
+    "chipQuiz.other":
+        "Otros",
+    "chipQuiz.done":
+        "Terminado",
+    "chipQuiz.questions":
+        "{n} preguntas",
+    "chipQuiz.invite":
+        "Comprueba cuánto sabes de este juego. Puedes intentarlo las veces que quieras.",
+    "chipQuiz.share":
+        "Compartir cuestionario",
+    "chipQuiz.copied":
+        "Enlace copiado",
+    "chipQuiz.next":
+        "Otro cuestionario pendiente",
+    "chipQuiz.back":
+        "Todos los cuestionarios",
+    "seo.chipQuizGame.title":
+        "Cuestionario de {game}: Chip te pregunta",
+    "seo.chipQuizGame.description":
+        "Tres preguntas cortas sobre {game} en Game9K. Sin notas, inténtalo cuanto quieras.",
 };
 
 export default es;

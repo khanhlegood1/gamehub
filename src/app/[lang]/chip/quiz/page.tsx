@@ -2,11 +2,15 @@ import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { ChipTabs } from '@/src/components/chip/chip-tabs';
-import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
-import { WIKI_COPY } from '@/src/lib/wiki/copy';
+import { QuizHub } from '@/src/components/quiz/quiz-hub';
+import { QuizRun } from '@/src/components/quiz/quiz-run';
 import { dailyQuizGame } from '@/src/lib/quiz/daily';
+import { QUIZ_GROUPS, quizGames, quizGroupOf, quizPath } from '@/src/lib/quiz/catalog';
+import { quizRunProps } from './run-props';
 import { ownGames } from '@/src/data/own-games';
-import { gameTitle } from '@/src/data/playcombo';
+import { categoryLabel, gameTitle } from '@/src/data/playcombo';
+import { coverThumb } from '@/src/lib/quiz/cover';
+import { GAME_QUIZZES } from '@/src/data/quiz/games';
 import { playPath } from '@/src/data/play-path';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
@@ -25,7 +29,8 @@ interface PageProps {
  * "Chip đố bạn" 24/7 (doc 118): the day's quiz, one game picked at random per
  * Vietnam day, the same for everybody who opens it that day (src/lib/quiz/daily.ts).
  * The quiz itself is the shared one of that game, so the page, the game's wiki
- * page, its news article and its play page all ask the same questions.
+ * page, its news article and its play page all ask the same questions. Below it,
+ * the hub of every quiz, each with its own address (/chip/quiz/[id]).
  */
 export default async function ChipQuizPage({ params }: PageProps) {
     const locale = langParam(await params);
@@ -33,12 +38,24 @@ export default async function ChipQuizPage({ params }: PageProps) {
     const t = serverT(locale);
     const today = dailyQuizGame(new Date());
     const game = today ? ownGames.find((g) => g.id === today.gameId) : undefined;
+    const cards = quizGames().map((g) => ({
+        id: g.id,
+        href: quizPath(g.id),
+        title: gameTitle(g, t),
+        image: coverThumb(g.image),
+        group: quizGroupOf(g.category),
+        count: GAME_QUIZZES[g.id][lang].length,
+    }));
+    const groups = [
+        { id: 'all', label: t('chipQuiz.all') },
+        ...QUIZ_GROUPS.map((id) => ({ id, label: id === 'other' ? t('chipQuiz.other') : categoryLabel(id, t) })),
+    ];
 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
-            <ChipTabs current="/chip/quiz" width="max-w-3xl px-3 sm:px-4 lg:px-8" />
-            <div className="mx-auto w-full max-w-3xl px-3 pb-16 sm:px-4 lg:px-8">
+            <ChipTabs current="/chip/quiz" width="max-w-5xl px-3 sm:px-4 lg:px-8" />
+            <div className="mx-auto w-full max-w-5xl px-3 pb-16 sm:px-4 lg:px-8">
                 {today ? (
                     <>
                         <p className="mt-6 text-lg leading-relaxed text-color_text">{t('chipQuiz.lead')}</p>
@@ -54,11 +71,16 @@ export default async function ChipQuizPage({ params }: PageProps) {
                                 {t('chipQuiz.play')}
                             </Link>
                         </div>
-                        <WikiQuiz questions={today.quiz[lang]} copy={WIKI_COPY[lang].quiz} />
+                        <QuizRun key={today.gameId} {...quizRunProps(today.gameId, locale)} />
                     </>
                 ) : (
                     <p className="mt-10 text-lg text-color_text_sec">{t('chipQuiz.empty')}</p>
                 )}
+                <QuizHub
+                    cards={cards}
+                    groups={groups}
+                    copy={{ title: t('chipQuiz.hubTitle'), progress: t('chipQuiz.progress'), local: t('chipQuiz.local'), done: t('chipQuiz.done'), questions: t('chipQuiz.questions') }}
+                />
             </div>
             <Footer />
         </main>
