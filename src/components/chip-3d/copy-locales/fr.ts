@@ -21,6 +21,21 @@ const fr: StickerCopy = {
     empty: 'Aucun autocollant imprimé. Choisissez un dessin ci-dessus et touchez un objet.',
     hint: 'Faites glisser pour regarder, Ctrl + molette pour zoomer.',
     loading: 'Chip ouvre l\'aperçu des autocollants…',
+    print: {
+        open: "Imprimer A4 / Aperçu",
+        close: "Fermer",
+        currentOnly: "{target} uniquement ({count})",
+        allObjects: "Tous les objets ({count})",
+        allTargets: "Tous les objets",
+        cutGuides: "Inclure les traits de coupe en pointillés et les repères",
+        empty: "Aucun autocollant sur {target} pour le moment.",
+        emptyHint: "Choisissez un autocollant puis touchez un objet pour l’ajouter à la feuille A4.",
+        preparing: "Préparation des images d’impression…",
+        download: "TÉLÉCHARGER LE PDF A4",
+        downloading: "Création du PDF…",
+        hint: "Imprimez le PDF à 100% (taille réelle) sur papier A4 pour conserver les dimensions exactes.",
+        error: "Impossible de créer le PDF. Veuillez réessayer.",
+    },
 };
 
 export default fr;

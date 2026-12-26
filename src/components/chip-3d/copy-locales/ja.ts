@@ -21,6 +21,21 @@ const ja: StickerCopy = {
     empty: 'まだステッカーは印刷されていません。上で絵を選び、物体をタップしてください。',
     hint: 'ドラッグで見回し、Ctrl + ホイールで拡大縮小。',
     loading: 'Chip がステッカーのプレビューを開いています…',
+    print: {
+        open: "A4印刷 / プレビュー",
+        close: "閉じる",
+        currentOnly: "{target}のみ ({count})",
+        allObjects: "すべてのオブジェクト ({count})",
+        allTargets: "すべてのオブジェクト",
+        cutGuides: "破線のカットガイドとトリムマークを含める",
+        empty: "{target}にはまだステッカーがありません。",
+        emptyHint: "ステッカーを選び、オブジェクトをタップしてA4シートに追加してください。",
+        preparing: "印刷画像を準備しています…",
+        download: "A4 PDFをダウンロード",
+        downloading: "PDFを作成中…",
+        hint: "実寸を保つため、A4用紙にPDFを100% Actual Sizeで印刷してください。",
+        error: "PDFを作成できませんでした。もう一度お試しください。",
+    },
 };
 
 export default ja;

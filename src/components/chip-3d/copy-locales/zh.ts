@@ -21,6 +21,21 @@ const zh: StickerCopy = {
     empty: '还没有打印贴纸。在上方选一张图，然后点击物体。',
     hint: '拖动可环视，Ctrl + 滚轮可缩放。',
     loading: 'Chip 正在打开贴纸预览…',
+    print: {
+        open: "A4 打印 / 预览",
+        close: "关闭",
+        currentOnly: "仅 {target}（{count}）",
+        allObjects: "所有物体（{count}）",
+        allTargets: "所有物体",
+        cutGuides: "显示虚线裁切线和裁切标记",
+        empty: "{target}上还没有贴纸。",
+        emptyHint: "选择贴纸，再点击物体，将其添加到 A4 页面。",
+        preparing: "正在准备打印图片…",
+        download: "下载 A4 PDF",
+        downloading: "正在创建 PDF…",
+        hint: "在 A4 用纸上以 100% Actual Size 打印 PDF，以保持实际尺寸。",
+        error: "无法创建 PDF。请再试一次。",
+    },
 };
 
 export default zh;

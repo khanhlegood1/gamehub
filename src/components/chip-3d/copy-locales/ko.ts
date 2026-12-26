@@ -21,6 +21,21 @@ const ko: StickerCopy = {
     empty: '아직 스티커를 인쇄하지 않았습니다. 위에서 그림을 고르고 사물을 탭하세요.',
     hint: '드래그로 둘러보고, Ctrl + 휠로 확대합니다.',
     loading: 'Chip이 스티커 미리보기를 열고 있습니다…',
+    print: {
+        open: "A4 인쇄 / 미리보기",
+        close: "닫기",
+        currentOnly: "{target}만 ({count})",
+        allObjects: "모든 객체 ({count})",
+        allTargets: "모든 객체",
+        cutGuides: "점선 절단 가이드와 트림 표시 포함",
+        empty: "{target}에 아직 스티커가 없습니다.",
+        emptyHint: "스티커를 고르고 객체를 탭하면 A4 시트에 추가됩니다.",
+        preparing: "인쇄 이미지를 준비하는 중…",
+        download: "A4 PDF 다운로드",
+        downloading: "PDF 만드는 중…",
+        hint: "실제 크기를 유지하려면 A4 용지에 PDF를 100% Actual Size로 인쇄하세요.",
+        error: "PDF를 만들 수 없습니다. 다시 시도해 주세요.",
+    },
 };
 
 export default ko;
