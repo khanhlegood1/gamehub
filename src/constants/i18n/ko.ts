@@ -6564,6 +6564,8 @@ const ko: Catalogue = {
         "심사위원 선정",
     "owngame.g9k-animal-cell.title":
         "Chip Slices a Cell",
+    "owngame.g9k-robot-workshop.title":
+        "Robot Workshop",
     "owngame.g9k-leaf-cell.title":
         "Chip 잎 세포 탐험",
     "owngame.g9k-nerve-path.title":

@@ -75,7 +75,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-zoo' in 20270202090000_own_game_chip_zoo (docs/nghiep-vu/132-g-tim-chip-vuon-thu.md).
  * 'g9k-tide-maze' in 20270202090000_own_game_tide_maze (docs/nghiep-vu/130-g-chip-me-cung.md),
  * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md),
- * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md).
+ * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md),
+ * 'g9k-robot-workshop' in 20270303090000_own_game_robot_workshop (docs/nghiep-vu/142-xuong-lap-robot.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -304,6 +305,15 @@ export const ownGames: OwnGame[] = [
         description: 'Cắt mở một tế bào động vật 3D, cùng Chip ghé 14 phần, rồi truy tìm bào quan theo câu đố: đúng ngay và nhanh thì điểm cao.',
         searchEn: 'Animal cell 3D biology quiz.',
         category: 'quiz',
+    },
+    {
+        id: 'g9k-robot-workshop',
+        title: 'Xưởng Lắp Robot',
+        url: '/g/robot-workshop/index.html',
+        image: '/g/covers/robot-workshop.png',
+        description: 'Xem bản vẽ, nhớ từng bộ phận rồi lắp robot giống hệt: 5 đơn hàng, mỗi đơn khó hơn. Hoặc lắp tự do, đổi đầu, tay, chân, màu rồi cất lên kệ.',
+        searchEn: 'Robot builder memory puzzle for kids.',
+        category: 'puzzle',
     },
     {
         id: 'g9k-leaf-cell',
@@ -680,4 +690,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-tide-maze': ['LOGIC', 'REFLEX'],
     'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
+    'g9k-robot-workshop': ['MEMORY', 'CREATIVITY'],
 };

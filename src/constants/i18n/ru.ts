@@ -6564,6 +6564,8 @@ const ru: Catalogue = {
         "Выбор жюри",
     "owngame.g9k-animal-cell.title":
         "Chip Slices a Cell",
+    "owngame.g9k-robot-workshop.title":
+        "Robot Workshop",
     "owngame.g9k-leaf-cell.title":
         "Chip в гостях у клетки листа",
     "owngame.g9k-nerve-path.title":
