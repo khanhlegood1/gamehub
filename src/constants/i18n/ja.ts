@@ -2105,6 +2105,12 @@ const ja: Catalogue = {
         "ピン留めできませんでした。後でお試しください。",
     "profile.highlights":
         "ハイライト",
+    "marks.title":
+        "9K スタンプ",
+    "marks.viewPassport":
+        "パスポートを見る",
+    "marks.common":
+        "{n} 個の共通スタンプ",
     "profile.level":
         "レベル",
     "profile.longestStreak":

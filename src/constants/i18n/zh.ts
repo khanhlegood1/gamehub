@@ -2105,6 +2105,12 @@ const zh: Catalogue = {
         "置顶失败，请稍后再试。",
     "profile.highlights":
         "成就",
+    "marks.title":
+        "9K 印记",
+    "marks.viewPassport":
+        "查看护照",
+    "marks.common":
+        "你们有 {n} 枚共同印记",
     "profile.level":
         "等级",
     "profile.longestStreak":

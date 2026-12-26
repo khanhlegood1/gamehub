@@ -35,6 +35,7 @@ const ProfileChip = dynamic(() => import('@/src/components/chip/profile-chip').t
 import { GroupBadgesView } from '@/src/app/[lang]/gamification/group-badges/badges-view';
 import type { GroupBadgeItem } from '@/src/app/[lang]/gamification/group-badges/data';
 import type { ProfileHighlights as ProfileHighlightsData } from '@/src/lib/player/pins';
+import type { AttendanceMark } from '@/src/lib/marks/marks';
 
 interface UserProps {
     userId: string;
@@ -55,6 +56,8 @@ interface UserProps {
     initialReviewCount?: number;
     /** B1: level, streak, games played and pinned records (server-resolved). */
     highlights?: ProfileHighlightsData | null;
+    /** Doc 143: earned Dấu ấn 9K both profiles share (public profiles, signed-in visitor only). */
+    commonMarks?: AttendanceMark[] | null;
     /** S7: group badges, public profiles only, without group names (doc 20 §3.2). */
     groupBadges?: GroupBadgeItem[] | null;
 }
@@ -74,7 +77,7 @@ interface GameProps {
     playComboGame?: PlayComboCardData | null;
 }
 
-export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount, highlights, groupBadges }) => {
+export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount, highlights, groupBadges, commonMarks }) => {
     const { userRole } = useUser();
     const viewer = useOptionalPlayer()?.identity;
     const isOwner = viewer?.kind === 'account' && viewer.userId === userId;
@@ -412,7 +415,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             <div className="relative z-10">
                 <div className="container mx-auto px-4 lg:px-8 py-4">
                     {isOwner ? <ProfileChip /> : null}
-                    {highlights ? <ProfileHighlights data={highlights} /> : null}
+                    {highlights ? <ProfileHighlights data={highlights} commonMarks={commonMarks ?? []} /> : null}
                     {isProfilePublic && groupBadges?.length ? <GroupBadgesView items={groupBadges} className="mb-8 shadow-lg" /> : null}
 
                     {/* Tabs and Filters */}

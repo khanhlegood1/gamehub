@@ -2105,6 +2105,12 @@ const hi: Catalogue = {
         "पिन नहीं हुआ। बाद में कोशिश करें।",
     "profile.highlights":
         "उपलब्धियाँ",
+    "marks.title":
+        "9K निशान",
+    "marks.viewPassport":
+        "पासपोर्ट देखें",
+    "marks.common":
+        "दोनों के {n} निशान साझा हैं",
     "profile.level":
         "स्तर",
     "profile.longestStreak":

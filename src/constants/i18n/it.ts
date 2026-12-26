@@ -2105,6 +2105,12 @@ const it: Catalogue = {
         "Impossibile fissare. Riprova più tardi.",
     "profile.highlights":
         "In evidenza",
+    "marks.title":
+        "Marchi 9K",
+    "marks.viewPassport":
+        "Vedi il passaporto",
+    "marks.common":
+        "Avete {n} marchi in comune",
     "profile.level":
         "Livello",
     "profile.longestStreak":

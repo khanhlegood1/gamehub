@@ -33,6 +33,13 @@ const zh: PassportCopy = {
         title: 'Chip 的明信片',
         empty: '这里留给 Chip 寄回来的明信片。',
     },
+    marks: {
+        title: '9K 印记',
+        days: '{have}/{target} 天',
+        times: '参加 {n} 次',
+        empty: '达成一场活动的条件，就会在这里盖上一枚印章。',
+        note: '只有能查看这本护照的人才能看到印记页。',
+    },
     garage: {
         title: 'Chip 的车库',
         owned: '已有 {have}/{total} 件',

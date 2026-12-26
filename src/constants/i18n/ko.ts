@@ -2105,6 +2105,12 @@ const ko: Catalogue = {
         "고정하지 못했어요. 나중에 다시 시도하세요.",
     "profile.highlights":
         "하이라이트",
+    "marks.title":
+        "9K 도장",
+    "marks.viewPassport":
+        "여권 보기",
+    "marks.common":
+        "공통 도장 {n}개",
     "profile.level":
         "레벨",
     "profile.longestStreak":

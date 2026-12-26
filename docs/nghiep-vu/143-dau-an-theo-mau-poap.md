@@ -20,6 +20,16 @@ quét/nhập mã QR, màn hình quầy xoay mã, admin tạo đợt, hồ sơ c�
 Tài liệu này là bản đồ + thiết kế. Chưa có code/migration nào đi kèm; khi chủ
 dự án duyệt thì làm theo các bước ở mục 7.
 
+**Quyết định chủ dự án (26/12/2026):** tên gọi chính thức là **«Dấu ấn 9K»**;
+làm **màn 1–2 + 6 trước** (trang sự kiện, mục Dấu ấn trong hộ chiếu, hồ sơ
+công khai) theo **giai đoạn 0 — không migration**, mọi dấu đều suy ra từ dữ
+liệu sẵn có; QR offline (màn 3–5) để giai đoạn sau, và **mã quầy đổi mỗi
+60 phút** cho hợp sự kiện thực tế. Giai đoạn 0 đã triển khai đúng quyết định
+này: `src/lib/marks/marks.ts` + `src/components/marks/mark-stamp.tsx`, trường
+`marks` trong `YearPassport` tính ở `src/lib/year-passport/server.ts`, ô dấu
+ấn ở `ScoreCard` (`src/app/[lang]/events/[slug]/event-view.tsx`), dải dấu ấn
++ dấu chung ở hồ sơ (`src/lib/player/pins.ts`, `profile-highlights.tsx`).
+
 ---
 
 ## 1. Cổng luật phải qua trước mọi việc khác
@@ -161,8 +171,9 @@ UI hiện dấu ấn trong hộ chiếu. Bấm mười lần vẫn một dấu �
 
 1. Admin mở trang quầy sự kiện: tạo mã claim cho drop, chiếu QR bằng
    `src/components/qr-code.tsx` hiện có (mã thô chỉ hiện trên màn hình quầy,
-   DB chỉ có SHA-256 — đúng mẫu `FamilyInvite.codeHash`). Mã xoay vòng: hết
-   hạn ngắn (vd 60 giây) hoặc một mã một ngày tuỳ loại hình; tham dự viên
+   DB chỉ có SHA-256 — đúng mẫu `FamilyInvite.codeHash`). Mã xoay vòng: chủ
+   dự án chốt **mỗi 60 phút** (26/12/2026, hợp sự kiện thực tế — một buổi
+   sinh hoạt vừa một mã, giảm cảnh mã đổi giữa lúc người chơi xếp hàng); tham dự viên
    quét bằng camera (`jsqr` đã có trong dependencies) hoặc gõ mã.
 2. `POST /api/marks/claim { dropSlug, code }` → server băm mã, đối chiếu
    `codeHash`, kiểm hạn + số lượt còn lại + drop đang mở → ghi dấu ấn.
@@ -194,10 +205,13 @@ theo mùa hiện tại là đủ).
 
 ## 7. Lộ trình làm Đường A (theo quy trình DB của repo)
 
-1. **Giai đoạn 0 — không migration:** gom huy hiệu suy ra sẵn có (theo mùa,
-   `astroThere`, jam…) thành mục "Dấu ấn" trong hộ chiếu năm: chỉ đổi cách
-   hiển thị + nút "Nhận dấu ấn" cho drop SEASONAL bằng hàng suy ra (chưa lưu
-   `AttendanceMark`). Kém nhất, không rủi ro dữ liệu.
+1. **Giai đoạn 0 — không migration (đã làm 26/12/2026 theo chủ dự án duyệt):**
+   dấu ấn suy ra gồm các đợt theo mùa (`christmas2026`, `tet2027`) và
+   `astroThere`; hiển thị ở trang sự kiện, trang Dấu ấn trong hộ chiếu năm
+   (trang 4/6 của cuốn sách) và dải dấu ấn trên hồ sơ công khai kèm dấu chung
+   với người xem đã đăng nhập. Tên gọi: **Dấu ấn 9K**. Chưa lưu
+   `AttendanceMark`, không rủi ro dữ liệu. Jam/chương-season sẽ là dấu tiếp
+   theo khi nối số liệu năm của chúng vào hộ chiếu.
 2. **Giai đoạn 1 — dấu ấn lưu DB + QR offline:** một migration duy nhất cho
    `ClaimDrop`/`AttendanceMark`/`ClaimCode`; test PGlite (`npm run test:db`)
    trước — test các khoá: một người một dấu ấn/mỗi drop, mã hết hạn/không

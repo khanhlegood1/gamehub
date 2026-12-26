@@ -2105,6 +2105,12 @@ const ru: Catalogue = {
         "Не удалось закрепить. Попробуйте позже.",
     "profile.highlights":
         "Достижения",
+    "marks.title":
+        "Знаки 9K",
+    "marks.viewPassport":
+        "Смотреть паспорт",
+    "marks.common":
+        "У вас {n} общих знаков",
     "profile.level":
         "Уровень",
     "profile.longestStreak":

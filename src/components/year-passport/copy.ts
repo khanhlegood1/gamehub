@@ -38,6 +38,13 @@ const vi = {
         daily: 'Xem thử thách hôm nay',
     },
     cards: { title: 'Bưu thiếp của Chip', empty: 'Chỗ này dành cho bưu thiếp Chip gửi về.' },
+    marks: {
+        title: 'Dấu ấn 9K',
+        days: '{have}/{target} ngày',
+        times: '{n} lần tham dự',
+        empty: 'Đủ điều kiện một sự kiện là có một con dấu ở đây.',
+        note: 'Chỉ người xem được hộ chiếu này mới thấy trang dấu ấn.',
+    },
     garage: { title: 'Garage của Chip', owned: 'Đã có {have}/{total} món' },
     share: {
         title: 'Khoe hộ chiếu',
@@ -116,6 +123,13 @@ const en: typeof vi = {
         daily: "See today's challenge",
     },
     cards: { title: "Chip's postcards", empty: 'This spot is for the postcards Chip sends home.' },
+    marks: {
+        title: '9K Marks',
+        days: '{have}/{target} days',
+        times: '{n} attendances',
+        empty: 'Meet a milestone at an event and a stamp lands here.',
+        note: 'Only people who can view this passport see the marks page.',
+    },
     garage: { title: "Chip's Garage", owned: '{have} of {total} items' },
     share: {
         title: 'Show your passport',

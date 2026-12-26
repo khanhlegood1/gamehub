@@ -14,7 +14,8 @@ import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { CATALOGUE_ROWS } from "@/src/lib/gameTarget";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
-import { profileHighlights } from "@/src/lib/player/pins";
+import { profileHighlights, earnedMarksOfUser } from "@/src/lib/player/pins";
+import { commonMarks } from "@/src/lib/marks/marks";
 import { loadGroupBadges } from "@/src/app/[lang]/gamification/group-badges/data";
 
 interface Props {
@@ -97,6 +98,16 @@ export default async function Profile({ params }: Props) {
       ? Object.fromEntries(statusGroups.map((group) => [group.status, group._count.status]))
       : undefined;
 
+    // Doc 143 · "Dấu ấn chung": only on a public profile, only for a signed-in visitor who is not the owner.
+    let sharedMarks: ReturnType<typeof commonMarks> | null = null;
+    if (userData.isProfilePublic && highlights && highlights.marks.length > 0) {
+      const viewer = await reviewViewer().catch(skip("marks viewer"));
+      if (viewer?.userId && viewer.userId !== userData.id) {
+        const mine = await earnedMarksOfUser(viewer.userId).catch(skip("viewer marks"));
+        if (mine) sharedMarks = commonMarks(highlights.marks, mine);
+      }
+    }
+
     return (
       <ProfilePage
         userId={userData.id}
@@ -111,6 +122,7 @@ export default async function Profile({ params }: Props) {
         initialStatusCounts={initialStatusCounts}
         initialReviewCount={initialReviewCount ?? undefined}
         highlights={highlights}
+        commonMarks={sharedMarks}
         groupBadges={userData.isProfilePublic ? groupBadges : null}
       />
     );

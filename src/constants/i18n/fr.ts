@@ -2105,6 +2105,12 @@ const fr: Catalogue = {
         "Impossible d'épingler. Réessayez plus tard.",
     "profile.highlights":
         "Points forts",
+    "marks.title":
+        "Marques 9K",
+    "marks.viewPassport":
+        "Voir le passeport",
+    "marks.common":
+        "Vous avez {n} marques en commun",
     "profile.level":
         "Niveau",
     "profile.longestStreak":

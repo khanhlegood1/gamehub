@@ -33,6 +33,13 @@ const it: PassportCopy = {
         title: 'Le cartoline di Chip',
         empty: 'Questo posto è per le cartoline che manda Chip.',
     },
+    marks: {
+        title: 'Marchi 9K',
+        days: '{have}/{target} giorni',
+        times: '{n} partecipazioni',
+        empty: 'Completa la condizione di un evento e qui arriva un timbro.',
+        note: 'Solo chi vede questo passaporto vede la pagina dei marchi.',
+    },
     garage: {
         title: 'Il garage di Chip',
         owned: '{have} oggetti su {total}',

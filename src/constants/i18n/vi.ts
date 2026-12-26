@@ -2107,6 +2107,12 @@ const vi = {
         "Không ghim được. Thử lại sau.",
     "profile.highlights":
         "Thành tích",
+    "marks.title":
+        "Dấu ấn 9K",
+    "marks.viewPassport":
+        "Xem hộ chiếu",
+    "marks.common":
+        "Cả hai cùng có {n} dấu ấn chung",
     "profile.level":
         "Cấp độ",
     "profile.longestStreak":

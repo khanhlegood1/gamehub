@@ -7,6 +7,7 @@
  */
 
 import { vnDay } from '@/src/lib/player/ids';
+import type { AttendanceMark } from '@/src/lib/marks/marks';
 
 export const FIRST_PASSPORT_YEAR = 2026;
 const OPENS = '12-25';
@@ -95,6 +96,8 @@ export interface YearPassport {
     planets: number[];
     challengeDays: number;
     longestStreak: number;
+    /** Dấu ấn 9K (doc 143, phase 0): attendance marks of this passport's season, recomputed on every read. */
+    marks: AttendanceMark[];
     /** Bưu thiếp của Chip (doc 129): empty until that feature is live; the page keeps their place. */
     postcards: PassportPostcard[];
     garage: {

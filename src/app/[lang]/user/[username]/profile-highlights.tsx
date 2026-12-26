@@ -10,10 +10,12 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { ProfileHighlights as Highlights } from '@/src/lib/player/pins';
 import { levelTitleKey } from '@/src/lib/gamification/rules';
 import { playPath } from '@/src/data/play-path';
+import { MarkStamp } from '@/src/components/marks/mark-stamp';
+import type { AttendanceMark } from '@/src/lib/marks/marks';
 
-export function ProfileHighlights({ data }: { data: Highlights }) {
+export function ProfileHighlights({ data, commonMarks = [] }: { data: Highlights; commonMarks?: AttendanceMark[] }) {
     const { t, locale } = useLanguage();
-    if (data.gamesPlayed === 0 && data.pins.length === 0) return null;
+    if (data.gamesPlayed === 0 && data.pins.length === 0 && data.marks.length === 0) return null;
     const nf = (n: number) => n.toLocaleString(locale);
     return (
         <section aria-labelledby="profile-highlights" className="mb-8 rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
@@ -44,6 +46,30 @@ export function ProfileHighlights({ data }: { data: Highlights }) {
                         ))}
                     </ul>
                 </>
+            ) : null}
+            {data.marks.length > 0 ? (
+                <>
+                    <h3 className="mt-4 text-sm font-semibold text-color_text">{t('marks.title')}</h3>
+                    <ul className="mt-2 flex flex-wrap gap-3">
+                        {data.marks.map((m) => (
+                            <li key={m.id} className="w-20 sm:w-24">
+                                <MarkStamp mark={m} />
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            ) : null}
+            {commonMarks.length > 0 ? (
+                <div className="mt-4 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/40">
+                    <span className="flex shrink-0 gap-2" aria-hidden="true">
+                        {commonMarks.map((m) => (
+                            <span key={m.id} className="w-11">
+                                <MarkStamp mark={m} />
+                            </span>
+                        ))}
+                    </span>
+                    <p className="text-sm text-color_text">{t('marks.common', { n: commonMarks.length })}</p>
+                </div>
             ) : null}
         </section>
     );
