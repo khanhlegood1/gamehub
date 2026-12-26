@@ -39,6 +39,7 @@ const pt: PassportCopy = {
         times: '{n} participações',
         empty: 'Cumpre a condição de um evento e um carimbo aparece aqui.',
         note: 'Só quem vê este passaporte vê a página de marcas.',
+        claimHint: 'Recebe a marca no balcão',
     },
     garage: {
         title: 'Garagem do Chip',

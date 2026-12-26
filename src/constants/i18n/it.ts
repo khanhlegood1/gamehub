@@ -2111,6 +2111,42 @@ const it: Catalogue = {
         "Vedi il passaporto",
     "marks.common":
         "Avete {n} marchi in comune",
+    "marks.claimTitle":
+        "Ritira il tuo marchio 9K",
+    "marks.claimIntro":
+        "Scansiona il QR sullo schermo dello stand (o inserisci il codice di distribuzione), poi inserisci le 6 cifre mostrate allo stand.",
+    "marks.dropLabel":
+        "Codice di distribuzione",
+    "marks.codeLabel":
+        "6 cifre dello stand",
+    "marks.receive":
+        "Ritira marchio",
+    "marks.cameraOff":
+        "Fotocamera non disponibile — inserisci sotto codice di distribuzione e 6 cifre.",
+    "marks.claimedTitle":
+        "Marchio ritirato!",
+    "marks.claimedText":
+        "Il marchio è nel tuo passaporto. Una persona riceve un marchio per distribuzione.",
+    "marks.alreadyText":
+        "Hai già questo marchio — non puoi ritirarne un secondo.",
+    "marks.signInNeeded":
+        "Accedi con il tuo account Game9K per ritirare un marchio.",
+    "marks.errorGeneric":
+        "Rilascio non riuscito. Riprova tra qualche minuto.",
+    "marks.code_invalid":
+        "Codice errato o scaduto — guarda lo schermo dello stand e riprova.",
+    "marks.code_used":
+        "Questo codice ha raggiunto il limite — chiedi il codice più recente allo stand.",
+    "marks.full":
+        "Questa distribuzione è completa.",
+    "marks.ended":
+        "Questa distribuzione è terminata.",
+    "marks.not_started":
+        "Questa distribuzione non è ancora iniziata.",
+    "marks.inactive":
+        "Questa distribuzione non è aperta.",
+    "marks.not_found":
+        "Distribuzione non trovata.",
     "profile.level":
         "Livello",
     "profile.longestStreak":

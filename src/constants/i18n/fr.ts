@@ -2111,6 +2111,42 @@ const fr: Catalogue = {
         "Voir le passeport",
     "marks.common":
         "Vous avez {n} marques en commun",
+    "marks.claimTitle":
+        "Récupère ta marque 9K",
+    "marks.claimIntro":
+        "Scanne le QR à l’écran du stand (ou saisis le code de distribution), puis entre les 6 chiffres affichés au stand.",
+    "marks.dropLabel":
+        "Code de distribution",
+    "marks.codeLabel":
+        "6 chiffres du stand",
+    "marks.receive":
+        "Récupérer la marque",
+    "marks.cameraOff":
+        "Appareil photo indisponible — saisis ci-dessous le code et les 6 chiffres.",
+    "marks.claimedTitle":
+        "Marque récupérée !",
+    "marks.claimedText":
+        "La marque est dans ton passeport. Une marque par distribution et par personne.",
+    "marks.alreadyText":
+        "Tu as déjà cette marque — une deuxième est impossible.",
+    "marks.signInNeeded":
+        "Connecte-toi avec ton compte Game9K pour récupérer une marque.",
+    "marks.errorGeneric":
+        "Récupération impossible pour le moment. Réessaie dans quelques minutes.",
+    "marks.code_invalid":
+        "Code faux ou expiré — regarde l’écran du stand et réessaie.",
+    "marks.code_used":
+        "Ce code a atteint sa limite — demande le code le plus récent au stand.",
+    "marks.full":
+        "Cette distribution est complète.",
+    "marks.ended":
+        "Cette distribution est terminée.",
+    "marks.not_started":
+        "Cette distribution n’a pas encore commencé.",
+    "marks.inactive":
+        "Cette distribution n’est pas ouverte.",
+    "marks.not_found":
+        "Distribution introuvable.",
     "profile.level":
         "Niveau",
     "profile.longestStreak":

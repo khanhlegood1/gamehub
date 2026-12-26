@@ -112,6 +112,8 @@ export const AdminDashboard: React.FC = () => {
           {/* Doc 36: sponsors that lend their name to a seasonal event (admin tool, Vietnamese). */}
           <Link href="/admin/sponsors" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiHeart /></span><span>Nhà tài trợ</span></Link>
           <Link href="/admin/connector" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiLink /></span><span>Connector Claude</span></Link>
+          {/* Doc 143: offline mark drops and the kiosk screen (admin tool, Vietnamese). */}
+          <Link href="/admin/marks" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiAward /></span><span>Dấu ấn 9K</span></Link>
         </div>
       </div>
 

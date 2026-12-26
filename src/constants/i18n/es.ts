@@ -2111,6 +2111,42 @@ const es: Catalogue = {
         "Ver pasaporte",
     "marks.common":
         "En común: {n} marcas",
+    "marks.claimTitle":
+        "Reclama tu marca 9K",
+    "marks.claimIntro":
+        "Escanea el QR de la pantalla del puesto (o escribe el código de entrega) y luego ingresa los 6 dígitos que muestra el puesto.",
+    "marks.dropLabel":
+        "Código de entrega",
+    "marks.codeLabel":
+        "6 dígitos del puesto",
+    "marks.receive":
+        "Reclamar marca",
+    "marks.cameraOff":
+        "No se pudo abrir la cámara: escribe abajo el código de entrega y los 6 dígitos.",
+    "marks.claimedTitle":
+        "¡Marca reclamada!",
+    "marks.claimedText":
+        "La marca ya está en tu pasaporte. Cada persona recibe una marca por entrega.",
+    "marks.alreadyText":
+        "Ya tienes esta marca: no se puede reclamar una segunda.",
+    "marks.signInNeeded":
+        "Inicia sesión con tu cuenta de Game9K para reclamar una marca.",
+    "marks.errorGeneric":
+        "Aún no se pudo reclamar. Inténtalo de nuevo en unos minutos.",
+    "marks.code_invalid":
+        "El código es incorrecto o caducó: mira la pantalla del puesto e inténtalo de nuevo.",
+    "marks.code_used":
+        "Este código alcanzó su límite: pide el código más reciente en el puesto.",
+    "marks.full":
+        "Esta entrega ya está completa.",
+    "marks.ended":
+        "Esta entrega ya terminó.",
+    "marks.not_started":
+        "Esta entrega aún no abre.",
+    "marks.inactive":
+        "Esta entrega no está abierta.",
+    "marks.not_found":
+        "Entrega no encontrada.",
     "profile.level":
         "Nivel",
     "profile.longestStreak":

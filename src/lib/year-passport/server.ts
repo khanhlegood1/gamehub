@@ -26,6 +26,7 @@ import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { FriendsError } from '@/src/lib/friends/server';
 import { levelForXp } from '@/src/lib/gamification/rules';
 import { markInPassportYear, type AttendanceMark } from '@/src/lib/marks/marks';
+import { storedMarksOfPlayers } from '@/src/lib/marks/server';
 import { plan, viewJourney } from '@/src/lib/journey/stages';
 import { SEASON_START, doneCount } from '@/src/lib/love-season/campaign';
 import { chaptersOfPlayer } from '@/src/lib/love-season/server';
@@ -146,6 +147,10 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
         return { id: e.badge, value, target: e.badgeDays, earned: value >= e.badgeDays };
     });
     marks.push({ id: 'astroThere', value: astroCount, target: 1, earned: astroCount >= 1 });
+    // Phase 1 (doc 143): offline QR marks claimed up to this book's year-end.
+    for (const s of await storedMarksOfPlayers(ids, end)) {
+        marks.push({ id: s.slug, value: 1, target: 1, earned: true, title: s.title, emoji: s.emoji });
+    }
     const today = vnDay(now);
     const facts: ItemFacts = {
         ...EMPTY_FACTS,

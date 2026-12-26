@@ -18,12 +18,17 @@ import type { TranslationKey } from '@/src/constants/translations';
 export type MarkId = 'christmas2026' | 'tet2027' | 'astroThere';
 
 export interface AttendanceMark {
-    id: MarkId;
+    /** Derived marks use their badge id; stored offline marks use the drop slug. */
+    id: string;
     /** Progress: challenge days done (seasonal) or attendances (astronomy). */
     value: number;
     /** What earns the mark: badgeDays of the event, or 1 attendance. */
     target: number;
     earned: boolean;
+    /** Stored offline drops carry their own display name/picture (phase 1). */
+    title?: string;
+    emoji?: string;
+    color?: string;
 }
 
 export interface MarkMeta {

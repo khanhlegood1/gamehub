@@ -2111,6 +2111,42 @@ const ko: Catalogue = {
         "여권 보기",
     "marks.common":
         "공통 도장 {n}개",
+    "marks.claimTitle":
+        "9K 도장 받기",
+    "marks.claimIntro":
+        "안내 화면의 QR을 스캔하거나(또는 배포 코드를 입력) 안내소에 표시된 6자리를 입력하세요.",
+    "marks.dropLabel":
+        "배포 코드",
+    "marks.codeLabel":
+        "안내소의 6자리",
+    "marks.receive":
+        "도장 받기",
+    "marks.cameraOff":
+        "카메라를 열 수 없습니다 — 아래에 배포 코드와 6자리를 입력하세요.",
+    "marks.claimedTitle":
+        "도장을 받았어요!",
+    "marks.claimedText":
+        "도장이 여권에 들어갔습니다. 한 번의 배포에서 한 사람당 하나만 받을 수 있습니다.",
+    "marks.alreadyText":
+        "이미 이 도장을 가지고 있어요 — 두 번째는 받을 수 없습니다.",
+    "marks.signInNeeded":
+        "도장을 받으려면 Game9K 계정으로 로그인하세요.",
+    "marks.errorGeneric":
+        "아직 받지 못했습니다. 몇 분 후 다시 시도해 주세요.",
+    "marks.code_invalid":
+        "코드가 틀렸거나 만료됐어요. 안내 화면을 확인하고 다시 입력하세요.",
+    "marks.code_used":
+        "이 코드는 한도에 도달했습니다. 안내소에서 최신 코드를 받으세요.",
+    "marks.full":
+        "이번 배포는 정원이 찼습니다.",
+    "marks.ended":
+        "이번 배포는 끝났습니다.",
+    "marks.not_started":
+        "이번 배포는 아직 시작되지 않았습니다.",
+    "marks.inactive":
+        "이번 배포는 열려 있지 않습니다.",
+    "marks.not_found":
+        "배포를 찾을 수 없습니다.",
     "profile.level":
         "레벨",
     "profile.longestStreak":

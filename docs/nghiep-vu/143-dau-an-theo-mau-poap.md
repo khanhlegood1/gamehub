@@ -212,13 +212,25 @@ theo mùa hiện tại là đủ).
    với người xem đã đăng nhập. Tên gọi: **Dấu ấn 9K**. Chưa lưu
    `AttendanceMark`, không rủi ro dữ liệu. Jam/chương-season sẽ là dấu tiếp
    theo khi nối số liệu năm của chúng vào hộ chiếu.
-2. **Giai đoạn 1 — dấu ấn lưu DB + QR offline:** một migration duy nhất cho
-   `ClaimDrop`/`AttendanceMark`/`ClaimCode`; test PGlite (`npm run test:db`)
-   trước — test các khoá: một người một dấu ấn/mỗi drop, mã hết hạn/không
-   tồn tại bị từ chối, mã một-lần không dùng lại được; áp Supabase một lần ở
-   cuối (`CLAUDE.md`). Route claim + trang quầy admin (QR bằng
-   `qr-code.tsx`, quét bằng `jsqr`); chữ i18n đủ 12 ngôn ngữ như các trang sự
-   kiện khác; mobile-first 2-up như chuẩn Poki, đích chạm ≥44px.
+2. **Giai đoạn 1 — dấu ấn lưu DB + QR offline (đã làm 26/12/2026):** một
+   migration duy nhất `20261226160000_dau_an_9k_qr` cho
+   `ClaimDrop`/`AttendanceMark`/`ClaimCode`, kèm RLS bật + revoke anon như các
+   migration khác; test PGlite `tools/db-test/dau-an-9k.test.sql` (một người
+   một dấu/mỗi đợt ở cả hai khoá, hash mã sai định dạng bị chặn, trần
+   `maxUses` nguyên tử) chạy trong `npm run test:db`. Logic thuần của mã nằm ở
+   `src/lib/marks/code.ts` (hash `sha256("<slug>:<6 số>")`, cửa sổ 60 phút theo
+   giờ UTC, chuẩn hoá đầu vào), phần đọc/ghi ở `src/lib/marks/server.ts`: đợt
+   được khoá dòng trong transaction khi nhận dấu nên kiểm tra trần và tiêu tốn
+   mã không đua nhau; nhận lại cùng đợt trả "đã có" thay vì lỗi. API người
+   chơi `POST/GET /api/marks/claim` (chỉ tài khoản đã đăng nhập) và API admin
+   `/api/admin/marks/drops` (+`/code` cấp mã cho màn hình quầy, chỉ trả mã thô
+   một lần, `no-store`). Giao diện: `/admin/marks` (tạo đợt, bật/tắt, màn hình
+   quầy chiếu QR bằng `qr-code.tsx` và mã 6 số đếm ngược tới giờ đổi) và
+   `/me/marks/claim` (quét QR bằng `jsqr`, nhập tay khi không có camera, trạng
+   thái đã nhận/đã có sẵn). Dấu lưu DB hoà vào trang Dấu ấn trong hộ chiếu và
+   dải dấu ấn hồ sơ như các dấu suy ra. Chữ i18n đủ 12 ngôn ngữ
+   (`marks.claim*`/`code_*`…). Áp dụng lên Supabase thật một lần ở cuối theo
+   `CLAUDE.md` (migration đã nằm trong repo, chưa chạy tay trên Supabase).
 3. **Giai đoạn 2 — xã hội trong nhóm:** dấu ấn chung giữa hai thành viên cùng
    nhóm; gắn `GroupMoment` lúc nhận. Chỉ khi giai đoạn 1 ổn định.
 

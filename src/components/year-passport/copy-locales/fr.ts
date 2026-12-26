@@ -39,6 +39,7 @@ const fr: PassportCopy = {
         times: '{n} participations',
         empty: 'Remplis la condition d’un évènement et un tampon apparaît ici.',
         note: 'Seules les personnes qui voient ce passeport voient la page des marques.',
+        claimHint: 'Reçois ta marque au stand',
     },
     garage: {
         title: 'Le garage de Chip',

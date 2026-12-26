@@ -2113,6 +2113,42 @@ const vi = {
         "Xem hộ chiếu",
     "marks.common":
         "Cả hai cùng có {n} dấu ấn chung",
+    "marks.claimTitle":
+        "Nhận dấu ấn 9K",
+    "marks.claimIntro":
+        "Quét mã QR trên màn hình quầy (hoặc gõ mã đợt phát), rồi nhập 6 số đang hiện ở quầy.",
+    "marks.dropLabel":
+        "Mã đợt phát",
+    "marks.codeLabel":
+        "6 số ở quầy",
+    "marks.receive":
+        "Nhận dấu ấn",
+    "marks.cameraOff":
+        "Không mở được camera — nhập mã đợt phát và 6 số bằng tay bên dưới.",
+    "marks.claimedTitle":
+        "Đã nhận dấu ấn!",
+    "marks.claimedText":
+        "Dấu ấn đã vào hộ chiếu của bạn. Mỗi người chỉ nhận một dấu cho mỗi đợt.",
+    "marks.alreadyText":
+        "Bạn đã có dấu ấn này rồi — không nhận thêm được dấu thứ hai.",
+    "marks.signInNeeded":
+        "Đăng nhập bằng tài khoản Game9K để nhận dấu ấn.",
+    "marks.errorGeneric":
+        "Chưa nhận được. Thử lại sau ít phút.",
+    "marks.code_invalid":
+        "Mã chưa đúng hoặc đã hết hạn — xem lại màn hình quầy rồi nhập lại.",
+    "marks.code_used":
+        "Mã này đã đủ lượt dùng — xin mã mới nhất ở quầy.",
+    "marks.full":
+        "Đợt phát này đã đủ số lượng.",
+    "marks.ended":
+        "Đợt phát đã kết thúc.",
+    "marks.not_started":
+        "Đợt phát chưa mở.",
+    "marks.inactive":
+        "Đợt phát chưa mở.",
+    "marks.not_found":
+        "Không thấy đợt phát này.",
     "profile.level":
         "Cấp độ",
     "profile.longestStreak":
