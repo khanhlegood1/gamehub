@@ -10,12 +10,9 @@ import { useStickerCopy } from '@/src/components/chip-3d/sticker-copy';
 export function StickerFallback() {
     const c = useStickerCopy();
     return (
-        <div className="mx-auto w-full pb-10">
-            <h1 className="text-2xl font-bold text-color_main sm:text-3xl">{c.title}</h1>
+        <div className="mx-auto w-full max-w-[1680px] px-4 pb-10 lg:px-6 2xl:px-8">
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{c.title}</h1>
             <p className="mt-2 max-w-2xl text-color_text">{c.lead}</p>
-            <p className="mt-4 rounded-xl border border-border_detail bg-color_sec px-4 py-3 text-sm text-color_text">
-                {c.pickSticker}
-            </p>
         </div>
     );
 }

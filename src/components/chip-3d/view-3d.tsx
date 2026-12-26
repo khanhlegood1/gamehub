@@ -2,7 +2,7 @@
 
 /** The 2D / 3D switch of the Chip pages. 2D is the page as it was; three.js loads on the first press of "3D". */
 import dynamic from 'next/dynamic';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { Layout } from './scene';
 
 const Stage = dynamic(() => import('./stages').then((m) => m.Stage), { ssr: false });
@@ -10,6 +10,10 @@ const Stage = dynamic(() => import('./stages').then((m) => m.Stage), { ssr: fals
 export function View3D({ layout, width, children }: { layout: Layout; width: string; children: ReactNode }) {
     const [on, setOn] = useState(false);
     const [failed, setFailed] = useState(false);
+    // Printing stickers only works in 3D, so that page opens there; 2D stays the server-rendered fallback.
+    useEffect(() => {
+        if (layout === 'sticker') setOn(true);
+    }, [layout]);
     return (
         <>
             <div role="group" aria-label="2D / 3D" className={`mx-auto flex w-full justify-end gap-2 py-2 ${width}`}>

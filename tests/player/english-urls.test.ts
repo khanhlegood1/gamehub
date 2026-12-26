@@ -26,6 +26,7 @@ const APPROVED = new Set(
     review roadmap rounds rules run search season security seen seo sharer session settings share shelves ship sign sitemap
     sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
     talk terms test time guide universe update updated updates user verifications visit week withdraw world xml year
+    sticker stickers
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter knowledge login mars match math maze meadow mental mercury merge
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid

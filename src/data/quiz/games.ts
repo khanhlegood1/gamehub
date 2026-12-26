@@ -484,7 +484,7 @@ export const GAME_QUIZZES: Record<string, GameQuiz> = {
     'g9k-command-car': {
         vi: [
             { ask: 'Trong Chip Ra Lệnh, bạn ghép các khối lệnh nào?', options: ['Tiến, quay, lặp, nếu và hàm', 'Chỉ tiến', 'Chỉ quay', 'Chỉ nhảy'], answer: 0, why: 'Bạn ghép các khối lệnh: tiến, quay, lặp, nếu và hàm.' },
-            { ask: 'Robot của Chip cần làm gì?', options: ['Thu thập mẫu đá và dừng ở trạm', 'Chỉ thu thập đá', 'Chỉ dừng', 'Chỉ chạy'], answer: 0, why: 'Robot của Chip thu thập mẫu đá và dừng ở trạm.' },
+            { ask: 'Xe tự hành của Chip cần làm gì?', options: ['Thu thập mẫu đá và dừng ở trạm', 'Chỉ thu thập đá', 'Chỉ dừng', 'Chỉ chạy'], answer: 0, why: 'Xe tự hành của Chip thu thập mẫu đá và dừng ở trạm.' },
             { ask: 'Game có bao nhiêu cấp độ?', options: ['10', '15', '28', '40'], answer: 2, why: 'Game có 28 cấp độ, từ bãi luyện đến Mặt Trăng và Sao Hỏa.' },
         ],
         en: [

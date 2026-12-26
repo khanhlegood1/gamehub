@@ -124,12 +124,15 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
     const placedCount = placed.length;
 
     return (
+        <>
+        <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{c.title}</h1>
+        <p className="mb-3 mt-1 max-w-2xl text-color_text">{c.lead}</p>
         <section aria-label={c.title} className="overflow-hidden rounded-2xl border border-border_detail bg-[#070a1f]">
             <canvas
                 ref={canvas}
                 aria-label={c.title}
                 role="img"
-                className="block aspect-square w-full cursor-grab touch-pan-y sm:aspect-[16/10]"
+                className="block aspect-square w-full cursor-grab touch-pan-y sm:aspect-[16/10] sm:max-h-[55vh]"
             />
 
             {/* The target objects, as a selector and a hint. */}
@@ -210,6 +213,7 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
                 </ul>
             </div>
         </section>
+        </>
     );
 }
 
