@@ -551,6 +551,7 @@ model Player {
   xpLedger          XpLedgerEntry[]
   journeyStages     JourneyStage[]
   astroPresences    AstroPresence[]
+  attendanceMarks   AttendanceMark[]
   astroGuesses      AstroGuess[]
   orbitLabRuns      OrbitLabRun[]
   orbitLabSteps     OrbitLabStep[]
@@ -2777,4 +2778,54 @@ model ConnectorReadDay {
 
   @@id([playerId, day])
   @@index([day], map: "idx_connector_read_day")
+}
+
+// Dấu ấn 9K giai đoạn 1 (docs/nghiep-vu/143-dau-an-theo-mau-poap.md): đợt phát
+// dấu ấn offline bằng mã QR ở quầy (mã đổi mỗi 60 phút, chỉ lưu bản băm),
+// dấu ấn nhận được lưu một hàng duy nhất cho mỗi người chơi mỗi đợt.
+model ClaimDrop {
+  slug        String   @id @db.VarChar(64)
+  title       String   @db.VarChar(200) // admin đặt tên đợt, hiện nguyên văn cho người chơi
+  emoji       String   @default("✦") @db.VarChar(8)
+  startsAt    DateTime @db.Timestamptz
+  endsAt      DateTime @db.Timestamptz
+  maxClaims   Int? // null = không trần
+  active      Boolean  @default(true)
+  createdById String?  @db.Uuid // admin tạo đợt; không khoá ngoại để xoá admin không mất đợt
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @default(now()) @db.Timestamptz
+
+  marks AttendanceMark[]
+  codes ClaimCode[]
+
+  @@index([startsAt, endsAt], map: "idx_claim_drop_window")
+}
+
+model AttendanceMark {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  playerId       String   @db.Uuid
+  dropSlug       String   @db.VarChar(64)
+  source         String   @default("OFFLINE_QR") @db.VarChar(20)
+  idempotencyKey String   @unique @db.VarChar(200) // "mark:<dropSlug>:<playerId>"
+  createdAt      DateTime @default(now()) @db.Timestamptz
+
+  player Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  drop   ClaimDrop @relation(fields: [dropSlug], references: [slug], onDelete: Cascade)
+
+  @@unique([playerId, dropSlug])
+  @@index([dropSlug, createdAt], map: "idx_attendance_mark_drop_created")
+}
+
+model ClaimCode {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  dropSlug  String    @db.VarChar(64)
+  codeHash  String    @unique @db.VarChar(64) // sha256("<dropSlug>:<6 số>"); mã thô chỉ ở màn hình quầy
+  expiresAt DateTime  @db.Timestamptz
+  maxUses   Int? // null = mọi người chơi khác nhau trong cửa sổ này đều nhận được (mã xoay vòng 60 phút)
+  uses      Int       @default(0)
+  createdAt DateTime  @default(now()) @db.Timestamptz
+
+  drop ClaimDrop @relation(fields: [dropSlug], references: [slug], onDelete: Cascade)
+
+  @@index([dropSlug, expiresAt], map: "idx_claim_code_drop_expires")
 }

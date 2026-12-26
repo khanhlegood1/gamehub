@@ -39,6 +39,7 @@ const ja: PassportCopy = {
         times: '{n} 回参加',
         empty: 'イベントの条件を満たすと、ここにスタンプが押されます。',
         note: 'このパスポートを見られる人だけがスタンプのページを見られます。',
+        claimHint: '受付でスタンプを受け取る',
     },
     garage: {
         title: 'Chip のガレージ',

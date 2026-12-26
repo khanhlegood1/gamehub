@@ -2111,6 +2111,42 @@ const zh: Catalogue = {
         "查看护照",
     "marks.common":
         "你们有 {n} 枚共同印记",
+    "marks.claimTitle":
+        "领取 9K 印记",
+    "marks.claimIntro":
+        "扫描摊位屏幕上的二维码（或输入发放代码），然后输入摊位上显示的 6 位数字。",
+    "marks.dropLabel":
+        "发放代码",
+    "marks.codeLabel":
+        "摊位上的 6 位数字",
+    "marks.receive":
+        "领取印记",
+    "marks.cameraOff":
+        "无法打开相机——请在下方手动输入发放代码和 6 位数字。",
+    "marks.claimedTitle":
+        "已领取印记！",
+    "marks.claimedText":
+        "印记已进入你的护照。每人每次发放只能领取一枚。",
+    "marks.alreadyText":
+        "你已经有这枚印记了——不能领取第二枚。",
+    "marks.signInNeeded":
+        "登录 Game9K 账号即可领取印记。",
+    "marks.errorGeneric":
+        "暂未能领取。请稍后再试。",
+    "marks.code_invalid":
+        "代码不正确或已过期——查看摊位屏幕后重新输入。",
+    "marks.code_used":
+        "此代码使用次数已满——请在摊位获取最新代码。",
+    "marks.full":
+        "本次发放名额已满。",
+    "marks.ended":
+        "本次发放已结束。",
+    "marks.not_started":
+        "本次发放尚未开启。",
+    "marks.inactive":
+        "本次发放未开启。",
+    "marks.not_found":
+        "未找到此次发放。",
     "profile.level":
         "等级",
     "profile.longestStreak":

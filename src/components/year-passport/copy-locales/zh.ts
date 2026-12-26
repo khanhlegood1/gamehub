@@ -39,6 +39,7 @@ const zh: PassportCopy = {
         times: '参加 {n} 次',
         empty: '达成一场活动的条件，就会在这里盖上一枚印章。',
         note: '只有能查看这本护照的人才能看到印记页。',
+        claimHint: '在摊位领取印记',
     },
     garage: {
         title: 'Chip 的车库',

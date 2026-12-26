@@ -39,6 +39,7 @@ const it: PassportCopy = {
         times: '{n} partecipazioni',
         empty: 'Completa la condizione di un evento e qui arriva un timbro.',
         note: 'Solo chi vede questo passaporto vede la pagina dei marchi.',
+        claimHint: 'Ritira il marchio allo stand',
     },
     garage: {
         title: 'Il garage di Chip',

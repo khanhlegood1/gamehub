@@ -39,6 +39,7 @@ const es: PassportCopy = {
         times: '{n} asistencias',
         empty: 'Cumple la condición de un evento y aquí aparece un sello.',
         note: 'Solo quien puede ver este pasaporte ve la página de marcas.',
+        claimHint: 'Recibe tu marca en el puesto',
     },
     garage: {
         title: 'El garaje de Chip',

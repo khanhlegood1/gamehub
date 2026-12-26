@@ -2111,6 +2111,42 @@ const en: Catalogue = {
         "View passport",
     "marks.common":
         "You both have {n} marks in common",
+    "marks.claimTitle":
+        "Claim your 9K mark",
+    "marks.claimIntro":
+        "Scan the QR on the kiosk screen (or type the drop code), then enter the 6 digits shown at the kiosk.",
+    "marks.dropLabel":
+        "Drop code",
+    "marks.codeLabel":
+        "6 digits at the kiosk",
+    "marks.receive":
+        "Claim mark",
+    "marks.cameraOff":
+        "Camera unavailable — type the drop code and the 6 digits below.",
+    "marks.claimedTitle":
+        "Mark claimed!",
+    "marks.claimedText":
+        "The mark is in your passport. Everyone gets one mark per drop.",
+    "marks.alreadyText":
+        "You already have this mark — a second one cannot be claimed.",
+    "marks.signInNeeded":
+        "Sign in with your Game9K account to claim a mark.",
+    "marks.errorGeneric":
+        "Could not claim yet. Try again in a few minutes.",
+    "marks.code_invalid":
+        "Code is wrong or expired — check the kiosk screen and try again.",
+    "marks.code_used":
+        "This code has reached its limit — get the newest code at the kiosk.",
+    "marks.full":
+        "This drop is full.",
+    "marks.ended":
+        "This drop has ended.",
+    "marks.not_started":
+        "This drop has not opened yet.",
+    "marks.inactive":
+        "This drop is not open.",
+    "marks.not_found":
+        "Drop not found.",
     "profile.level":
         "Level",
     "profile.longestStreak":

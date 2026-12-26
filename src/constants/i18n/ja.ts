@@ -2111,6 +2111,42 @@ const ja: Catalogue = {
         "パスポートを見る",
     "marks.common":
         "{n} 個の共通スタンプ",
+    "marks.claimTitle":
+        "9Kスタンプを受け取る",
+    "marks.claimIntro":
+        "受付画面のQRを読み取る（または配布コードを入力）して、受付に表示された6桁を入力してください。",
+    "marks.dropLabel":
+        "配布コード",
+    "marks.codeLabel":
+        "受付の6桁",
+    "marks.receive":
+        "スタンプを受け取る",
+    "marks.cameraOff":
+        "カメラを開けませんでした。下に配布コードと6桁を入力してください。",
+    "marks.claimedTitle":
+        "スタンプを受け取りました！",
+    "marks.claimedText":
+        "スタンプはパスポートに入りました。1回の配布につき1人1つまでです。",
+    "marks.alreadyText":
+        "すでにこのスタンプを持っています。2つ目を受け取ることはできません。",
+    "marks.signInNeeded":
+        "スタンプを受け取るにはGame9Kアカウントでログインしてください。",
+    "marks.errorGeneric":
+        "まだ受け取れませんでした。数分後にもう一度お試しください。",
+    "marks.code_invalid":
+        "コードが違うか期限切れです。受付画面を確認して入力し直してください。",
+    "marks.code_used":
+        "このコードは上限に達しました。受付で最新のコードを受け取ってください。",
+    "marks.full":
+        "この配布は定員に達しました。",
+    "marks.ended":
+        "この配布は終了しました。",
+    "marks.not_started":
+        "この配布はまだ始まっていません。",
+    "marks.inactive":
+        "この配布は開かれていません。",
+    "marks.not_found":
+        "配布が見つかりません。",
     "profile.level":
         "レベル",
     "profile.longestStreak":

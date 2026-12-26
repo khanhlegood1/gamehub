@@ -2111,6 +2111,42 @@ const pt: Catalogue = {
         "Ver passaporte",
     "marks.common":
         "Em comum: {n} marcas",
+    "marks.claimTitle":
+        "Resgata a tua marca 9K",
+    "marks.claimIntro":
+        "Digitaliza o QR no ecrã do balcão (ou escreve o código da entrega) e depois introduz os 6 dígitos mostrados no balcão.",
+    "marks.dropLabel":
+        "Código da entrega",
+    "marks.codeLabel":
+        "6 dígitos do balcão",
+    "marks.receive":
+        "Resgatar marca",
+    "marks.cameraOff":
+        "Câmara indisponível — escreve abaixo o código da entrega e os 6 dígitos.",
+    "marks.claimedTitle":
+        "Marca resgatada!",
+    "marks.claimedText":
+        "A marca já está no teu passaporte. Cada pessoa recebe uma marca por entrega.",
+    "marks.alreadyText":
+        "Já tens esta marca — não é possível resgatar uma segunda.",
+    "marks.signInNeeded":
+        "Inicia sessão com a tua conta Game9K para resgatar uma marca.",
+    "marks.errorGeneric":
+        "Ainda não foi possível resgatar. Tenta de novo dentro de alguns minutos.",
+    "marks.code_invalid":
+        "Código errado ou expirado — vê o ecrã do balcão e tenta de novo.",
+    "marks.code_used":
+        "Este código atingiu o limite — pede o código mais recente no balcão.",
+    "marks.full":
+        "Esta entrega está completa.",
+    "marks.ended":
+        "Esta entrega terminou.",
+    "marks.not_started":
+        "Esta entrega ainda não abriu.",
+    "marks.inactive":
+        "Esta entrega não está aberta.",
+    "marks.not_found":
+        "Entrega não encontrada.",
     "profile.level":
         "Nível",
     "profile.longestStreak":

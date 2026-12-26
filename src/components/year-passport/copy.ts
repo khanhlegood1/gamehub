@@ -44,6 +44,7 @@ const vi = {
         times: '{n} lần tham dự',
         empty: 'Đủ điều kiện một sự kiện là có một con dấu ở đây.',
         note: 'Chỉ người xem được hộ chiếu này mới thấy trang dấu ấn.',
+        claimHint: 'Nhận dấu ấn ở quầy',
     },
     garage: { title: 'Garage của Chip', owned: 'Đã có {have}/{total} món' },
     share: {
@@ -129,6 +130,7 @@ const en: typeof vi = {
         times: '{n} attendances',
         empty: 'Meet a milestone at an event and a stamp lands here.',
         note: 'Only people who can view this passport see the marks page.',
+        claimHint: 'Claim a mark at the kiosk',
     },
     garage: { title: "Chip's Garage", owned: '{have} of {total} items' },
     share: {

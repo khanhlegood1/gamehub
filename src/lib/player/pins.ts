@@ -9,6 +9,7 @@ import { levelForXp } from '@/src/lib/gamification/rules';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { vnDay } from './ids';
 import type { AttendanceMark } from '@/src/lib/marks/marks';
+import { storedMarksOfPlayers } from '@/src/lib/marks/server';
 
 export const MAX_PINS = 3;
 
@@ -132,7 +133,12 @@ async function marksOfPlayers(ids: string[]): Promise<AttendanceMark[]> {
     ]);
     const marks: AttendanceMark[] = started.map((e, i) => ({ id: e.badge, value: seasonal[i], target: e.badgeDays, earned: seasonal[i] >= e.badgeDays }));
     if (astro >= 1) marks.push({ id: 'astroThere', value: astro, target: 1, earned: true });
-    return marks.filter((m) => m.earned);
+    const earned = marks.filter((m) => m.earned);
+    // Phase 1 (doc 143): stored offline marks join the same strip.
+    for (const s of await storedMarksOfPlayers(ids, new Date())) {
+        earned.push({ id: s.slug, value: 1, target: 1, earned: true, title: s.title, emoji: s.emoji });
+    }
+    return earned;
 }
 
 /** Earned Dấu ấn 9K of an account (doc 143): the profile strip and "marks in common". */
