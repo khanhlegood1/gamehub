@@ -6990,6 +6990,34 @@ const ko: Catalogue = {
         "{date}에 열림",
     "edu.subject.history":
         "역사",
+    "chipQuiz.hubTitle":
+        "모든 퀴즈",
+    "chipQuiz.progress":
+        "퀴즈 {total}개 중 {n}개를 풀었어요",
+    "chipQuiz.local":
+        "이 기기에만 저장돼요. 점수는 없어요.",
+    "chipQuiz.all":
+        "전체",
+    "chipQuiz.other":
+        "기타",
+    "chipQuiz.done":
+        "완료",
+    "chipQuiz.questions":
+        "{n}문제",
+    "chipQuiz.invite":
+        "이 게임을 얼마나 아는지 확인해 보세요. 몇 번이든 다시 고를 수 있어요.",
+    "chipQuiz.share":
+        "퀴즈 공유",
+    "chipQuiz.copied":
+        "링크를 복사했어요",
+    "chipQuiz.next":
+        "안 푼 퀴즈 풀기",
+    "chipQuiz.back":
+        "퀴즈 목록",
+    "seo.chipQuizGame.title":
+        "{game} 퀴즈: Chip의 질문",
+    "seo.chipQuizGame.description":
+        "Game9K의 {game}에 관한 짧은 세 문제. 점수 없이 몇 번이든 도전하세요.",
 };
 
 export default ko;

@@ -6992,6 +6992,34 @@ const vi = {
         "Mở ngày {date}",
     "edu.subject.history":
         "Lịch sử",
+    "chipQuiz.hubTitle":
+        "Tất cả câu đố",
+    "chipQuiz.progress":
+        "Bạn đã giải {n} trên {total} bộ câu đố",
+    "chipQuiz.local":
+        "Chỉ lưu trên máy này, không chấm điểm.",
+    "chipQuiz.all":
+        "Tất cả",
+    "chipQuiz.other":
+        "Khác",
+    "chipQuiz.done":
+        "Đã giải",
+    "chipQuiz.questions":
+        "{n} câu hỏi",
+    "chipQuiz.invite":
+        "Thử xem bạn biết gì về game này. Chọn lại bao nhiêu lần cũng được.",
+    "chipQuiz.share":
+        "Chia sẻ câu đố",
+    "chipQuiz.copied":
+        "Đã chép đường dẫn",
+    "chipQuiz.next":
+        "Câu đố chưa giải",
+    "chipQuiz.back":
+        "Tất cả câu đố",
+    "seo.chipQuizGame.title":
+        "Câu đố về {game}: Chip đố bạn",
+    "seo.chipQuizGame.description":
+        "Ba câu hỏi ngắn về game {game} trên Game9K. Không chấm điểm, chọn lại bao nhiêu lần cũng được.",
 };
 
 export type TranslationKey = keyof typeof vi;

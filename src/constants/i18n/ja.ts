@@ -6990,6 +6990,34 @@ const ja: Catalogue = {
         "{date} に公開",
     "edu.subject.history":
         "歴史",
+    "chipQuiz.hubTitle":
+        "すべてのクイズ",
+    "chipQuiz.progress":
+        "{total}個中{n}個のクイズをクリアしました",
+    "chipQuiz.local":
+        "この端末にのみ保存されます。採点はありません。",
+    "chipQuiz.all":
+        "すべて",
+    "chipQuiz.other":
+        "その他",
+    "chipQuiz.done":
+        "クリア済み",
+    "chipQuiz.questions":
+        "{n}問",
+    "chipQuiz.invite":
+        "このゲームについて何を知っているか試しましょう。何度でも選び直せます。",
+    "chipQuiz.share":
+        "クイズをシェア",
+    "chipQuiz.copied":
+        "リンクをコピーしました",
+    "chipQuiz.next":
+        "未クリアのクイズへ",
+    "chipQuiz.back":
+        "クイズ一覧",
+    "seo.chipQuizGame.title":
+        "{game}クイズ：Chipからの問題",
+    "seo.chipQuizGame.description":
+        "Game9Kの{game}についての短い3問。採点なし、何度でも挑戦できます。",
 };
 
 export default ja;

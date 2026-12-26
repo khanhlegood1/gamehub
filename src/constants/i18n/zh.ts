@@ -6990,6 +6990,34 @@ const zh: Catalogue = {
         "{date} 开放",
     "edu.subject.history":
         "历史",
+    "chipQuiz.hubTitle":
+        "全部小测验",
+    "chipQuiz.progress":
+        "你已完成 {total} 个测验中的 {n} 个",
+    "chipQuiz.local":
+        "仅保存在本设备上，不打分。",
+    "chipQuiz.all":
+        "全部",
+    "chipQuiz.other":
+        "其他",
+    "chipQuiz.done":
+        "已完成",
+    "chipQuiz.questions":
+        "{n} 道题",
+    "chipQuiz.invite":
+        "看看你对这款游戏了解多少，可以随意重试。",
+    "chipQuiz.share":
+        "分享此测验",
+    "chipQuiz.copied":
+        "链接已复制",
+    "chipQuiz.next":
+        "下一个未完成的测验",
+    "chipQuiz.back":
+        "全部小测验",
+    "seo.chipQuizGame.title":
+        "{game}小测验：Chip 考考你",
+    "seo.chipQuizGame.description":
+        "关于 Game9K 游戏{game}的三道小题。不打分，可随意重试。",
 };
 
 export default zh;

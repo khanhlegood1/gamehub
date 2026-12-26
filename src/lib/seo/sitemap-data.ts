@@ -12,6 +12,7 @@ import { SITEMAP_PAGES, isPrivatePath, localizedEntries, type SitemapEntry, type
 import { languageLinks } from './alternates';
 import { wikiSitemapEntries } from '@/src/lib/wiki/seo';
 import { NEWS, NEWS_LOCALES, newsCover, newsPath } from '@/src/lib/news/articles';
+import { quizGames, quizPath } from '@/src/lib/quiz/catalog';
 
 /** Games search engines may index: playable (not hidden by an admin), not removed, in the selection or from a studio. */
 export async function indexableGames() {
@@ -38,7 +39,9 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         // Thiệp Giáng sinh (doc 141): tạm chỉ bản tiếng Việt, như bài viết — các ngôn ngữ khác theo sau.
         const pathsOnly = paths.filter((p) => p !== '/chip/holiday-card' && !isPrivatePath(p));
         const holidayCard: SitemapEntry = { loc: absoluteUrl('/chip/holiday-card'), only: ['vi'] };
-        return [...pathsOnly.map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), holidayCard, ...news, ...wikiSitemapEntries()];
+        // The quiz hub and one page per quiz; questions are written in Vietnamese and English.
+        const quizzes = ['/chip/quiz', ...quizGames().map((g) => quizPath(g.id))].map((p): SitemapEntry => ({ loc: absoluteUrl(p), only: ['vi', 'en'] }));
+        return [...quizzes, ...pathsOnly.map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), holidayCard, ...news, ...wikiSitemapEntries()];
     }
     const games = await indexableGames();
     if (file === 'categories') {
