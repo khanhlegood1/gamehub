@@ -33,6 +33,8 @@ interface TargetObject3D {
 }
 
 const PI = Math.PI;
+/** Printed size on each object, in the object's own units. */
+const SIZE: Record<TargetObject, number> = { laptop: 1, phone: 0.75, box: 0.8 };
 const mat = (color: number, extra: THREE.MeshStandardMaterialParameters = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.25, ...extra });
 const glow = (color: number) => mat(color, { emissive: color, emissiveIntensity: 1.1 });
@@ -97,78 +99,80 @@ export function createStickerScene(
         scene.add(group);
     };
 
-    // Laptop: a base and an open lid. The lid's top face is the stickerable surface.
-    const laptop = new THREE.Group();
-    laptop.position.set(-3.4, -1.2, 0);
-    laptop.rotation.y = 0.5;
-    add(laptop, box(3.2, 0.16, 2.2), mat(0xdad7d0, { metalness: 0.6, roughness: 0.3 }), 0, 0, 0);
-    const lid = add(laptop, box(3.1, 0.08, 2.1), mat(0xe6e8ed, { metalness: 0.5, roughness: 0.35 }), 0, 0.1, -1.0);
-    lid.rotation.x = -1.15;
-    add(laptop, box(3.0, 0.02, 2.0), mat(0x121317, { roughness: 0.2 }), 0, 0.12, -0.95).rotation.x = -1.15;
-    // The stickerable face: a plane on the lid, oriented with the lid's own rotation.
-    const lidFace = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 2.0), mat(0xeceef5, { metalness: 0.4, roughness: 0.4 }));
-    lidFace.position.set(0, 0.13, -1.0);
-    lidFace.rotation.copy(lid.rotation);
-    lidFace.rotation.x = lid.rotation.x;
-    laptop.add(lidFace);
-    const lidNormalLocal = new THREE.Vector3(0, 1, 0).applyQuaternion(lidFace.quaternion);
-    register('laptop', laptop, [{ mesh: lidFace, normal: lidNormalLocal }]);
+    /** Outward normal of a flat face, in its object's local frame (a plane faces +z). */
+    const surfaceOf = (mesh: THREE.Mesh): Surface => ({ mesh, normal: new THREE.Vector3(0, 0, 1).applyQuaternion(mesh.quaternion).round() });
+    const face = (parent: THREE.Object3D, w: number, h: number, color: number, x: number, y: number, z: number, turn = 0) => {
+        const o = add(parent, new THREE.PlaneGeometry(w, h), mat(color, { metalness: 0.2, roughness: 0.6 }), x, y, z);
+        o.rotation.y = turn;
+        return o;
+    };
 
-    // Phone: a thin slab standing on the floor. The back face is the stickerable surface.
+    // Laptop: a base and a lid hinged on the back edge. Its back is turned to the camera, to be printed on.
+    const laptop = new THREE.Group();
+    laptop.position.set(-2.8, -2.1, 0);
+    laptop.rotation.y = PI + 0.35;
+    add(laptop, box(3, 0.14, 2), mat(0xb9bec9, { metalness: 0.5, roughness: 0.35 }), 0, 0, 0);
+    add(laptop, box(2.6, 0.02, 1), mat(0x2a2f3d), 0, 0.08, -0.2);
+    const lid = new THREE.Group();
+    lid.position.set(0, 0.07, -1);
+    lid.rotation.x = -0.18;
+    laptop.add(lid);
+    add(lid, box(3, 2, 0.08), mat(0xc9ced8, { metalness: 0.5, roughness: 0.35 }), 0, 1, 0);
+    add(lid, box(2.8, 1.8, 0.02), mat(0x121a33, { roughness: 0.2 }), 0, 1, 0.045);
+    const lidFace = face(lid, 3, 2, 0xe6e8ed, 0, 1, -0.045, PI);
+    // The face sits inside the hinge group, so its normal carries the lid's tilt.
+    register('laptop', laptop, [{ mesh: lidFace, normal: new THREE.Vector3(0, 0, -1).applyQuaternion(lid.quaternion) }]);
+
+    // Phone: a slab standing on the floor, back to the camera.
     const phone = new THREE.Group();
-    phone.position.set(0.2, -0.9, 0.4);
-    phone.rotation.y = -0.4;
-    add(phone, box(0.75, 1.5, 0.08), mat(0xdad7d0, { metalness: 0.7, roughness: 0.25 }), 0, 0, 0);
-    add(phone, box(0.68, 1.4, 0.02), mat(0x0f1013, { roughness: 0.15 }), 0, 0, 0.045);
-    add(phone, cyl(0.06, 0.06, 0.04), mat(0x162238, { metalness: 0.8 }), 0, 0.5, 0.05).rotation.x = PI / 2;
-    const phoneBack = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.45), mat(0xe6e8ed, { metalness: 0.5, roughness: 0.35 }));
-    phoneBack.position.set(0, 0, -0.045);
-    phoneBack.rotation.y = PI;
-    phone.add(phoneBack);
-    const phoneNormalLocal = new THREE.Vector3(0, 0, -1).applyQuaternion(phoneBack.quaternion);
-    register('phone', phone, [{ mesh: phoneBack, normal: phoneNormalLocal }]);
+    phone.position.set(0.1, -1.1, 0.6);
+    phone.rotation.y = PI - 0.15;
+    add(phone, box(1.1, 2.1, 0.1), mat(0x8f97a8, { metalness: 0.6, roughness: 0.3 }), 0, 0, 0);
+    add(phone, box(1, 2, 0.02), mat(0x121a33, { roughness: 0.15 }), 0, 0, 0.06);
+    const phoneBack = face(phone, 1.06, 2.06, 0xe6e8ed, 0, 0, -0.052, PI);
+    add(phone, cyl(0.1, 0.1, 0.04), mat(0x162238, { metalness: 0.8 }), 0.3, 0.8, -0.07).rotation.x = PI / 2;
+    register('phone', phone, [surfaceOf(phoneBack)]);
 
     // Box: a cardboard carton. All four vertical sides are stickerable.
     const boxGroup = new THREE.Group();
-    boxGroup.position.set(3.4, -1.2, 0);
-    boxGroup.rotation.y = -0.6;
-    add(boxGroup, box(1.5, 1.2, 1.2), mat(0xd9b27a, { roughness: 0.85 }), 0, 0, 0);
-    add(boxGroup, box(1.52, 0.12, 1.22), mat(0xb58a52, { roughness: 0.9 }), 0, 0.5, 0);
-    add(boxGroup, box(1.52, 1.22, 0.1), mat(0xc79a64, { roughness: 0.9 }), 0, 0, 0.6);
-    const boxFaces: Surface[] = [];
-    for (const [nx, nz, px, pz, w, h] of [
-        [0, 1, 0, 0.6, 1.5, 1.2],
-        [0, -1, 0, -0.6, 1.5, 1.2],
-        [1, 0, 0.75, 0, 1.2, 1.2],
-        [-1, 0, -0.75, 0, 1.2, 1.2],
-    ] as const) {
-        const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(0xd9b27a, { roughness: 0.85 }));
-        face.position.set(px, 0, pz);
-        face.lookAt(new THREE.Vector3(px + nx, 0, pz + nz));
-        boxGroup.add(face);
-        const normal = new THREE.Vector3(nx, 0, nz);
-        boxFaces.push({ mesh: face, normal });
-    }
-    register('box', boxGroup, boxFaces);
+    boxGroup.position.set(2.8, -1.45, 0);
+    boxGroup.rotation.y = -0.45;
+    add(boxGroup, box(1.8, 1.5, 1.5), mat(0xb58a52, { roughness: 0.9 }), 0, 0, 0);
+    add(boxGroup, box(0.3, 0.02, 1.52), mat(0xe2c892, { roughness: 0.6 }), 0, 0.76, 0);
+    register('box', boxGroup, [
+        surfaceOf(face(boxGroup, 1.8, 1.5, 0xd9b27a, 0, 0, 0.752)),
+        surfaceOf(face(boxGroup, 1.8, 1.5, 0xd9b27a, 0, 0, -0.752, PI)),
+        surfaceOf(face(boxGroup, 1.5, 1.5, 0xc79a64, 0.902, 0, 0, PI / 2)),
+        surfaceOf(face(boxGroup, 1.5, 1.5, 0xc79a64, -0.902, 0, 0, -PI / 2)),
+    ]);
 
     // ── Placed stickers ─────────────────────────────────────────────────────────────
     const textures = new Map<string, THREE.Texture>();
     const stickerMeshes = new Map<string, THREE.Mesh>();
 
+    /**
+     * SVG art is drawn to a canvas first: WebGL cannot reliably upload an SVG that has no
+     * width/height. Every sticker lands centred on a square, so its shape is kept.
+     */
     const loadTexture = (art: string): THREE.Texture => {
         const cached = textures.get(art);
         if (cached) return cached;
-        const tex = new THREE.TextureLoader().load(art);
+        const surface = document.createElement('canvas');
+        surface.width = surface.height = 256;
+        const tex = new THREE.CanvasTexture(surface);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
         textures.set(art, tex);
+        const img = new Image();
+        img.onload = () => {
+            const k = 256 / Math.max(img.width || 256, img.height || 256);
+            const w = (img.width || 256) * k;
+            const h = (img.height || 256) * k;
+            surface.getContext('2d')?.drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h);
+            tex.needsUpdate = true;
+        };
+        img.src = art;
         return tex;
-    };
-
-    /** A sticker's aspect ratio from its texture, with a safe default. */
-    const aspectOf = (tex: THREE.Texture): number => {
-        const img = tex.image as HTMLImageElement | undefined;
-        return img && img.width && img.height ? img.width / img.height : 1;
     };
 
     const rebuildStickers = (list: PlacedSticker[]) => {
@@ -182,18 +186,17 @@ export function createStickerScene(
             const target = targets.find((t) => t.id === s.target);
             if (!target) continue;
             const tex = loadTexture(s.art);
-            const aspect = aspectOf(tex);
-            const w = s.size;
-            const h = w / aspect;
             const mesh = new THREE.Mesh(
-                new THREE.PlaneGeometry(w, h),
-                new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }),
+                new THREE.PlaneGeometry(s.size, s.size),
+                new THREE.MeshBasicMaterial({ map: tex, color: 0xcccccc, transparent: true, side: THREE.DoubleSide, depthWrite: false }),
             );
-            // The sticker sits on the first surface of its target, offset outward.
-            const surface = target.surfaces[0];
-            mesh.position.set(s.x, s.y, s.z);
-            mesh.quaternion.copy(surface.mesh.quaternion);
-            mesh.rotation.z = (s.rotation * PI) / 180;
+            // Lie flat on the face that was hit, a hair above it so it never flickers.
+            const normal = new THREE.Vector3(s.nx, s.ny, s.nz);
+            const surface = target.surfaces.reduce((a, b) => (b.normal.dot(normal) > a.normal.dot(normal) ? b : a));
+            mesh.position.set(s.x, s.y, s.z).addScaledVector(normal, 0.012);
+            surface.mesh.getWorldQuaternion(mesh.quaternion);
+            mesh.quaternion.premultiply(target.group.getWorldQuaternion(new THREE.Quaternion()).invert());
+            mesh.rotateZ((s.rotation * PI) / 180);
             target.group.add(mesh);
             mesh.userData.stickerId = s.id;
             stickerMeshes.set(s.id, mesh);
@@ -208,7 +211,8 @@ export function createStickerScene(
     dragMesh.visible = false;
     dragMesh.renderOrder = 10;
     scene.add(dragMesh);
-    let dragAspect = 1;
+    // 0 = no sticker in hand: a drag turns the view, a tap removes a sticker.
+    let dragAspect = 0;
 
     const ray = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
@@ -225,17 +229,14 @@ export function createStickerScene(
                 if (hits.length) {
                     const world = hits[0].point.clone();
                     const local = t.group.worldToLocal(world);
-                    // The normal, brought into the object's local frame.
-                    const normalWorld = s.normal.clone().applyQuaternion(t.group.quaternion).normalize();
-                    const normalLocal = t.group.worldToLocal(normalWorld.clone()).normalize();
                     return {
                         target: t.id,
                         x: local.x,
                         y: local.y,
                         z: local.z,
-                        nx: normalLocal.x,
-                        ny: normalLocal.y,
-                        nz: normalLocal.z,
+                        nx: s.normal.x,
+                        ny: s.normal.y,
+                        nz: s.normal.z,
                     };
                 }
             }
@@ -248,9 +249,9 @@ export function createStickerScene(
     let pinch = 0;
     let zoom = 1;
     let theta = 0;
-    let phi = 1.28;
+    let phi = 1.3;
     let touched = false;
-    const view = { y: 0.6, r: 13.5, w: 10 };
+    const view = { y: -1, r: 8.5, w: 11 };
     const look = new THREE.Vector3(0, view.y, 0);
     const goal = new THREE.Vector3();
 
@@ -273,9 +274,10 @@ export function createStickerScene(
             if (pinch) zoom = THREE.MathUtils.clamp((zoom * pinch) / d, 0.5, 1.5);
             pinch = d;
             moved = 99;
-        } else if (dragAspect) {
-            // A single drag with a sticker held: follow the cursor, billboarded to the camera.
-            const hit = hitTarget(e.clientX, e.clientY);
+        } else {
+            // A sticker in hand follows the pointer over an object; dragging anywhere else turns the view.
+            const hit = dragAspect ? hitTarget(e.clientX, e.clientY) : null;
+            dragMesh.visible = !!hit;
             if (hit) {
                 const target = targets.find((t) => t.id === hit.target)!;
                 tmpVec.set(hit.x, hit.y, hit.z);
@@ -284,34 +286,25 @@ export function createStickerScene(
                     new THREE.Vector3(hit.nx, hit.ny, hit.nz).applyQuaternion(target.group.quaternion),
                     0.02,
                 );
-                dragMesh.visible = true;
             } else {
-                dragMesh.visible = false;
+                theta -= dx * 0.006;
+                phi = THREE.MathUtils.clamp(phi - dy * 0.004, 0.6, 1.65);
             }
-        } else {
-            theta -= dx * 0.006;
-            phi = THREE.MathUtils.clamp(phi - dy * 0.004, 0.6, 1.65);
         }
     };
     const up = (e: PointerEvent) => {
         if (!pointers.delete(e.pointerId) || e.type !== 'pointerup' || moved > 8) return;
-        if (dragAspect) {
-            const hit = hitTarget(e.clientX, e.clientY);
-            if (hit) {
-                const size = THREE.MathUtils.clamp(dragAspect > 1 ? 1.2 : 0.9, 0.3, 1.0);
-                onDrop(hit, size);
-            }
-            dragMesh.visible = false;
-        } else {
-            // A tap without a drag: pick a placed sticker to remove it.
-            const r = canvas.getBoundingClientRect();
-            ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-            ray.setFromCamera(ndc, camera);
-            const hit = ray.intersectObjects([...stickerMeshes.values()], false)[0];
-            if (hit) {
-                onPickSticker((hit.object as THREE.Mesh).userData.stickerId as string);
-            }
+        const r = canvas.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
+        ray.setFromCamera(ndc, camera);
+        const printed = ray.intersectObjects([...stickerMeshes.values()], false)[0];
+        dragMesh.visible = false;
+        if (printed) {
+            onPickSticker(printed.object.userData.stickerId as string);
+            return;
         }
+        const hit = dragAspect ? hitTarget(e.clientX, e.clientY) : null;
+        if (hit) onDrop(hit, SIZE[hit.target]);
     };
     const wheel = (e: WheelEvent) => {
         if (!e.ctrlKey) return;
@@ -351,14 +344,15 @@ export function createStickerScene(
     let visible = true;
     const seen = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
     seen.observe(canvas);
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     renderer.setAnimationLoop(() => {
-        const dt = Math.min(clock.getDelta(), 0.05);
+        timer.update();
+        const dt = Math.min(timer.getDelta(), 0.05);
         if (!visible) return;
-        const t = still ? 0 : clock.elapsedTime;
+        const t = still ? 0 : timer.getElapsed();
         const k = still || first ? 1 : 1 - Math.exp(-dt * 4);
         first = false;
-        if (!still && !touched) theta += dt * 0.1;
+        if (!still && !touched) theta = Math.sin(t * 0.4) * 0.2;
         starField.rotation.y = t * 0.006;
         goal.set(0, view.y, 0);
         let radius = Math.max(view.r, view.w / camera.aspect);
@@ -376,13 +370,12 @@ export function createStickerScene(
         showDrag(art: string, aspect: number) {
             dragAspect = aspect;
             const tex = loadTexture(art);
-            const w = 1.2;
-            const h = w / aspect;
             dragMesh.geometry.dispose();
-            dragMesh.geometry = new THREE.PlaneGeometry(w, h);
+            dragMesh.geometry = new THREE.PlaneGeometry(1, 1);
             (dragMesh.material as THREE.MeshBasicMaterial).map = tex;
-            (dragMesh.material as THREE.MeshBasicMaterial).transparent = true;
-            dragMesh.visible = true;
+            (dragMesh.material as THREE.MeshBasicMaterial).needsUpdate = true;
+            // Shown once the pointer is over an object.
+            dragMesh.visible = false;
         },
         /** Stop showing the drag preview. */
         hideDrag() {
