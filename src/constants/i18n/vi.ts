@@ -6566,6 +6566,8 @@ const vi = {
         "Giám khảo chọn",
     "owngame.g9k-animal-cell.title":
         "Chip Cắt Lát Tế Bào",
+    "owngame.g9k-robot-workshop.title":
+        "Xưởng Lắp Robot",
     "owngame.g9k-leaf-cell.title":
         "Chip Thăm Tế Bào Lá",
     "owngame.g9k-nerve-path.title":

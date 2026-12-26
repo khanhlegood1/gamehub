@@ -149,6 +149,12 @@
         "fps": 2,
         "slow": 90
     },
+    "g9k-robot-workshop": {
+        "kb": 65,
+        "webgl": false,
+        "fps": 58,
+        "slow": 0
+    },
     "g9k-leaf-cell": {
         "kb": 127,
         "webgl": false,
