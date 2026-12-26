@@ -308,7 +308,7 @@ export function PassportBook({ passport: p, name }: { passport: YearPassport; na
     }, []);
 
     const first = wide ? spreadOf(at) : at;
-    const shown = wide && first > 0 ? [first, first + 1] : [first];
+    const shown = wide && first > 0 ? [first, first + 1].filter((n) => n < PAGES) : [first];
     const back = wide ? (first <= 1 ? 0 : first - 2) : at - 1;
     const forward = wide ? (first === 0 ? 1 : first + 2) : at + 1;
     const canBack = first > 0;
