@@ -255,9 +255,9 @@ function Marks({ p, c, fmt }: PageProps) {
             </ul>
             <p className="pt-[3cqw] text-center text-[max(13px,3.8cqw)] leading-snug text-[#9A3412]">
                 {c.marks.note}{' '}
-                <a href="/me/marks/claim" className="font-semibold underline underline-offset-4 hover:opacity-80">
+                <Link href="/me/marks/claim" className="font-semibold underline underline-offset-4 hover:opacity-80">
                     {c.marks.claimHint} →
-                </a>
+                </Link>
             </p>
         </>
     );
