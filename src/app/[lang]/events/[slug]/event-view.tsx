@@ -24,6 +24,9 @@ import { useToday } from '@/src/components/season/use-season';
 import { EventSponsors } from '@/src/components/events/event-sponsors';
 import type { PublicSponsor } from '@/src/lib/sponsors/rules';
 import { playPath } from '@/src/data/play-path';
+import { MarkStamp } from '@/src/components/marks/mark-stamp';
+import { passportYearForStart } from '@/src/lib/marks/marks';
+import { passportPath } from '@/src/lib/year-passport/window';
 
 // T2: the Tết goal of the player's groups, only on the Tết 2027 page.
 const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });
@@ -185,13 +188,28 @@ function ScoreCard({ data, t, event }: { data: EventData; t: T; event: SeasonalE
                 <p className="mt-1 text-lg font-semibold text-color_text">{t('event.daysDone', { n: score.daysDone, total })}</p>
             </div>
             <div>
-                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t(`badge.${event.badge}.name` as TranslationKey)}</p>
-                <p className="mt-1 text-sm text-color_text">
-                    <span aria-hidden="true">{score.badge ? '🏅 ' : '🔒 '}</span>
-                    {score.badge ? t(event.copy.badgeEarned) : t(event.copy.badgeProgress, { target: event.badgeDays })}
-                </p>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-                    <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(pct * 100)}%` }} />
+                {/* Doc 143 · Dấu ấn 9K: this event's stamp, pressed into the passport once earned. */}
+                <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('marks.title')}</p>
+                <div className="mt-2 flex items-start gap-3">
+                    <span className="w-16 shrink-0">
+                        <MarkStamp mark={{ id: event.badge, value: score.daysDone, target: event.badgeDays, earned: score.badge }} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm text-color_text">
+                            {score.badge ? t(event.copy.badgeEarned) : t(event.copy.badgeProgress, { target: event.badgeDays })}
+                        </p>
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
+                            <div className="h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(pct * 100)}%` }} />
+                        </div>
+                        {score.badge ? (
+                            <Link
+                                href={passportPath(passportYearForStart(event.start))}
+                                className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-amber-400 px-4 text-sm font-semibold text-stone-900 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                            >
+                                🏅 {t('marks.viewPassport')}
+                            </Link>
+                        ) : null}
+                    </div>
                 </div>
             </div>
         </section>

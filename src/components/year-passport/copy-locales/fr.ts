@@ -33,6 +33,13 @@ const fr: PassportCopy = {
         title: 'Les cartes postales de Chip',
         empty: 'Cette place est pour les cartes postales que Chip envoie.',
     },
+    marks: {
+        title: 'Marques 9K',
+        days: '{have}/{target} jours',
+        times: '{n} participations',
+        empty: 'Remplis la condition d’un évènement et un tampon apparaît ici.',
+        note: 'Seules les personnes qui voient ce passeport voient la page des marques.',
+    },
     garage: {
         title: 'Le garage de Chip',
         owned: '{have} objets sur {total}',

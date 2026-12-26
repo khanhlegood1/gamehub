@@ -2105,6 +2105,12 @@ const ar: Catalogue = {
         "تعذّر التثبيت. حاول لاحقًا.",
     "profile.highlights":
         "الإنجازات",
+    "marks.title":
+        "علامات 9K",
+    "marks.viewPassport":
+        "عرض جواز السفر",
+    "marks.common":
+        "لديكما {n} من العلامات المشتركة",
     "profile.level":
         "المستوى",
     "profile.longestStreak":

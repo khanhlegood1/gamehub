@@ -20,11 +20,12 @@ import { NO_PAINT } from '@/src/lib/chip-items/paint';
 import { levelTitleKey, MAX_LEVEL } from '@/src/lib/gamification/rules';
 import { STAGES } from '@/src/lib/journey/stages';
 import { OgLogo } from '@/src/lib/og/logo';
+import { MarkStamp } from '@/src/components/marks/mark-stamp';
 import type { YearPassport } from '@/src/lib/year-passport/window';
 import { put, usePassportCopy, type PassportCopy } from './copy';
 
 const ART = '/brand/chip-items';
-const PAGES = 5;
+const PAGES = 6;
 /** Shorter than this the finger was tapping or scrolling, not turning a page. */
 const SWIPE_PX = 45;
 
@@ -227,6 +228,36 @@ function Postcards({ p, c }: PageProps) {
     );
 }
 
+/** Dấu ấn 9K (doc 143): the season's attendance stamps, earned or still to go. */
+function Marks({ p, c, fmt }: PageProps) {
+    if (p.marks.length === 0) {
+        return (
+            <div className="flex flex-1 flex-col items-center justify-center gap-[6cqw] text-center">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG */}
+                <img src="/brand/chip-fox/chip-wave.svg" alt="" width={400} height={400} loading="lazy" className="w-[52cqw]" />
+                <p className="max-w-[76cqw] text-[max(14px,4.4cqw)]">{c.marks.empty}</p>
+            </div>
+        );
+    }
+    return (
+        <>
+            <ul className="grid flex-1 grid-cols-2 content-start gap-[5cqw]">
+                {p.marks.map((m) => (
+                    <li key={m.id} className="flex min-w-0 flex-col items-center gap-[2.5cqw]">
+                        <span className="block w-[86%]">
+                            <MarkStamp mark={m} />
+                        </span>
+                        <span className="text-center text-[max(12px,3.8cqw)] font-semibold tabular-nums">
+                            {m.id === 'astroThere' ? put(c.marks.times, { n: fmt(m.value) }) : put(c.marks.days, { have: fmt(m.value), target: fmt(m.target) })}
+                        </span>
+                    </li>
+                ))}
+            </ul>
+            <p className="pt-[3cqw] text-center text-[max(13px,3.8cqw)] leading-snug text-[#9A3412]">{c.marks.note}</p>
+        </>
+    );
+}
+
 function Garage({ p, c }: PageProps) {
     const g = p.garage;
     const parts = g.parts.flatMap((id) => ITEM_BY_ID.get(id) ?? []);
@@ -295,10 +326,10 @@ export function PassportBook({ passport: p, name }: { passport: YearPassport; na
     }, [back, canBack, canForward, forward, go]);
 
     const props = { p, c, fmt };
-    const titles = [c.passport, c.games.title, c.trip.title, c.cards.title, c.garage.title];
+    const titles = [c.passport, c.games.title, c.trip.title, c.marks.title, c.cards.title, c.garage.title];
     const draw = (n: number) => {
         if (n === 0) return <Cover {...props} name={name} />;
-        const Body = [Games, Trip, Postcards, Garage][n - 1];
+        const Body = [Games, Trip, Marks, Postcards, Garage][n - 1];
         return (
             <Paper title={titles[n]} n={n} year={p.year} side={wide && n % 2 ? 'left' : 'right'}>
                 <Body {...props} />

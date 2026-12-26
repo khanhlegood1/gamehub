@@ -2105,6 +2105,12 @@ const pt: Catalogue = {
         "Não foi possível fixar. Tente mais tarde.",
     "profile.highlights":
         "Destaques",
+    "marks.title":
+        "Marcas 9K",
+    "marks.viewPassport":
+        "Ver passaporte",
+    "marks.common":
+        "Em comum: {n} marcas",
     "profile.level":
         "Nível",
     "profile.longestStreak":

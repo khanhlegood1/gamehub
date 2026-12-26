@@ -239,7 +239,7 @@
           <div class="ev-body">
             <div class="card">
               <div class="prog-row">
-                <h3>Dấu ấn mùa Giáng Sinh</h3>
+                <h3>Dấu ấn 9K · Mùa Giáng Sinh</h3>
                 <span class="chip chip-gold" id="ev-chip">Còn 3 ngày</span>
               </div>
               <div class="prog-num" style="margin-top:6px"><span id="ev-count">7</span><small> / 10 ngày thử thách</small></div>
@@ -334,7 +334,7 @@
           <div class="scan-in hidden" id="scan-step2">
             <span class="chip chip-line" style="align-self:flex-start">NHẬP MÃ 6 SỐ</span>
             <h3>Mã trên màn hình quầy</h3>
-            <p>Mã đổi mỗi 60 giây. Gõ đúng 6 số đang hiển thị ở quầy rồi bấm Nhận.</p>
+            <p>Mã đổi mỗi 60 phút. Gõ đúng 6 số đang hiển thị ở quầy rồi bấm Nhận.</p>
             <form id="code-form" style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
               <div class="code-inputs" aria-label="6 ô nhập mã">
                 <input inputmode="numeric" maxlength="1" aria-label="Số 1"><input inputmode="numeric" maxlength="1" aria-label="Số 2"><input inputmode="numeric" maxlength="1" aria-label="Số 3"><input inputmode="numeric" maxlength="1" aria-label="Số 4"><input inputmode="numeric" maxlength="1" aria-label="Số 5"><input inputmode="numeric" maxlength="1" aria-label="Số 6">
@@ -375,7 +375,7 @@
             <div class="chip chip-gold" style="margin-bottom:12px">ĐỢT “offline-clb-2601” · CÒN <span id="kiosk-left">472</span> CHỖ</span>
             <div class="qrbox"><svg id="kiosk-qr" viewBox="0 0 21 21" width="100%" role="img" aria-label="Mã QR claim đang hiển thị"></svg></div>
             <div class="qr-code-big" id="kiosk-code">482 913</div>
-            <div class="qr-count">Mã đổi sau <span id="kiosk-timer">60</span> giây</div>
+            <div class="qr-count">Mã đổi sau <span id="kiosk-timer">59:37</span> · đổi mỗi 60 phút</div>
             <div class="qr-bar" aria-hidden="true"><i id="kiosk-bar" style="width:100%"></i></div>
           </div>
         </div></div>
@@ -483,7 +483,7 @@
       <ul>
         <li><b>Tên gọi “Dấu ấn”</b> cho toàn tính năng (thay cho huy hiệu/token).</li>
         <li><b>Giai đoạn:</b> làm màn 1–2 + 6 trước (không migration mới), màn 3–5 (QR offline) ở giai đoạn sau?</li>
-        <li><b>Mã quầy đổi mỗi 60 giây</b> có hợp với sự kiện thực tế của bạn không?</li>
+        <li><b>Mã quầy:</b> chủ dự án đã chốt đổi mỗi <b>60 phút</b> — bản vẽ đã cập nhật theo quyết định này.</li>
       </ul>
     </div>
   </aside>
@@ -522,12 +522,12 @@
     document.getElementById('kiosk-left').textContent=kioskLeft;
   }
   drawQR(document.getElementById('kiosk-qr'), 424242);
-  var t=60;
+  var t=3577; // 59:37 of the hour — the kiosk code turns every 60 minutes (owner decision, 26/12/2026)
   setInterval(function(){
-    t--; if(t<0){ t=59; newKioskCode(); }
+    t--; if(t<0){ t=3599; newKioskCode(); }
     var el=document.getElementById('kiosk-timer'), bar=document.getElementById('kiosk-bar');
-    if(el) el.textContent=t+1;
-    if(bar) bar.style.width=((t+1)/60*100)+'%';
+    if(el) el.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+    if(bar) bar.style.width=(t/3600*100)+'%';
   },1000);
 
   /* screen switching */

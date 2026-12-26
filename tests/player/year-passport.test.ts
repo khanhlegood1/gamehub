@@ -106,6 +106,11 @@ test('numbers of the year only, dice and removed games never shown, records are 
     assert.deepEqual([p.rounds, p.gamesPlayed, p.daysPlayed, p.challengeDays, p.longestStreak, p.records, p.level], [10, 2, 3, 2, 3, 1, 3]);
     assert.deepEqual(p.topGames.map((g) => [g.slug, g.rounds, g.best]), [['g9k-2048', 7, 1200], ['g9k-sudoku', 3, 240]], 'sudoku: the shortest time');
     assert.deepEqual(p.postcards, [], 'a place is kept for them');
+    assert.deepEqual(p.marks, [
+        { id: 'christmas2026', value: 0, target: 10, earned: false },
+        { id: 'tet2027', value: 0, target: 10, earned: false },
+        { id: 'astroThere', value: 0, target: 1, earned: false },
+    ], 'dấu ấn 9K (doc 143): no season day yet, next Tết waiting, no astronomy visit');
 
     const { HOME_EXCLUDED } = await import('../../src/lib/shelves/home-excluded');
     await played(an, '2026-12-05', [...HOME_EXCLUDED][0], 99, 600);

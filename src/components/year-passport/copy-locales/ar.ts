@@ -33,6 +33,13 @@ const ar: PassportCopy = {
         title: 'بطاقات Chip البريدية',
         empty: 'هذا المكان للبطاقات التي يرسلها Chip.',
     },
+    marks: {
+        title: 'علامات 9K',
+        days: '{have}/{target} أيام',
+        times: '{n} مرة حضور',
+        empty: 'حقق شرطًا في فعالية وسيظهر ختم هنا.',
+        note: 'لا يرى صفحة العلامات إلا من يرى جواز السفر هذا.',
+    },
     garage: {
         title: 'مرآب Chip',
         owned: '{have} من {total} قطعة',

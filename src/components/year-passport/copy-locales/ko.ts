@@ -33,6 +33,13 @@ const ko: PassportCopy = {
         title: 'Chip의 엽서',
         empty: '여기는 Chip이 보내는 엽서 자리야.',
     },
+    marks: {
+        title: '9K 도장',
+        days: '{have}/{target}일',
+        times: '{n}회 참가',
+        empty: '이벤트 조건을 채우면 여기에 도장이 찍힙니다.',
+        note: '이 여권을 볼 수 있는 사람만 도장 페이지를 볼 수 있습니다.',
+    },
     garage: {
         title: 'Chip의 차고',
         owned: '{total}개 중 {have}개',

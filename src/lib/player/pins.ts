@@ -6,6 +6,9 @@
 import { prisma } from '@/src/lib/prisma';
 import { findGame, gameLookup } from '@/src/lib/catalog/studio';
 import { levelForXp } from '@/src/lib/gamification/rules';
+import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { vnDay } from './ids';
+import type { AttendanceMark } from '@/src/lib/marks/marks';
 
 export const MAX_PINS = 3;
 
@@ -102,13 +105,46 @@ export interface ProfileHighlights {
     pins: PinnedRecord[];
     /** C1: avatar frame, earned once an invited friend came back on another day. Decoration only. */
     guideFrame: boolean;
+    /** Dấu ấn 9K (doc 143, phase 0): earned attendance marks only — what a public profile may show. */
+    marks: AttendanceMark[];
+}
+
+/** Earned marks of a set of players: finished seasonal events + astronomy presence. Derived, never stored. */
+async function marksOfPlayers(ids: string[]): Promise<AttendanceMark[]> {
+    if (ids.length === 0) return [];
+    const today = vnDay();
+    const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
+    const [seasonal, astro] = await Promise.all([
+        Promise.all(
+            started.map((e) =>
+                prisma.playerDay
+                    .count({
+                        where: {
+                            playerId: { in: ids },
+                            day: { gte: new Date(`${e.start}T00:00:00Z`), lte: new Date(`${e.end}T00:00:00Z`) },
+                            challengeDoneAt: { not: null },
+                        },
+                    })
+                    .catch(() => 0)
+            )
+        ),
+        prisma.astroPresence.count({ where: { playerId: { in: ids } } }).catch(() => 0),
+    ]);
+    const marks: AttendanceMark[] = started.map((e, i) => ({ id: e.badge, value: seasonal[i], target: e.badgeDays, earned: seasonal[i] >= e.badgeDays }));
+    if (astro >= 1) marks.push({ id: 'astroThere', value: astro, target: 1, earned: true });
+    return marks.filter((m) => m.earned);
+}
+
+/** Earned Dấu ấn 9K of an account (doc 143): the profile strip and "marks in common". */
+export async function earnedMarksOfUser(userId: string): Promise<AttendanceMark[]> {
+    return marksOfPlayers(await accountPlayers(userId));
 }
 
 /** B1 public facts: level, longest streak, games played, pinned records. No time, no skill scores. */
 export async function profileHighlights(userId: string): Promise<ProfileHighlights> {
     const ids = await accountPlayers(userId);
-    if (ids.length === 0) return { level: 1, longestStreak: 0, gamesPlayed: 0, pins: [], guideFrame: false };
-    const [progress, games, pins, rewarded] = await Promise.all([
+    if (ids.length === 0) return { level: 1, longestStreak: 0, gamesPlayed: 0, pins: [], guideFrame: false, marks: [] };
+    const [progress, games, pins, rewarded, marks] = await Promise.all([
         prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { totalXp: true, longestStreak: true } }),
         prisma.playerGameStat.findMany({ where: { playerId: { in: ids } }, select: { gameSlug: true }, distinct: ['gameSlug'] }),
         listPins(ids),
@@ -116,6 +152,7 @@ export async function profileHighlights(userId: string): Promise<ProfileHighligh
             where: { status: 'QUALIFIED', rewardGrantedAt: { not: null }, shareLink: { creatorPlayerId: { in: ids } } },
             select: { id: true },
         }),
+        marksOfPlayers(ids),
     ]);
     const xp = progress.reduce((sum, p) => sum + p.totalXp, 0);
     return {
@@ -124,5 +161,6 @@ export async function profileHighlights(userId: string): Promise<ProfileHighligh
         gamesPlayed: games.length,
         pins,
         guideFrame: rewarded !== null,
+        marks,
     };
 }

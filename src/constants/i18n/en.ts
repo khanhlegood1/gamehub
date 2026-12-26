@@ -2105,6 +2105,12 @@ const en: Catalogue = {
         "Couldn't pin. Try again later.",
     "profile.highlights":
         "Highlights",
+    "marks.title":
+        "9K Marks",
+    "marks.viewPassport":
+        "View passport",
+    "marks.common":
+        "You both have {n} marks in common",
     "profile.level":
         "Level",
     "profile.longestStreak":

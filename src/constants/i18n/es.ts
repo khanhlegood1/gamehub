@@ -2105,6 +2105,12 @@ const es: Catalogue = {
         "No se pudo fijar. Inténtalo más tarde.",
     "profile.highlights":
         "Logros",
+    "marks.title":
+        "Marcas 9K",
+    "marks.viewPassport":
+        "Ver pasaporte",
+    "marks.common":
+        "En común: {n} marcas",
     "profile.level":
         "Nivel",
     "profile.longestStreak":

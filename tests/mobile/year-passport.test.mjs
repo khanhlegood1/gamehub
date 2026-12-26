@@ -15,6 +15,11 @@ const passport = {
         { slug: 'g9k-co-caro', title: 'Một tên game rất dài để thử xem có tràn ra ngoài trang giấy không', image: '/g/covers/gomoku.webp', rounds: 31, best: null },
     ],
     planets: [1, 2], challengeDays: 14, longestStreak: 9, postcards: [],
+    marks: [
+        { id: 'christmas2026', value: 10, target: 10, earned: true },
+        { id: 'tet2027', value: 0, target: 10, earned: false },
+        { id: 'astroThere', value: 2, target: 1, earned: true },
+    ],
     garage: { chip: ['chip-base.svg'], vehicle: '9kship', paint: 'paint-sunset', decal: 'decal-star', parts: [], hullBuilt: 4, shelf: ['shelf-globe'], owned: 12, total: 44 },
 };
 const TITLES = ['Hộ chiếu', 'Game của năm', 'Hành trình', 'Bưu thiếp của Chip', 'Garage của Chip'];

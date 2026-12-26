@@ -25,6 +25,7 @@ import { asksDone } from '@/src/lib/chip/asks';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { FriendsError } from '@/src/lib/friends/server';
 import { levelForXp } from '@/src/lib/gamification/rules';
+import { markInPassportYear, type AttendanceMark } from '@/src/lib/marks/marks';
 import { plan, viewJourney } from '@/src/lib/journey/stages';
 import { SEASON_START, doneCount } from '@/src/lib/love-season/campaign';
 import { chaptersOfPlayer } from '@/src/lib/love-season/server';
@@ -90,7 +91,7 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
     const end = new Date(`${year + 1}-01-01T00:00:00+07:00`);
     const start = new Date(`${from}T00:00:00+07:00`);
 
-    const [perGame, days, progress, xp, records, gamesEver, bestsEver, plowRounds, journey, chapters, worn, games, curation] = await Promise.all([
+    const [perGame, days, progress, xp, records, gamesEver, bestsEver, plowRounds, journey, chapters, worn, games, curation, astroCount] = await Promise.all([
         prisma.playerGameDay.groupBy({
             by: ['gameSlug'],
             where: { ...mine, day: { gte: asDate(from), lte: asDate(to) } },
@@ -110,6 +111,8 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
         prisma.trackEvent.findFirst({ where: { ...mine, name: LOADOUT_EVENT }, orderBy: { occurredAt: 'desc' }, select: { props: true } }),
         gameLookup(),
         prisma.gameCuration.findMany({ select: { gameSlug: true, scoreOrder: true, shelf: true, ageRating: true } }),
+        // Doc 143 · astronomy attendances inside this passport's year (0 before the migration is applied).
+        prisma.astroPresence.count({ where: { playerId: { in: ids }, seenAt: { gte: start, lt: end } } }).catch(() => 0),
     ]);
 
     const active = days.filter((d) => d.rounds > 0 || d.challengeDoneAt).map((d) => dayOf(d.day));
@@ -136,6 +139,13 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
     const level = levelForXp(xp._sum.xp ?? 0);
     const seasons: Record<string, number> = { loveSeasonChapters: chapters };
     for (const e of SEASONAL_EVENTS) seasons[`${e.badge}Days`] = [...challenge].filter((d) => d >= e.start && d <= e.end).length;
+    // Dấu ấn 9K (doc 143, phase 0 — derived, nothing stored): this season's
+    // attendance marks, plus the astronomy "I was there" presence mark.
+    const marks: AttendanceMark[] = SEASONAL_EVENTS.filter((e) => markInPassportYear(e.start, year)).map((e) => {
+        const value = seasons[`${e.badge}Days`] ?? 0;
+        return { id: e.badge, value, target: e.badgeDays, earned: value >= e.badgeDays };
+    });
+    marks.push({ id: 'astroThere', value: astroCount, target: 1, earned: astroCount >= 1 });
     const today = vnDay(now);
     const facts: ItemFacts = {
         ...EMPTY_FACTS,
@@ -165,6 +175,7 @@ export async function yearPassport(playerId: string, year: number, viewerAge: nu
         planets: journey.planets,
         challengeDays: [...challenge].filter(inYear).length,
         longestStreak,
+        marks,
         postcards: [],
         garage: {
             chip: chipLayers(wearing),

@@ -33,6 +33,13 @@ const ja: PassportCopy = {
         title: 'Chip の絵はがき',
         empty: 'ここは Chip から届く絵はがきの場所だよ。',
     },
+    marks: {
+        title: '9K スタンプ',
+        days: '{have}/{target} 日',
+        times: '{n} 回参加',
+        empty: 'イベントの条件を満たすと、ここにスタンプが押されます。',
+        note: 'このパスポートを見られる人だけがスタンプのページを見られます。',
+    },
     garage: {
         title: 'Chip のガレージ',
         owned: '{have}/{total} 個',
