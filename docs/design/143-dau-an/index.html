@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype duyệt thiết kế — Dấu ấn Game9K (doc 143)</title>
+<style>
+  :root{
+    --paper:#faf5ec; --paper2:#fff7ed; --ink:#2b221b; --ink-soft:#7c2d12; --mute:#6a5c4d;
+    --line:#e2d7c5; --line-strong:#cbbba3; --gold:#fbbf24; --gold-deep:#f2b63d; --gold-ink:#2b221b;
+    --moss:#4c6b3c; --moss-soft:#dcecd0; --moss-ink:#23451e; --night:#221d2b; --night2:#17131d;
+    --red:#b91c1c; --card:#fffdf8; --shadow:0 18px 40px -18px rgb(43 34 27/.35);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#efe7d8;background-image:radial-gradient(rgb(43 34 27/.07) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+
+  /* ---------- prototype chrome ---------- */
+  .topbar{position:sticky;top:0;z-index:20;background:rgb(250 245 236/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:40px;height:40px;flex:0 0 auto;border-radius:12px;background:linear-gradient(135deg,#065f46,#7f1d1d);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:18px;border:2px solid rgb(251 191 36/.7)}
+  .brand h1{font-size:15px;margin:0;line-height:1.25}
+  .brand p{margin:1px 0 0;font-size:12px;color:var(--mute)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .tab{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fffdf8;color:var(--ink);font-size:13.5px;font-weight:650}
+  .tab[aria-pressed="true"]{background:var(--ink);color:#f7ead0;border-color:var(--ink)}
+  .tab .n{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:800;align-items:center;justify-content:center;margin-right:6px;vertical-align:-3px}
+
+  .stage{max-width:1180px;margin:0 auto;padding:26px 16px 64px;display:grid;grid-template-columns:minmax(320px,430px) minmax(280px,1fr);gap:28px;align-items:start}
+  @media (max-width:900px){.stage{grid-template-columns:1fr;justify-items:center}.annot{width:100%;max-width:430px}}
+  .annot h2{font-family:var(--serif);font-size:24px;margin:4px 0 8px;line-height:1.2}
+  .annot .lede{font-size:15px;line-height:1.55;color:#4a3f33;margin:0 0 16px}
+  .annot-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .annot-card h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+  .annot-card p,.annot-card li{font-size:14px;line-height:1.55;color:#4a3f33}
+  .annot-card ul{margin:6px 0 0;padding-left:18px}
+  .annot-card li{margin:3px 0}
+  .guard{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;margin:7px 0;color:#4a3f33}
+  .guard b{color:var(--ink)}
+  .tick{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--moss-soft);color:var(--moss-ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-top:1px}
+  .tick.no{background:#fde8e8;color:#8f1d1d}
+  .screen-title{font-family:var(--serif);font-size:19px;margin:14px 0 2px}
+  .screen-sub{font-size:13px;color:var(--mute);margin:0 0 12px;line-height:1.5}
+  .seg{display:flex;background:#ede3cf;border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+  .seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font-size:13px;font-weight:650;color:#5b4d3d}
+  .seg button[aria-pressed="true"]{background:#fffdf8;color:var(--ink);box-shadow:0 1px 4px rgb(43 34 27/.18)}
+
+  /* ---------- phone / tablet frames ---------- */
+  .device-wrap{width:100%}
+  .phone{width:min(100%,400px);margin:0 auto;background:#111;border-radius:46px;padding:10px;box-shadow:0 30px 60px -20px rgb(23 19 29/.5)}
+  .screen{background:var(--paper);border-radius:38px;overflow:hidden;height:720px;display:flex;flex-direction:column;position:relative}
+  @media (max-width:480px){.screen{height:680px}}
+  .tablet{width:min(100%,820px);margin:0 auto;background:#111;border-radius:28px;padding:12px;box-shadow:0 30px 60px -20px rgb(23 19 29/.5)}
+  .tablet .screen{border-radius:18px;height:auto;min-height:480px}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:12.5px;font-weight:700}
+  .notch{width:96px;height:22px;background:#111;border-radius:999px;margin:2px auto 0}
+  .app-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .hidden{display:none!important}
+
+  /* ---------- shared bits ---------- */
+  .btn{min-height:52px;border-radius:14px;border:0;font-size:16px;font-weight:750;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 6px 16px -6px rgb(242 182 61/.8)}
+  .btn-gold:active{transform:translateY(1px)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line-strong);color:var(--ink)}
+  .btn[disabled]{background:#e9dfc9;color:#8d7c66;box-shadow:none;cursor:not-allowed}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px}
+  .chip-gold{background:#fef3c7;color:#92400e}
+  .chip-moss{background:var(--moss-soft);color:var(--moss-ink)}
+  .chip-line{border:1.5px solid rgb(255 255 255/.45);color:#fff}
+  .stamp{border-radius:50%;border:3px double currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10%;aspect-ratio:1}
+  .stamp .em{font-size:clamp(22px,7cqw,34px);line-height:1}
+  .stamp .lb{font-weight:800;font-size:clamp(11px,3.4cqw,13px);line-height:1.2;margin-top:4px}
+  .stamp .dt{font-size:11px;font-weight:650;margin-top:2px;opacity:.85}
+  .stamp.locked{border-style:dashed;color:#a08b74;background:rgb(255 255 255/.35)}
+  .stamp.locked .em{filter:grayscale(1);opacity:.55}
+  .contain{container-type:inline-size}
+
+  /* ---------- S1 event ---------- */
+  .ev-head{background:linear-gradient(120deg,#065f46,#022c22 55%,#7f1d1d);color:#fff;padding:8px 20px 22px;position:relative;overflow:hidden}
+  .ev-head::after{content:"❄  ✦  ❄";position:absolute;right:16px;top:14px;color:rgb(251 191 36/.75);font-size:15px;letter-spacing:6px}
+  .ev-kick{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin:14px 0 6px}
+  .ev-title{font-family:var(--serif);font-size:27px;line-height:1.18;margin:0 0 8px;max-width:300px}
+  .ev-sub{font-size:14px;line-height:1.5;color:#fdeeda;margin:0;max-width:320px}
+  .ev-body{padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .card h3{margin:0;font-size:16px}
+  .prog-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .prog-num{font-family:var(--serif);font-size:26px;font-weight:700}
+  .prog-num small{font-size:15px;color:var(--mute)}
+  .bar{height:10px;border-radius:99px;background:#efe7d8;overflow:hidden;margin:10px 0 8px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold));border-radius:99px;transition:width .5s ease}
+  .days{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .day{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--mute)}
+  .day.done{background:var(--moss-soft);border-color:#b9d5a4;color:var(--moss-ink)}
+  .day.today{border-color:var(--gold-deep);color:#92400e;background:#fffbeb;box-shadow:0 0 0 2px #fef3c7}
+  .fine{font-size:12.5px;line-height:1.55;color:var(--mute)}
+  .game-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0e8d8}
+  .game-row:last-child{border-bottom:0}
+  .thumb{width:56px;height:44px;border-radius:10px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+  .game-row .gt{font-weight:700;font-size:14.5px;line-height:1.3}
+  .game-row .gs{font-size:12.5px;color:var(--mute)}
+
+  /* ---------- S2 passport ---------- */
+  .pp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid rgb(124 45 18/.3);padding-bottom:8px}
+  .pp-head h3{font-family:var(--serif);font-size:21px;color:var(--ink-soft);margin:0;letter-spacing:.02em}
+  .pp-head span{font-weight:700;color:#9a3412;font-size:15px}
+  .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .pp-cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .pp-cell .cap{font-size:12.5px;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.35}
+  .pp-cell .cap small{display:block;font-weight:600;color:#9a7a5f;font-size:11.5px}
+  .pp-note{margin-top:16px;background:rgb(255 255 255/.55);border:1px dashed rgb(124 45 18/.4);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#7c4a2d}
+  .pp-machine{margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:rgb(124 45 18/.5);white-space:nowrap;overflow:hidden;text-align:center}
+
+  /* ---------- S3 scan ---------- */
+  .scan{background:radial-gradient(120% 90% at 50% 0%,#332b44,#17131d 70%);color:#f4ede1;flex:1;display:flex;flex-direction:column}
+  .scan-in{padding:18px 20px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .scan h3{font-family:var(--serif);font-size:23px;margin:6px 0 0}
+  .scan p{font-size:14px;line-height:1.55;color:#cfc4b4;margin:0}
+  .viewfinder{margin:6px auto 0;width:230px;height:230px;position:relative;display:flex;align-items:center;justify-content:center}
+  .vf-corner{position:absolute;width:44px;height:44px;border:4px solid var(--gold)}
+  .vf-tl{top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+  .vf-tr{top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+  .vf-bl{bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+  .vf-br{bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+  .vf-qr{background:#fff;border-radius:12px;padding:12px;width:150px;height:150px;opacity:.92}
+  .code-inputs{display:flex;gap:8px;justify-content:center}
+  .code-inputs input{width:44px;height:56px;border-radius:12px;border:1.5px solid #54495e;background:#26202d;color:#f4ede1;font-size:22px;font-weight:800;text-align:center;font-family:var(--mono)}
+  .err{color:#fca5a5;font-size:13px;font-weight:650;text-align:center;min-height:18px}
+  .success-box{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px}
+
+  /* ---------- S4 kiosk ---------- */
+  .kiosk{background:linear-gradient(130deg,#13254a,#0d1830);color:#f7f4ec;flex:1}
+  .kiosk-in{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;padding:26px 28px;align-items:center}
+  @media (max-width:640px){.kiosk-in{grid-template-columns:1fr}}
+  .kiosk h3{font-family:var(--serif);font-size:29px;line-height:1.2;margin:8px 0 10px}
+  .kiosk .steps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .kiosk .steps li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:#c3cce0}
+  .kiosk .steps b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#13254a;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .qr-card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;text-align:center;box-shadow:0 24px 50px -18px rgb(0 0 0/.55)}
+  .qr-card .qrbox{width:min(240px,60vw);margin:0 auto}
+  .qr-code-big{font-family:var(--mono);font-size:34px;font-weight:800;letter-spacing:.22em;margin:12px 0 2px}
+  .qr-count{font-size:13px;font-weight:700;color:#6a5c4d}
+  .qr-bar{height:8px;border-radius:99px;background:#efe7d8;overflow:hidden;margin-top:10px}
+  .qr-bar>i{display:block;height:100%;background:var(--gold-deep)}
+
+  /* ---------- S5 admin ---------- */
+  .adm-head{padding:6px 20px 0}
+  .adm-head h3{font-family:var(--serif);font-size:23px;margin:8px 0 4px;color:var(--ink-soft)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px}
+  .field input,.field select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line-strong);background:#fff;padding:0 12px;font-size:15px;color:var(--ink);font-family:inherit}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .drop-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0e8d8}
+  .drop-row:last-child{border-bottom:0}
+  .drop-ic{width:44px;height:44px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;border:2.5px double currentColor}
+  .drop-row .dt2{font-weight:750;font-size:14.5px;line-height:1.3}
+  .drop-row .ds{font-size:12.5px;color:var(--mute)}
+  .switch{margin-left:auto;position:relative;width:52px;height:30px;flex:0 0 auto}
+  .switch i{position:absolute;inset:0;background:#ddd2bd;border-radius:99px;transition:.2s}
+  .switch i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:.2s}
+  .switch.on i{background:var(--moss)}
+  .switch.on i::after{left:25px}
+
+  /* ---------- S6 profile ---------- */
+  .pf-head{padding:18px 20px 6px;display:flex;gap:14px;align-items:center}
+  .avatar{width:64px;height:64px;border-radius:50%;flex:0 0 auto;background:linear-gradient(135deg,#065f46,#022c22);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:700;border:2.5px solid var(--gold)}
+  .pf-name{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2}
+  .pf-sub{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+  .strip{display:flex;gap:12px;overflow-x:auto;padding:14px 20px 6px;scroll-snap-type:x mandatory}
+  .strip .mini{flex:0 0 auto;width:86px;scroll-snap-align:start}
+  .common{display:flex;align-items:center;gap:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px}
+  .overlap{display:flex}
+  .overlap .stamp{width:40px;height:40px;margin-left:-9px;background:#fffdf8}
+  .overlap .stamp:first-child{margin-left:0}
+  .overlap .stamp .em{font-size:17px}
+  .secttl{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9a3412;margin:16px 20px 4px}
+
+  /* ---------- success sheet ---------- */
+  .sheet{position:absolute;inset:0;background:rgb(23 19 29/.55);display:flex;align-items:flex-end;z-index:5}
+  .sheet-card{background:var(--paper2);border-radius:26px 26px 0 0;width:100%;padding:22px 22px 26px;text-align:center;animation:up .28s ease}
+  @keyframes up{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-card .stamp{width:118px;height:118px;margin:2px auto 12px;background:#fffdf8}
+  .sheet-card h4{font-family:var(--serif);font-size:21px;margin:0 0 6px;color:var(--ink-soft)}
+  .sheet-card p{font-size:14px;line-height:1.55;color:#5b4d3d;margin:0 0 16px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:#f7ead0;font-size:14px;font-weight:650;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 14px 30px -10px rgb(0 0 0/.45)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">9K</div>
+      <div>
+        <h1>Prototype duyệt thiết kế — Dấu ấn Game9K</h1>
+        <p>Tài liệu nghiệp vụ 143 · Bản mẫu tĩnh, chưa nối dữ liệu thật</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Chọn màn hình">
+      <button class="tab" data-screen="s1" aria-pressed="true"><span class="n">1</span>Sự kiện</button>
+      <button class="tab" data-screen="s2" aria-pressed="false"><span class="n">2</span>Hộ chiếu</button>
+      <button class="tab" data-screen="s3" aria-pressed="false"><span class="n">3</span>Quét QR</button>
+      <button class="tab" data-screen="s4" aria-pressed="false"><span class="n">4</span>Quầy QR</button>
+      <button class="tab" data-screen="s5" aria-pressed="false"><span class="n">5</span>Admin</button>
+      <button class="tab" data-screen="s6" aria-pressed="false"><span class="n">6</span>Hồ sơ</button>
+    </nav>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="device-wrap">
+
+    <!-- ======= S1 : EVENT ======= -->
+    <section id="screen-s1" aria-label="Màn 1: trang sự kiện">
+      <p class="screen-title">1 · Trang sự kiện — nhận dấu ấn online</p>
+      <p class="screen-sub">Bấm thử trạng thái bên dưới, rồi bấm nút vàng khi “Đủ điều kiện”.</p>
+      <div class="seg" role="group" aria-label="Trạng thái mẫu">
+        <button data-ev="partial" aria-pressed="true">Chưa đủ (7/10)</button>
+        <button data-ev="eligible" aria-pressed="false">Đủ điều kiện</button>
+        <button data-ev="claimed" aria-pressed="false">Đã nhận</button>
+      </div>
+      <div class="phone"><div class="screen contain">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="statusbar"><span>21:26</span><span aria-hidden="true">5G ▰▰▰▱</span></div>
+        <div class="app-scroll">
+          <div class="ev-head">
+            <p class="ev-kick">MÙA GIÁNG SINH 2026 · 18–31/12</p>
+            <h2 class="ev-title">14 ngày, mỗi ngày một game tuyển chọn</h2>
+            <p class="ev-sub">Chơi cùng nhóm bạn, nhận dấu ấn Mùa Giáng Sinh 2026.</p>
+          </div>
+          <div class="ev-body">
+            <div class="card">
+              <div class="prog-row">
+                <h3>Dấu ấn mùa Giáng Sinh</h3>
+                <span class="chip chip-gold" id="ev-chip">Còn 3 ngày</span>
+              </div>
+              <div class="prog-num" style="margin-top:6px"><span id="ev-count">7</span><small> / 10 ngày thử thách</small></div>
+              <div class="bar" role="progressbar" aria-label="Tiến độ nhận dấu ấn" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7" id="ev-barwrap"><i id="ev-bar" style="width:70%"></i></div>
+              <p class="fine" id="ev-note">Hoàn thành thử thách hôm nay để tiến gần dấu ấn. Sự kiện không giải thưởng tiền, không mất phí, không cá cược.</p>
+              <div class="days" id="ev-days" aria-hidden="true"></div>
+              <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-gold" id="ev-cta" disabled>Nhận dấu ấn Giáng Sinh 2026</button>
+                <button class="btn btn-ghost hidden" id="ev-goto">Xem trong hộ chiếu ↗</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:4px">Game hôm nay</h3>
+              <div class="game-row"><span class="thumb" style="background:linear-gradient(135deg,#0369a1,#0ea5e9)" aria-hidden="true">🚜</span><div><div class="gt">Xe ủi tuyết dọn đường</div><div class="gs">Chơi cùng phòng 4 người · ~5 phút</div></div></div>
+              <div class="game-row"><span class="thumb" style="background:linear-gradient(135deg,#065f46,#10b981)" aria-hidden="true">🎄</span><div><div class="gt">Đấu pháo tuyết</div><div class="gs">Thử thách ngày 20/12 · đã xong ✓</div></div></div>
+              <div class="game-row"><span class="thumb" style="background:linear-gradient(135deg,#b45309,#f59e0b)" aria-hidden="true">🔔</span><div><div class="gt">Winter Bells</div><div class="gs">Nghe chuông, xếp nốt nhạc</div></div></div>
+            </div>
+            <p class="fine" style="text-align:center">Dấu ấn chỉ để kỷ niệm — không quy đổi, không trao đổi, không cộng XP.</p>
+          </div>
+        </div>
+        <div class="sheet hidden" id="ev-sheet">
+          <div class="sheet-card">
+            <div class="stamp" style="color:#b91c1c;transform:rotate(-5deg)" aria-hidden="true"><span class="em">🎄</span><span class="lb">GIÁNG SINH<br>2026</span><span class="dt">26/12/2026</span></div>
+            <h4>Đã nhận dấu ấn!</h4>
+            <p>Dấu ấn “Mùa Giáng Sinh 2026” đã vào hộ chiếu của bạn. Bấm mỗi ngày một lần nữa cũng chỉ có một dấu ấn này.</p>
+            <button class="btn btn-gold" id="ev-sheet-ok" style="width:100%">Xem hộ chiếu</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ======= S2 : PASSPORT ======= -->
+    <section id="screen-s2" class="hidden" aria-label="Màn 2: hộ chiếu">
+      <p class="screen-title">2 · Hộ chiếu năm — mục Dấu ấn</p>
+      <p class="screen-sub">Xem như trang giấy trong cuốn hộ chiếu (doc 136), con dấu tròn hơi lệch.</p>
+      <div class="phone"><div class="screen" style="background:linear-gradient(160deg,#fff7ed,#ffedd5)">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="statusbar" style="color:var(--ink-soft)"><span>21:26</span><span aria-hidden="true">5G ▰▰▰▱</span></div>
+        <div class="app-scroll" style="padding:14px 18px 22px">
+          <div class="pp-head"><h3>Dấu ấn đã tham dự</h3><span>2026</span></div>
+          <div class="pp-grid contain">
+            <div class="pp-cell">
+              <div class="stamp locked" id="pp-xmas" style="transform:rotate(3deg);width:100%"><span class="em">🎄</span><span class="lb">GIÁNG SINH 2026</span><span class="dt" id="pp-xmas-dt">7 / 10 ngày</span></div>
+              <p class="cap">Mùa Giáng Sinh 2026<small>Hoàn thành 10 ngày thử thách</small></p>
+            </div>
+            <div class="pp-cell">
+              <div class="stamp" style="color:#1d4ed8;transform:rotate(-4deg);width:100%;background:rgb(255 255 255/.5)"><span class="em">🔭</span><span class="lb">ĐÊM THIÊN VĂN</span><span class="dt">24/12/2026</span></div>
+              <p class="cap">“Tôi đã ở đó”<small>Đúng hẹn thiên văn</small></p>
+            </div>
+            <div class="pp-cell">
+              <div class="stamp" style="color:#4c6b3c;transform:rotate(5deg);width:100%;background:rgb(255 255 255/.5)"><span class="em">🦊</span><span class="lb">BẠN CỦA CHIP</span><span class="dt">19/12/2026</span></div>
+              <p class="cap">Chăm Chip 7 ngày<small>Không cần liên tục</small></p>
+            </div>
+            <div class="pp-cell">
+              <div class="stamp locked" id="pp-qr" style="transform:rotate(-3deg);width:100%"><span class="em">🎮</span><span class="lb">NGÀY HỘI 9K</span><span class="dt" id="pp-qr-dt">Chưa nhận</span></div>
+              <p class="cap">Ngày hội Game9K ở trường<small>Nhận bằng mã QR tại quầy (màn 3–4)</small></p>
+            </div>
+            <div class="pp-cell">
+              <div class="stamp locked" style="transform:rotate(2deg);width:100%"><span class="em">🌸</span><span class="lb">TẾT 2027</span><span class="dt">Mở 30/01/2027</span></div>
+              <p class="cap">Tết Đinh Mùi 2027<small>Chưa đến ngày</small></p>
+            </div>
+            <div class="pp-cell">
+              <div class="stamp locked" style="transform:rotate(-6deg);width:100%"><span class="em">🏮</span><span class="lb">JAM TẾT</span><span class="dt">30/01–12/02</span></div>
+              <p class="cap">Đi chợ Jam9K<small>5 game khác nhau</small></p>
+            </div>
+          </div>
+          <div class="pp-note">🔒 Chỉ bạn thấy trang này. Người khác chỉ xem được khi bạn mở hồ sơ công khai; với người dưới 18, chỉ nhóm gia đình thấy được.</div>
+          <p class="pp-machine">G9K&lt;&lt;GAME9K&lt;&lt;2026&lt;&lt;DAU-AN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ======= S3 : SCAN ======= -->
+    <section id="screen-s3" class="hidden" aria-label="Màn 3: quét QR">
+      <p class="screen-title">3 · Điện thoại người chơi — quét mã tại quầy</p>
+      <p class="screen-sub">Mô phỏng quét, hoặc nhập tay 6 số trên màn hình quầy (màn 4).</p>
+      <div class="phone"><div class="screen">
+        <div class="scan" id="scan-view">
+          <div class="notch" aria-hidden="true" style="background:#000"></div>
+          <div class="statusbar"><span>21:26</span><span aria-hidden="true">5G ▰▰▰▱</span></div>
+          <div class="scan-in" id="scan-step1">
+            <span class="chip chip-line" style="align-self:flex-start">NGÀY HỘI GAME9K Ở TRƯỜNG</span>
+            <h3>Đưa mã QR vào khung</h3>
+            <p>Một mã chỉ dùng được một lần cho một tài khoản. Không có mã sẵn để chia sẻ — hãy lấy mã ngay tại quầy.</p>
+            <div class="viewfinder" aria-hidden="true">
+              <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span><span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
+              <div class="vf-qr"><svg id="scan-qr" viewBox="0 0 21 21" width="100%" height="100%" role="img" aria-label="Mã QR mẫu"></svg></div>
+            </div>
+            <button class="btn btn-gold" id="scan-sim" style="width:100%;margin-top:6px">Đã quét được mã (mô phỏng)</button>
+            <button class="btn" id="scan-manual-btn" style="width:100%;background:transparent;border:1.5px solid #54495e;color:#f4ede1">Nhập mã bằng tay</button>
+          </div>
+          <div class="scan-in hidden" id="scan-step2">
+            <span class="chip chip-line" style="align-self:flex-start">NHẬP MÃ 6 SỐ</span>
+            <h3>Mã trên màn hình quầy</h3>
+            <p>Mã đổi mỗi 60 giây. Gõ đúng 6 số đang hiển thị ở quầy rồi bấm Nhận.</p>
+            <form id="code-form" style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+              <div class="code-inputs" aria-label="6 ô nhập mã">
+                <input inputmode="numeric" maxlength="1" aria-label="Số 1"><input inputmode="numeric" maxlength="1" aria-label="Số 2"><input inputmode="numeric" maxlength="1" aria-label="Số 3"><input inputmode="numeric" maxlength="1" aria-label="Số 4"><input inputmode="numeric" maxlength="1" aria-label="Số 5"><input inputmode="numeric" maxlength="1" aria-label="Số 6">
+              </div>
+              <p class="err" id="code-err" role="alert"></p>
+              <button class="btn btn-gold" type="submit" style="width:100%">Nhận dấu ấn</button>
+              <button class="btn" type="button" id="scan-back" style="width:100%;background:transparent;border:1.5px solid #54495e;color:#f4ede1">Quay lại quét QR</button>
+            </form>
+          </div>
+          <div class="success-box hidden" id="scan-done">
+            <div class="stamp" style="color:#92400e;width:128px;background:#fffdf8;transform:rotate(-4deg)" aria-hidden="true"><span class="em">🎮</span><span class="lb">NGÀY HỘI 9K</span><span class="dt">26/12/2026</span></div>
+            <h3 style="margin:0">Đã nhận dấu ấn!</h3>
+            <p style="text-align:center;max-width:280px">Dấu ấn “Ngày hội Game9K ở trường” đã vào hộ chiếu. Quét lại mã này cũng không nhân đôi được.</p>
+            <button class="btn btn-gold" id="scan-goto" style="width:100%">Xem hộ chiếu</button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ======= S4 : KIOSK ======= -->
+    <section id="screen-s4" class="hidden" aria-label="Màn 4: màn hình quầy">
+      <p class="screen-title">4 · Màn hình quầy sự kiện (tablet ngang)</p>
+      <p class="screen-sub">Admin mở trang này trên tablet ở quầy — người chơi tự quét, không cần nhân viên bấm thay.</p>
+      <div class="tablet contain"><div class="screen">
+        <div class="kiosk"><div class="kiosk-in">
+          <div>
+            <span class="chip chip-gold">EMAIL · TRỰC TIẾP TẠI QUẦY</span>
+            <h3>Ngày hội Game9K ở trường</h3>
+            <p style="color:#c3cce0;font-size:15px;line-height:1.6;margin:0">Nhận dấu ấn kỷ niệm buổi hôm nay — chỉ cần điện thoại và tài khoản Game9K của bạn.</p>
+            <ol class="steps">
+              <li><b>1</b><span>Mở Game9K, đăng nhập tài khoản của bạn.</span></li>
+              <li><b>2</b><span>Quét mã QR bên phải (hoặc gõ 6 số dưới mã).</span></li>
+              <li><b>3</b><span>Dấu ấn hiện trong hộ chiếu ngay — mỗi người một dấu.</span></li>
+            </ol>
+            <p style="margin-top:16px"><span class="chip chip-line">Mã thô chỉ hiện ở quầy · máy chủ chỉ lưu bản băm SHA-256</span></p>
+          </div>
+          <div class="qr-card">
+            <div class="chip chip-gold" style="margin-bottom:12px">ĐỢT “offline-clb-2601” · CÒN <span id="kiosk-left">472</span> CHỖ</span>
+            <div class="qrbox"><svg id="kiosk-qr" viewBox="0 0 21 21" width="100%" role="img" aria-label="Mã QR claim đang hiển thị"></svg></div>
+            <div class="qr-code-big" id="kiosk-code">482 913</div>
+            <div class="qr-count">Mã đổi sau <span id="kiosk-timer">60</span> giây</div>
+            <div class="qr-bar" aria-hidden="true"><i id="kiosk-bar" style="width:100%"></i></div>
+          </div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <!-- ======= S5 : ADMIN ======= -->
+    <section id="screen-s5" class="hidden" aria-label="Màn 5: admin tạo đợt phát">
+      <p class="screen-title">5 · Admin — tạo đợt phát dấu ấn</p>
+      <p class="screen-sub">Trang quản trị sẵn có của Game9K, thêm một mục “Đợt phát dấu ấn”.</p>
+      <div class="phone"><div class="screen">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="statusbar"><span>21:26</span><span aria-hidden="true">5G ▰▰▰▱</span></div>
+        <div class="app-scroll" style="padding:4px 18px 24px">
+          <div class="adm-head" style="padding-left:0;padding-right:0">
+            <span class="chip chip-moss">QUẢN TRỊ · CHỈ ADMIN</span>
+            <h3>Tạo đợt phát dấu ấn</h3>
+            <p class="fine">Đợt phát gắn với sự kiện sẵn có, hoặc phát bằng mã QR tại sự kiện offline.</p>
+          </div>
+          <form id="admin-form" style="margin-top:12px">
+            <div class="field"><label for="ad-name">Tên đợt</label><input id="ad-name" value="Ngày hội Game9K ở trường" required></div>
+            <div class="field"><label for="ad-type">Cách nhận</label>
+              <select id="ad-type"><option value="qr">Mã QR tại chỗ (offline)</option><option value="seasonal">Đủ ngày thử thách (theo mùa)</option></select></div>
+            <div class="field-row">
+              <div class="field"><label for="ad-from">Mở ngày</label><input id="ad-from" type="date" value="2026-12-26"></div>
+              <div class="field"><label for="ad-to">Đóng ngày</label><input id="ad-to" type="date" value="2026-12-26"></div>
+            </div>
+            <div class="field"><label for="ad-cap">Trần số lượng (để trống = không trần)</label><input id="ad-cap" type="number" min="1" placeholder="VD 500"></div>
+            <button class="btn btn-gold" type="submit" style="width:100%">Tạo đợt &amp; mở màn hình quầy</button>
+          </form>
+          <h4 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9a3412;margin:20px 0 2px">Đợt đang mở</h4>
+          <div id="drop-list">
+            <div class="drop-row"><span class="drop-ic" style="color:#b91c1c;background:#fef2f2" aria-hidden="true">🎄</span><div><div class="dt2">Mùa Giáng Sinh 2026</div><div class="ds">Đủ 10 ngày thử thách · đóng 31/12</div></div><span class="switch on" role="img" aria-label="Đang mở"><i></i></span></div>
+            <div class="drop-row"><span class="drop-ic" style="color:#92400e;background:#fffbeb" aria-hidden="true">🎮</span><div><div class="dt2">Ngày hội Game9K ở trường</div><div class="ds">Mã QR · 128 người đã nhận</div></div><span class="switch on" role="img" aria-label="Đang mở"><i></i></span></div>
+            <div class="drop-row"><span class="drop-ic" style="color:#6a5c4d;background:#f5f0e6" aria-hidden="true">🌸</span><div><div class="dt2">Tết Đinh Mùi 2027</div><div class="ds">Mở 30/01/2027</div></div><span class="switch" role="img" aria-label="Đang tắt"><i></i></span></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- ======= S6 : PROFILE ======= -->
+    <section id="screen-s6" class="hidden" aria-label="Màn 6: hồ sơ công khai">
+      <p class="screen-title">6 · Hồ sơ (chỉ khi chủ hồ sơ mở công khai)</p>
+      <p class="screen-sub">Người lớn tự mở công khai mới có màn này; trẻ em không hiện ở đây.</p>
+      <div class="phone"><div class="screen">
+        <div class="notch" aria-hidden="true"></div>
+        <div class="statusbar"><span>21:26</span><span aria-hidden="true">5G ▰▰▰▱</span></div>
+        <div class="app-scroll" style="padding-bottom:24px">
+          <div class="pf-head">
+            <span class="avatar" aria-hidden="true">Q</span>
+            <div><div class="pf-name">Minh Quân</div><div class="pf-sub">Cấp 4 · Người Tìm Đường<br>12 dấu ấn · Hồ sơ công khai</div></div>
+          </div>
+          <p class="secttl">Dải dấu ấn</p>
+          <div class="strip contain">
+            <div class="mini"><div class="stamp" style="color:#b91c1c;transform:rotate(-4deg);background:#fffdf8;width:100%"><span class="em">🎄</span><span class="lb">GIÁNG SINH 26</span></div></div>
+            <div class="mini"><div class="stamp" style="color:#1d4ed8;transform:rotate(3deg);background:#fffdf8;width:100%"><span class="em">🔭</span><span class="lb">THIÊN VĂN</span></div></div>
+            <div class="mini"><div class="stamp" style="color:#92400e;transform:rotate(-3deg);background:#fffdf8;width:100%"><span class="em">🎮</span><span class="lb">NGÀY HỘI 9K</span></div></div>
+            <div class="mini"><div class="stamp" style="color:#4c6b3c;transform:rotate(5deg);background:#fffdf8;width:100%"><span class="em">🦊</span><span class="lb">BẠN CHIP</span></div></div>
+          </div>
+          <p class="secttl">Dấu ấn chung với bạn</p>
+          <div style="padding:0 20px">
+            <div class="common">
+              <span class="overlap" aria-hidden="true">
+                <span class="stamp" style="color:#b91c1c"><span class="em">🎄</span></span>
+                <span class="stamp" style="color:#1d4ed8"><span class="em">🔭</span></span>
+              </span>
+              <p style="margin:0;font-size:13.5px;line-height:1.5;color:#6b4e12">Cả hai cùng có <b>2 dấu ấn</b>: Giáng Sinh 2026 và Đêm thiên văn.</p>
+            </div>
+            <div class="card" style="margin-top:14px">
+              <h3 style="font-size:14.5px">Quyền riêng tư của màn này</h3>
+              <p class="fine" style="margin-top:6px">• Mặc định hồ sơ riêng tư — người lạ không thấy.<br>• Người dưới 18: không có hồ sơ công khai, chỉ nhóm gia đình xem được.<br>• Tắt công khai là giấu ngay mọi dấu ấn người khác thấy.</p>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  </div>
+
+  <aside class="annot" aria-label="Ghi chú thiết kế">
+    <span class="chip chip-gold">DOC 143 · CHƯA DUYỆT — BẢN MẪU ĐỂ XEM TRƯỚC</span>
+    <h2>Dấu ấn tham dự, theo mẫu POAP — không NFT</h2>
+    <p class="lede">Luồng người chơi thấy chỉ có ba bước: <b>đủ điều kiện (hoặc quét mã tại chỗ) → bấm Nhận → con dấu hiện trong hộ chiếu</b>. Mọi màn trên đều là bản vẽ tĩnh để duyệt hình thức trước khi chạm vào code và DB.</p>
+
+    <div class="annot-card">
+      <h3>Ràng buộc luật đã áp vào hình</h3>
+      <div class="guard"><span class="tick">✓</span><span><b>Không ví, không token, không NFT</b> — không chuỗi khối, không phí mint (luật A3).</span></div>
+      <div class="guard"><span class="tick">✓</span><span><b>Cosmetic-only</b>: dấu ấn không cộng XP, không đổi được, không bán được — như mọi huy hiệu hiện tại.</span></div>
+      <div class="guard"><span class="tick">✓</span><span><b>Một người · một đợt · một dấu</b> — bấm lại, quét lại mã cũ đều không nhân đôi.</span></div>
+      <div class="guard"><span class="tick">✓</span><span><b>Mã QR thô chỉ ở màn hình quầy</b>; máy chủ chỉ lưu bản băm SHA-256, như mã mời gia đình.</span></div>
+      <div class="guard"><span class="tick no">✕</span><span>Không “trúng phát hành”, không khan hiếm để đầu cơ, không bảng xếp hạng theo số dấu.</span></div>
+    </div>
+
+    <div class="annot-card">
+      <h3>Chuẩn hình đã theo</h3>
+      <ul>
+        <li>Mobile-first 360–430px, nút chính cao ≥52px, đích chạm ≥44px.</li>
+        <li>Con dấu tròn hơi lệch + giấy kem mực nâu: cùng ngôn ngữ với hộ chiếu năm (doc 136).</li>
+        <li>Header sự kiện dùng gradient xanh–đỏ sẵn có của mùa Giáng Sinh.</li>
+        <li>Trạng thái “đã nhận” dùng nền xanh rêu dịu — không màu đỏ báo lỗi, không thúc ép quay lại.</li>
+      </ul>
+    </div>
+
+    <div class="annot-card">
+      <h3>Cần bạn duyệt 3 điểm</h3>
+      <ul>
+        <li><b>Tên gọi “Dấu ấn”</b> cho toàn tính năng (thay cho huy hiệu/token).</li>
+        <li><b>Giai đoạn:</b> làm màn 1–2 + 6 trước (không migration mới), màn 3–5 (QR offline) ở giai đoạn sau?</li>
+        <li><b>Mã quầy đổi mỗi 60 giây</b> có hợp với sự kiện thực tế của bạn không?</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">Prototype tĩnh một file — dữ liệu mẫu (Minh Quân, 128 người đã nhận…) chỉ để hình dung, chưa nối Supabase/Prisma. Khi duyệt, tính năng thật sẽ đi theo 3 model ở doc 143: <span style="font-family:var(--mono)">ClaimDrop · AttendanceMark · ClaimCode</span>.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toast=document.getElementById('toast'), toastT=null;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){toast.classList.remove('show')},3200); }
+
+  /* fake QR pattern: deterministic modules + 3 finder squares */
+  function rng(seed){ var a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function drawQR(svg,seed){
+    var r=rng(seed), s='';
+    function finder(x,y){ s+='<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#17131d"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#17131d"/>'; }
+    var i,j;
+    for(i=0;i<21;i++) for(j=0;j<21;j++){
+      var inF=(i<8&&j<8)||(i<8&&j>12)||(i>12&&j<8);
+      if(!inF && r()>0.52) s+='<rect x="'+j+'" y="'+i+'" width="1" height="1" fill="#17131d"/>';
+    }
+    finder(0,0); finder(14,0); finder(0,14);
+    svg.innerHTML=s;
+  }
+  drawQR(document.getElementById('scan-qr'), 987654);
+  var kioskCode='482 913', kioskLeft=472;
+  function newKioskCode(){
+    var n=''; for(var i=0;i<6;i++) n+=Math.floor(Math.random()*10);
+    kioskCode=n.slice(0,3)+' '+n.slice(3);
+    document.getElementById('kiosk-code').textContent=kioskCode;
+    drawQR(document.getElementById('kiosk-qr'), Math.floor(Math.random()*1e9));
+    if(kioskLeft>0) kioskLeft--;
+    document.getElementById('kiosk-left').textContent=kioskLeft;
+  }
+  drawQR(document.getElementById('kiosk-qr'), 424242);
+  var t=60;
+  setInterval(function(){
+    t--; if(t<0){ t=59; newKioskCode(); }
+    var el=document.getElementById('kiosk-timer'), bar=document.getElementById('kiosk-bar');
+    if(el) el.textContent=t+1;
+    if(bar) bar.style.width=((t+1)/60*100)+'%';
+  },1000);
+
+  /* screen switching */
+  var tabs=document.querySelectorAll('.tab');
+  function go(id){
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.screen===id)); });
+    ['s1','s2','s3','s4','s5','s6'].forEach(function(s){ document.getElementById('screen-'+s).classList.toggle('hidden', s!==id); });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ go(b.dataset.screen); }); });
+
+  /* S1 event states */
+  var daysEl=document.getElementById('ev-days');
+  function renderDays(doneCount){
+    var s='';
+    for(var i=1;i<=14;i++){
+      var cls='day'+(i<=doneCount?' done':(i===doneCount+1?' today':''));
+      var inner=i<=doneCount?'✓':i;
+      s+='<span class="'+cls+'" aria-hidden="true">'+inner+'</span>';
+    }
+    daysEl.innerHTML=s;
+  }
+  var evState='partial';
+  function setEvent(state){
+    evState=state;
+    document.querySelectorAll('[data-ev]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.ev===state)); });
+    var count=document.getElementById('ev-count'), bar=document.getElementById('ev-bar'), wrap=document.getElementById('ev-barwrap'),
+        chip=document.getElementById('ev-chip'), note=document.getElementById('ev-note'),
+        cta=document.getElementById('ev-cta'), goto=document.getElementById('ev-goto');
+    if(state==='partial'){
+      count.textContent='7'; bar.style.width='70%'; wrap.setAttribute('aria-valuenow','7');
+      chip.textContent='Còn 3 ngày'; chip.className='chip chip-gold';
+      note.textContent='Hoàn thành thử thách hôm nay để tiến gần dấu ấn. Sự kiện không giải thưởng tiền, không mất phí, không cá cược.';
+      cta.disabled=true; cta.textContent='Nhận dấu ấn Giáng Sinh 2026'; goto.classList.add('hidden'); renderDays(7);
+    } else if(state==='eligible'){
+      count.textContent='10'; bar.style.width='100%'; wrap.setAttribute('aria-valuenow','10');
+      chip.textContent='Đủ điều kiện ✓'; chip.className='chip chip-moss';
+      note.textContent='Bạn đã hoàn thành 10 ngày thử thách. Bấm Nhận để đóng dấu vào hộ chiếu — chỉ một lần duy nhất.';
+      cta.disabled=false; cta.textContent='Nhận dấu ấn Giáng Sinh 2026'; goto.classList.add('hidden'); renderDays(10);
+    } else {
+      count.textContent='10'; bar.style.width='100%'; wrap.setAttribute('aria-valuenow','10');
+      chip.textContent='Đã có dấu ấn ✓'; chip.className='chip chip-moss';
+      note.textContent='Dấu ấn này đã nằm trong hộ chiếu của bạn từ 26/12/2026. Nhận lại không tạo thêm dấu thứ hai.';
+      cta.disabled=true; cta.textContent='Đã nhận dấu ấn ✓'; goto.classList.remove('hidden'); renderDays(10);
+    }
+  }
+  document.querySelectorAll('[data-ev]').forEach(function(b){ b.addEventListener('click',function(){ setEvent(b.dataset.ev); }); });
+  renderDays(7);
+
+  function renderPassportXmas(claimed){
+    var st=document.getElementById('pp-xmas'), dt=document.getElementById('pp-xmas-dt');
+    if(claimed){ st.classList.remove('locked'); st.style.color='#b91c1c'; st.style.background='rgb(255 255 255/.5)'; dt.textContent='26/12/2026'; }
+    else { st.classList.add('locked'); st.style.color=''; st.style.background=''; dt.textContent='7 / 10 ngày'; }
+  }
+  document.getElementById('ev-cta').addEventListener('click',function(){
+    document.getElementById('ev-sheet').classList.remove('hidden');
+  });
+  document.getElementById('ev-sheet-ok').addEventListener('click',function(){
+    document.getElementById('ev-sheet').classList.add('hidden');
+    setEvent('claimed'); renderPassportXmas(true);
+    go('s2'); showToast('Dấu ấn Giáng Sinh 2026 đã vào hộ chiếu');
+  });
+  document.getElementById('ev-goto').addEventListener('click',function(){ go('s2'); });
+
+  /* S3 scan flow */
+  var inputs=document.querySelectorAll('.code-inputs input');
+  inputs.forEach(function(inp,idx){
+    inp.addEventListener('input',function(){
+      inp.value=inp.value.replace(/\D/g,'').slice(0,1);
+      if(inp.value && idx<inputs.length-1) inputs[idx+1].focus();
+    });
+    inp.addEventListener('keydown',function(e){ if(e.key==='Backspace' && !inp.value && idx>0) inputs[idx-1].focus(); });
+  });
+  function scanSuccess(){
+    document.getElementById('scan-step1').classList.add('hidden');
+    document.getElementById('scan-step2').classList.add('hidden');
+    document.getElementById('scan-done').classList.remove('hidden');
+    var st=document.getElementById('pp-qr'); st.classList.remove('locked');
+    st.style.color='#92400e'; st.style.background='rgb(255 255 255/.5)';
+    document.getElementById('pp-qr-dt').textContent='26/12/2026';
+    showToast('Đã nhận dấu ấn Ngày hội Game9K ở trường');
+  }
+  document.getElementById('scan-sim').addEventListener('click',scanSuccess);
+  document.getElementById('scan-manual-btn').addEventListener('click',function(){
+    document.getElementById('scan-step1').classList.add('hidden');
+    document.getElementById('scan-step2').classList.remove('hidden');
+    document.getElementById('scan-step2').classList.add('flex');
+    inputs[0].focus();
+  });
+  document.getElementById('scan-back').addEventListener('click',function(){
+    document.getElementById('scan-step2').classList.add('hidden');
+    document.getElementById('scan-step1').classList.remove('hidden');
+    document.getElementById('code-err').textContent='';
+  });
+  document.getElementById('code-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var code=Array.prototype.map.call(inputs,function(i){return i.value;}).join('');
+    if(/^\d{6}$/.test(code)){ document.getElementById('code-err').textContent=''; scanSuccess(); }
+    else { document.getElementById('code-err').textContent='Cần đủ 6 số trên màn hình quầy — mã sai hoặc đã hết hạn sẽ không được tính.'; }
+  });
+  document.getElementById('scan-goto').addEventListener('click',function(){ go('s2'); });
+
+  /* S5 admin */
+  document.querySelectorAll('.switch').forEach(function(sw){ sw.addEventListener('click',function(){ sw.classList.toggle('on'); }); });
+  document.getElementById('admin-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('ad-name').value.trim()||'Đợt dấu ấn mới';
+    var type=document.getElementById('ad-type').value;
+    var row=document.createElement('div'); row.className='drop-row';
+    row.innerHTML='<span class="drop-ic" style="color:#92400e;background:#fffbeb" aria-hidden="true">✦</span><div><div class="dt2"></div><div class="ds">'+(type==='qr'?'Mã QR tại chỗ · chờ mở quầy':'Đủ điều kiện theo mùa')+' · vừa tạo</div></div><span class="switch on" role="img" aria-label="Đang mở"><i></i></span>';
+    row.querySelector('.dt2').textContent=name;
+    var list=document.getElementById('drop-list'); list.insertBefore(row,list.firstChild);
+    row.querySelector('.switch').addEventListener('click',function(){ this.classList.toggle('on'); });
+    showToast('Đã tạo đợt “'+name+'” — mở màn quầy (mục 4) để chiếu QR');
+    go('s4');
+  });
+})();
+</script>
+</body>
+</html>
