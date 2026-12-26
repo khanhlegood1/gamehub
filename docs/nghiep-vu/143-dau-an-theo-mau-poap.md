@@ -229,8 +229,10 @@ theo mùa hiện tại là đủ).
    `/me/marks/claim` (quét QR bằng `jsqr`, nhập tay khi không có camera, trạng
    thái đã nhận/đã có sẵn). Dấu lưu DB hoà vào trang Dấu ấn trong hộ chiếu và
    dải dấu ấn hồ sơ như các dấu suy ra. Chữ i18n đủ 12 ngôn ngữ
-   (`marks.claim*`/`code_*`…). Áp dụng lên Supabase thật một lần ở cuối theo
-   `CLAUDE.md` (migration đã nằm trong repo, chưa chạy tay trên Supabase).
+   (`marks.claim*`/`code_*`…). Migration đã áp lên Supabase thật 26/12/2026
+   (sau PR #488): cả ba bảng kèm RLS bật, không quyền cho `anon`/`authenticated`,
+   ghi vào cả lịch sử migration của Supabase lẫn `_prisma_migrations` với đúng
+   checksum của file.
 3. **Giai đoạn 2 — xã hội trong nhóm:** dấu ấn chung giữa hai thành viên cùng
    nhóm; gắn `GroupMoment` lúc nhận. Chỉ khi giai đoạn 1 ổn định.
 
