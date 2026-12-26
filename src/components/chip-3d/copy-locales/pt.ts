@@ -21,6 +21,21 @@ const pt: StickerCopy = {
     empty: 'Ainda não há autocolante impresso. Escolha um desenho acima e toque num objeto.',
     hint: 'Arraste para olhar, Ctrl + roda para aproximar.',
     loading: 'O Chip está a abrir a pré-visualização dos autocolantes…',
+    print: {
+        open: "Imprimir A4 / Pré-visualização",
+        close: "Fechar",
+        currentOnly: "Apenas {target} ({count})",
+        allObjects: "Todos os objetos ({count})",
+        allTargets: "Todos os objetos",
+        cutGuides: "Incluir guias de corte tracejadas e marcas de aparar",
+        empty: "Ainda não há autocolantes em {target}.",
+        emptyHint: "Escolha um autocolante e toque num objeto para o adicionar à folha A4.",
+        preparing: "A preparar imagens de impressão…",
+        download: "DESCARREGAR PDF A4",
+        downloading: "A criar PDF…",
+        hint: "Imprima o PDF a 100% (tamanho real) em papel A4 para manter as dimensões exatas.",
+        error: "Não foi possível criar o PDF. Tente novamente.",
+    },
 };
 
 export default pt;

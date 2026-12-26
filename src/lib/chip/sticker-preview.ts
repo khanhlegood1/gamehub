@@ -23,6 +23,8 @@ export interface StickerItem {
     group: StickerGroup;
     /** Artwork: a path to a static SVG file, or a `data:image/svg+xml,...` URL. */
     art: string;
+    /** Optional human-readable name used by the print sheet. */
+    title?: string;
 }
 
 /** Order the inventory is shown in, and the words for each group. */
@@ -141,6 +143,8 @@ export interface PlacedSticker {
     id: string;
     target: TargetObject;
     stickerId: string;
+    /** Optional human-readable name used by the print sheet. */
+    title?: string;
     /** The artwork, so the scene can load its texture. */
     art: string;
     /** Position on the object's surface, in the object's own local units. */
@@ -153,6 +157,8 @@ export interface PlacedSticker {
     nz: number;
     /** Size of the printed sticker, relative to the object (0.3..1). */
     size: number;
+    /** Exact print size in millimetres; older in-memory entries use the target default. */
+    sizeMm?: number;
     /** Rotation in degrees. */
     rotation: number;
 }

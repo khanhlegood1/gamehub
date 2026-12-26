@@ -19,8 +19,11 @@ import {
     type PlacedSticker,
     type StickerGroup,
     type StickerItem,
+    type TargetObject,
 } from '@/src/lib/chip/sticker-preview';
+import { TARGET_PRINT_SPECS } from '@/src/lib/chip/sticker-print';
 import { useStickerCopy } from './sticker-copy';
+import { StickerPrintModal } from './sticker-print-modal';
 
 type SceneApi = ReturnType<typeof import('./sticker-scene').createStickerScene>;
 
@@ -49,6 +52,8 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
     const [armed, setArmed] = useState<StickerItem | null>(null);
     const [placed, setPlaced] = useState<PlacedSticker[]>([]);
     const [group, setGroup] = useState<StickerGroup>('garage');
+    const [activeTarget, setActiveTarget] = useState<TargetObject>('laptop');
+    const [printOpen, setPrintOpen] = useState(false);
 
     const items = stickersOf(group);
 
@@ -69,12 +74,14 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
                     (hit, size) => {
                         const item = armedRef.current;
                         if (!item) return;
+                        setActiveTarget(hit.target);
                         setPlaced((list) => [
                             ...list,
                             {
                                 id: `${item.id}-${Date.now()}-${list.length}`,
                                 target: hit.target,
                                 stickerId: item.id,
+                                title: item.title ?? item.id,
                                 art: item.art,
                                 x: hit.x,
                                 y: hit.y,
@@ -83,6 +90,7 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
                                 ny: hit.ny,
                                 nz: hit.nz,
                                 size,
+                                sizeMm: TARGET_PRINT_SPECS[hit.target].defaultStickerMm,
                                 rotation: 0,
                             },
                         ]);
@@ -122,6 +130,7 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
     }, []);
 
     const placedCount = placed.length;
+    const activeCount = placed.filter((sticker) => sticker.target === activeTarget).length;
 
     return (
         <>
@@ -135,15 +144,41 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
                 className="block aspect-square w-full cursor-grab touch-pan-y sm:aspect-[16/10] sm:max-h-[55vh]"
             />
 
-            {/* The target objects, as a selector and a hint. */}
+            {/* Choose which object the current-only print sheet uses. */}
             <div className="flex flex-wrap items-center gap-2 px-3 pt-3">
-                <span className="text-sm font-semibold text-amber-300">{c.target.laptop} · {c.target.phone} · {c.target.box}</span>
+                <div className="flex flex-wrap gap-2">
+                    {TARGET_OBJECTS.map((target) => {
+                        const count = placed.filter((sticker) => sticker.target === target.id).length;
+                        return (
+                            <button
+                                key={target.id}
+                                type="button"
+                                aria-pressed={activeTarget === target.id}
+                                onClick={() => setActiveTarget(target.id)}
+                                className={`${TAB} px-3 text-xs ${
+                                    activeTarget === target.id
+                                        ? 'border-amber-300 bg-amber-300 text-slate-950'
+                                        : 'border-white/20 text-slate-200 hover:border-amber-300'
+                                }`}
+                            >
+                                {c.target[target.id]} ({count})
+                            </button>
+                        );
+                    })}
+                </div>
                 <span className="text-xs text-slate-400">{c.hint}</span>
             </div>
 
             {/* The placed stickers, with a clear-all when there are any. */}
-            <div className="flex items-center gap-2 px-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2 px-3 pt-2">
                 <span className="text-xs text-slate-400">{c.placed.replace('{n}', String(placedCount))}</span>
+                <button
+                    type="button"
+                    onClick={() => setPrintOpen(true)}
+                    className={`${TAB} border-color_accent bg-color_accent text-white hover:brightness-95`}
+                >
+                    {c.print.open} ({activeCount})
+                </button>
                 {placedCount > 0 && (
                     <button
                         type="button"
@@ -213,6 +248,12 @@ export function StickerStage({ onFail }: { onFail: () => void }) {
                 </ul>
             </div>
         </section>
+        <StickerPrintModal
+            open={printOpen}
+            onClose={() => setPrintOpen(false)}
+            activeTarget={activeTarget}
+            placedStickers={placed}
+        />
         </>
     );
 }

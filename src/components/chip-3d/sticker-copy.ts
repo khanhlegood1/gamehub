@@ -30,6 +30,21 @@ const vi = {
     empty: 'Chưa in thử sticker nào. Chọn một hình ở trên và bấm lên đối tượng.',
     hint: 'Kéo để xoay nhìn, Ctrl + bánh lăn để thu phóng.',
     loading: 'Chip đang mở xem trước sticker…',
+    print: {
+        open: 'In A4 / Xem trước',
+        close: 'Đóng',
+        currentOnly: '{target} chỉ ({count})',
+        allObjects: 'Tất cả đối tượng ({count})',
+        allTargets: 'Tất cả đối tượng',
+        cutGuides: 'Hiện đường cắt nét đứt & dấu cắt',
+        empty: 'Chưa có sticker trên {target}.',
+        emptyHint: 'Chọn sticker rồi bấm lên đối tượng để thêm vào trang A4.',
+        preparing: 'Đang chuẩn bị hình in…',
+        download: 'TẢI PDF A4',
+        downloading: 'Đang tạo PDF…',
+        hint: 'In PDF ở 100% Actual Size trên giấy A4 để giữ đúng kích thước thật.',
+        error: 'Không thể tạo PDF. Vui lòng thử lại.',
+    },
 };
 
 const en: typeof vi = {
@@ -53,6 +68,21 @@ const en: typeof vi = {
     empty: 'No sticker printed yet. Pick a picture above and tap an object.',
     hint: 'Drag to look around, Ctrl + scroll to zoom.',
     loading: 'Chip is opening the sticker preview…',
+    print: {
+        open: 'Print A4 / Preview',
+        close: 'Close',
+        currentOnly: '{target} only ({count})',
+        allObjects: 'All Objects ({count})',
+        allTargets: 'All Objects',
+        cutGuides: 'Include dashed cut guides & trim marks',
+        empty: 'No stickers placed on {target} yet.',
+        emptyHint: 'Pick a sticker and tap an object to add it to the A4 sheet.',
+        preparing: 'Preparing print images…',
+        download: 'DOWNLOAD A4 PDF',
+        downloading: 'Creating PDF…',
+        hint: 'Print the PDF at 100% Actual Size on A4 paper for exact real-world dimensions.',
+        error: 'Could not create the PDF. Please try again.',
+    },
 };
 
 export type StickerCopy = typeof vi;

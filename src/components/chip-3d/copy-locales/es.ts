@@ -21,6 +21,21 @@ const es: StickerCopy = {
     empty: 'Aún no hay pegatina impresa. Elige un dibujo arriba y toca un objeto.',
     hint: 'Arrastra para mirar, Ctrl + rueda para acercar.',
     loading: 'Chip está abriendo la vista previa de pegatinas…',
+    print: {
+        open: "Imprimir A4 / Vista previa",
+        close: "Cerrar",
+        currentOnly: "{target} solo ({count})",
+        allObjects: "Todos los objetos ({count})",
+        allTargets: "Todos los objetos",
+        cutGuides: "Incluir guías de corte discontinuas y marcas de recorte",
+        empty: "Aún no hay pegatinas en {target}.",
+        emptyHint: "Elige una pegatina y toca un objeto para añadirla a la hoja A4.",
+        preparing: "Preparando las imágenes de impresión…",
+        download: "DESCARGAR PDF A4",
+        downloading: "Creando PDF…",
+        hint: "Imprime el PDF al 100% (tamaño real) en papel A4 para conservar las dimensiones exactas.",
+        error: "No se pudo crear el PDF. Inténtalo de nuevo.",
+    },
 };
 
 export default es;
