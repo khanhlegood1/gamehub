@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { REPORT_REASONS, embedUrl, type PublicGuide, type ReportReason } from '@/src/lib/guide-videos/rules';
+import { REPORT_REASONS, type PublicGuide, type ReportReason } from '@/src/lib/guide-videos/rules';
 import type { GuideView } from './guide-videos-view';
+import { YouTubePlayer } from './youtube-player';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 const QUIET = `inline-flex min-h-11 items-center px-1 text-sm text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`;
@@ -36,14 +37,7 @@ export function YouTubeCard({ view, video, playing, canReport, onPlay, onClose }
     return (
         <li data-guide={video.id} className={`min-w-0 ${playing ? 'sm:col-span-2' : ''}`}>
             {playing ? (
-                <iframe
-                    src={embedUrl(video.videoId, view.lang)}
-                    title={`YouTube · ${topic}`}
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="aspect-video min-h-[200px] w-full rounded-lg border-0 bg-black"
-                />
+                <YouTubePlayer videoId={video.videoId} lang={view.lang} title={topic} />
             ) : (
                 <button type="button" onClick={onPlay} aria-label={c.play.replace('{topic}', topic)} className={`relative block aspect-video w-full overflow-hidden rounded-lg bg-black ${FOCUS}`}>
                     {/* The game's cover, not YouTube's picture: asking YouTube for one would tell it who opened this page. */}

@@ -5,11 +5,12 @@
  * oldest first; a reported video, or one YouTube no longer clears, comes back to it. Never the account or email.
  */
 import { useCallback, useEffect, useState } from 'react';
+import { YouTubePlayer } from '@/src/components/guide-videos/youtube-player';
 import Link from '@/src/components/locale-link';
 import { localeCodes, type LocaleCode } from '@/src/constants/locales';
 import { useLanguage } from '@/src/context/languageContext';
 import { guideCopy } from '@/src/lib/guide-videos/copy';
-import { watchUrl, type AdminGuide, type GuideStatus } from '@/src/lib/guide-videos/rules';
+import type { AdminGuide, type GuideStatus } from '@/src/lib/guide-videos/rules';
 
 /** In the order of localeCodes. */
 const TEXT = {
@@ -20,7 +21,6 @@ const TEXT = {
     APPROVED: ['Đang hiện', 'Shown', '已显示', 'Visibles', 'दिख रहे हैं', 'ظاهرة', 'Affichées', 'Visíveis', 'Показаны', '表示中', '공개됨', 'Visibili'],
     REJECTED: ['Không đăng', 'Not published', '未发布', 'No publicados', 'अप्रकाशित', 'غير منشورة', 'Non publiées', 'Não publicados', 'Не опубликованы', '非公開', '게시 안 함', 'Non pubblicati'],
     empty: ['Không có video nào ở đây.', 'No videos here.', '这里没有视频。', 'No hay vídeos aquí.', 'यहाँ कोई वीडियो नहीं है।', 'لا توجد فيديوهات هنا.', 'Aucune vidéo ici.', 'Nenhum vídeo aqui.', 'Здесь нет видео.', 'ここに動画はありません。', '여기에는 영상이 없어요.', 'Nessun video qui.'],
-    watch: ['Xem trên YouTube', 'Watch on YouTube', '在 YouTube 观看', 'Ver en YouTube', 'YouTube पर देखें', 'المشاهدة على YouTube', 'Voir sur YouTube', 'Ver no YouTube', 'Смотреть на YouTube', 'YouTube で見る', 'YouTube에서 보기', 'Guarda su YouTube'],
     approve: ['Duyệt', 'Approve', '通过', 'Aprobar', 'मंज़ूर करें', 'موافقة', 'Accepter', 'Aprovar', 'Одобрить', '承認', '승인', 'Approva'],
     reject: ['Không đăng', 'Do not publish', '不发布', 'No publicar', 'प्रकाशित न करें', 'عدم النشر', 'Ne pas publier', 'Não publicar', 'Не публиковать', '公開しない', '게시하지 않기', 'Non pubblicare'],
     down: ['Gỡ xuống', 'Take down', '下架', 'Retirar', 'हटाएँ', 'إزالة', 'Retirer', 'Tirar do ar', 'Снять', '取り下げる', '내리기', 'Rimuovi'],
@@ -47,6 +47,7 @@ export function GuideVideosAdmin() {
     const [ready, setReady] = useState(true);
     const [busy, setBusy] = useState(false);
     const [problem, setProblem] = useState<string | null>(null);
+    const [playing, setPlaying] = useState<string | null>(null);
 
     const load = useCallback(async () => {
         try {
@@ -102,8 +103,9 @@ export function GuideVideosAdmin() {
                         </p>
                         <p className="mt-2 text-color_text">{c[`t_${i.topic}`]}</p>
                         {i.reports.length ? <p className="mt-2 text-sm font-medium text-red-700 dark:text-red-300">{x('reports').replace('{why}', i.reports.map((r) => c[`r_${r}`]).join(', '))}</p> : null}
+                        {playing === i.id ? <div className="mt-3"><YouTubePlayer videoId={i.videoId} lang={locale} title={c[`t_${i.topic}`]} /></div> : null}
                         <div className="mt-3 flex flex-wrap items-center gap-2">
-                            <a href={watchUrl(i.videoId)} target="_blank" rel="noopener noreferrer" className={button}>{x('watch')}</a>
+                            <button type="button" aria-expanded={playing === i.id} onClick={() => setPlaying(playing === i.id ? null : i.id)} className={button}>{playing === i.id ? c.close : c.play.replace('{topic}', c[`t_${i.topic}`])}</button>
                             {i.status !== 'APPROVED' ? <button type="button" disabled={busy || !ready} onClick={() => void change(i.id, 'APPROVED')} className={primary}>{x('approve')}</button> : null}
                             {i.status !== 'REJECTED' ? <button type="button" disabled={busy} onClick={() => void change(i.id, 'REJECTED')} className={button}>{x(i.status === 'APPROVED' ? 'down' : 'reject')}</button> : null}
                         </div>

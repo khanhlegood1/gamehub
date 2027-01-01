@@ -85,12 +85,16 @@ test('the words are there in 12 languages, with their blanks', () => {
 
 test('nothing is asked of YouTube before a press, and no other language goes to the browser', () => {
     const dir = 'src/components/guide-videos/';
-    const client = ['guide-videos-view', 'youtube-card', 'guide-sender'].map((f) => read(`${dir}${f}.tsx`));
+    const client = ['guide-videos-view', 'youtube-card', 'guide-sender', 'youtube-player'].map((f) => read(`${dir}${f}.tsx`));
     for (const s of client) {
         assert.doesNotMatch(s, /ytimg|img\.youtube|iframe_api|dangerouslySetInnerHTML/);
         assert.doesNotMatch(s, /import (?!type)[^;]*guide-videos\/copy'/);
     }
-    assert.match(client[1], /\{playing \? \(\s*<iframe/);
+    assert.match(client[1], /\{playing \? \(\s*<YouTubePlayer/);
+    assert.match(client[2], /\{on \? <YouTubePlayer/);
+    assert.match(client[3], /<iframe/);
+    // Owner 1/1/2027: a video plays inside the page; no link sends anyone to youtube.com.
+    for (const s of [...client, read('src/components/admin/guide-videos-admin.tsx')]) assert.doesNotMatch(s, /watchUrl|href=[^>]*youtu|target="_blank"/);
     // Shorts links are welcome, and a failed YouTube check says so instead of the generic failure.
     assert.match(client[2], /\{c\.hint\} \{c\.shorts\}/);
     assert.match(client[2], /off: 'youtube', youtube: 'youtube'/);
