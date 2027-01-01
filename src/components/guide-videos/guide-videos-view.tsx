@@ -110,7 +110,7 @@ export function GuideVideosView(view: GuideView) {
                             {c.signIn}
                         </Link>
                     ) : sending ? (
-                        <GuideSender view={view} onGone={(id) => setHidden((s) => new Set([...s, id]))} />
+                        <GuideSender view={view} playing={playing} onPlay={setPlaying} onGone={(id) => setHidden((s) => new Set([...s, id]))} />
                     ) : (
                         <button type="button" onClick={() => setSending(true)} className="mt-2 min-h-11 rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent">
                             {c.open}

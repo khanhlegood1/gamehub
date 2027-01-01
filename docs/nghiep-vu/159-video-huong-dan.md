@@ -38,6 +38,7 @@ Vì sao không nhận video "dành cho trẻ em": YouTube yêu cầu trang nhún
 ## 4. Dữ liệu cá nhân
 
 - Trước khi bấm xem, trang **không gọi YouTube**, kể cả ảnh bìa (dùng ảnh bìa của game). Bấm xem mới mở `youtube-nocookie.com`. Khi đó Google vẫn nhận địa chỉ mạng và có thể hiện quảng cáo; trang ghi rõ điều này.
+- Chủ dự án, 1/1/2027: video YouTube luôn phát ngay trong trang, không mở sang youtube.com. Áp dụng cho danh sách công khai, "Video bạn đã gửi" và tab duyệt của admin.
 - Không hiện ai đã gửi, admin cũng không thấy tài khoản. Tuổi khách tự khai chỉ ở trên máy, không gửi đi.
 - Trang Quyền riêng tư (bản Việt và Anh) đã thêm một đoạn. Cần luật sư xem cùng các câu hỏi ở tài liệu 47.
 - Đo: sự kiện `guide_video_open` với `from` là `own` hoặc `youtube`, không có mã video.
