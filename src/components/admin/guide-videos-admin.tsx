@@ -10,7 +10,7 @@ import Link from '@/src/components/locale-link';
 import { localeCodes, type LocaleCode } from '@/src/constants/locales';
 import { useLanguage } from '@/src/context/languageContext';
 import { guideCopy } from '@/src/lib/guide-videos/copy';
-import type { AdminGuide, type GuideStatus } from '@/src/lib/guide-videos/rules';
+import type { AdminGuide, GuideStatus } from '@/src/lib/guide-videos/rules';
 
 /** In the order of localeCodes. */
 const TEXT = {
