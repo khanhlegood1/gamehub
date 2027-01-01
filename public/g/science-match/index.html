@@ -7,13 +7,32 @@
 <title>Ghép Cặp Khoa Học</title>
 <link rel="stylesheet" href="game.css">
 </head>
-<body>
+<body data-theme="intro">
 <main>
-  <header><h1>Ghép Cặp Khoa Học</h1><p id="status" role="status" aria-live="polite">Chạm một ô bên trái, rồi chạm ý khớp với nó ở bên phải.</p></header>
-  <div id="board"></div>
+  <header class="hud">
+    <ol id="steps" aria-label="Tiến độ" hidden><li></li><li></li><li></li></ol>
+    <p id="score" hidden>⭐ <b>0</b></p>
+    <button id="sound" type="button" aria-pressed="true" aria-label="Âm thanh">🔊</button>
+  </header>
+  <section id="intro">
+    <div id="hero" aria-hidden="true"></div>
+    <h1>Ghép Cặp Khoa Học</h1>
+    <ul class="topics"><li>Cơ thể người</li><li>Tế bào</li><li>Hệ Mặt Trời</li></ul>
+  </section>
+  <section id="end" hidden>
+    <p class="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></p>
+    <h2>Hoàn thành!</h2>
+    <p class="total"></p>
+    <div class="found" aria-hidden="true"></div>
+  </section>
+  <p id="topic" hidden></p>
+  <div id="stage" hidden><svg id="links" aria-hidden="true"></svg><div id="board"></div></div>
+  <p id="status" role="status" aria-live="polite">Chạm một hình, rồi chạm ý khớp với nó.</p>
   <button id="go" type="button">Bắt đầu</button>
 </main>
+<div id="fx" aria-hidden="true"></div>
 <script src="../g9k.js"></script>
+<script src="art.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
