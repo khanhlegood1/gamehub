@@ -7076,6 +7076,8 @@ const ru: Catalogue = {
         "Напишите одно предложение, и Chip разыграет его мультфильмом на старом телевизоре. Вы режиссёр.",
     "owngame.g9k-chip-drill.title":
         "Бур Chip",
+    "owngame.g9k-science-match.title":
+        "Научные пары",
     "ach.title":
         "Достижения",
     "ach.count":

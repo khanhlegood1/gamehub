@@ -7076,6 +7076,8 @@ const ko: Catalogue = {
         "한 문장을 쓰면 Chip이 옛날 TV에서 만화로 연기해요. 감독은 바로 당신이에요.",
     "owngame.g9k-chip-drill.title":
         "Chip의 땅속 드릴",
+    "owngame.g9k-science-match.title":
+        "과학 짝 맞추기",
     "ach.title":
         "업적",
     "ach.count":

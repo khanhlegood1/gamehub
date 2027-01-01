@@ -7076,6 +7076,8 @@ const ar: Catalogue = {
         "اكتب جملة واحدة ليمثّلها Chip رسومًا متحركة على تلفاز قديم. أنت المخرج.",
     "owngame.g9k-chip-drill.title":
         "حفّار Chip العميق",
+    "owngame.g9k-science-match.title":
+        "مطابقة العلوم",
     "ach.title":
         "الإنجازات",
     "ach.count":

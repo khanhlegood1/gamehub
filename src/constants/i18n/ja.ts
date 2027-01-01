@@ -7076,6 +7076,8 @@ const ja: Catalogue = {
         "一文を書くと、Chipがレトロなテレビでアニメにしてくれます。監督はあなたです。",
     "owngame.g9k-chip-drill.title":
         "Chipの地底ドリル",
+    "owngame.g9k-science-match.title":
+        "科学ペア合わせ",
     "ach.title":
         "実績",
     "ach.count":
