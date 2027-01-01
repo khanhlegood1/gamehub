@@ -7076,6 +7076,8 @@ const hi: Catalogue = {
         "एक वाक्य लिखें और Chip उसे पुराने टीवी पर कार्टून बनाकर दिखाएगा। निर्देशक आप हैं।",
     "owngame.g9k-chip-drill.title":
         "Chip की गहरी ड्रिल",
+    "owngame.g9k-science-match.title":
+        "विज्ञान जोड़ी मिलाओ",
     "ach.title":
         "उपलब्धियाँ",
     "ach.count":

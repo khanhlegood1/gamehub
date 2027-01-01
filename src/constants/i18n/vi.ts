@@ -7078,6 +7078,8 @@ const vi = {
         "Viết một câu, Chip diễn thành phim hoạt hình trên chiếc tivi cổ. Bạn là đạo diễn.",
     "owngame.g9k-chip-drill.title":
         "Chip Khoan Lòng Đất",
+    "owngame.g9k-science-match.title":
+        "Ghép Cặp Khoa Học",
     "ach.title":
         "Thành tựu",
     "ach.count":
