@@ -37,7 +37,7 @@ async function open(browser, { defaultBrowserType: _d, ...device }, publicBlock)
     await page.route('**/api/player/link', (r) => r.fulfill({ json: { playerId: ME, merged: false } }));
     await page.route('**/api/player/passport/2026', (r) => r.fulfill({ json: { passport, name: null, publicBlock } }));
     await page.route('**/api/player/passport/2026/groups', (r) =>
-        r.fulfill({ json: { publicBlock, groups: [{ id: FAMILY, name: 'Nhà Cún', kind: 'FAMILY', members: 4, canPost: true, postId: null }, { id: FRIENDS, name: 'Nhóm Sao Băng', kind: 'FRIENDS', members: 5, canPost: !publicBlock, postId: null }] } }),
+        r.fulfill({ json: { publicBlock, groups: [{ id: FAMILY, name: 'Nhà Chip', kind: 'FAMILY', members: 4, canPost: true, postId: null }, { id: FRIENDS, name: 'Nhóm Sao Băng', kind: 'FRIENDS', members: 5, canPost: !publicBlock, postId: null }] } }),
     );
     await page.goto(`${BASE}/me/passport/2026`, { waitUntil: 'load', timeout: 45_000 });
     await page.getByTestId('year-passport').waitFor({ timeout: 20_000 });

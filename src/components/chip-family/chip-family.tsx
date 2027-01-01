@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Họ nhà Cún, Chip's family (docs/nghiep-vu/42-ho-nha-cun.md).
+ * Họ nhà Chip, Chip's family (docs/nghiep-vu/42-ho-nha-cun.md).
  *
  * - `section`: the block at the end of /chip: four generation rows of small portraits and a link
  *   to the full page. Lazy-loaded below Chip's phone, so the phone's first screen is unchanged.

@@ -1,12 +1,12 @@
 import type { FamilyCopy } from '../copy';
 
 const pt: FamilyCopy = {
-    title: "A família Cún",
+    title: "A família Chip",
     intro: "A família do Chip: quatro gerações, dez membros, e todos adoram explorar e jogar juntos.",
     gens: ["Avós", "Pais", "Chip e irmãos", "Os pequenos"],
-    seeAll: "Ver a árvore da família Cún",
+    seeAll: "Ver a árvore da família Chip",
     back: "Voltar ao telefone do Chip",
-    treeLabel: "Árvore da família Cún, quatro gerações",
+    treeLabel: "Árvore da família Chip, quatro gerações",
     members: {
         grandpa: { name: "Vovô Sồi", trait: "Calmo, sabe o nome de cada árvore e adora contar histórias.", role: "Conta sobre florestas, vento e chuva na etapa Terra." },
         grandma: { name: "Vovó Mây", trait: "Gentil, adivinha o tempo pelo formato das nuvens.", role: "Conta sobre nuvens, chuva e estações; faz charadas do tempo." },

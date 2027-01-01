@@ -9,7 +9,7 @@ import { CHIP_DAYS } from '@/src/lib/chip/days';
 import { AskEntry } from '@/src/components/chip-ask/ask-entry';
 import { GarageEntry } from '@/src/components/chip/garage-entry';
 
-/** Họ nhà Cún below the phone (docs/nghiep-vu/42): its own chunk, so the phone loads as before. */
+/** Họ nhà Chip below the phone (docs/nghiep-vu/42): its own chunk, so the phone loads as before. */
 const ChipFamily = dynamic(() => import('@/src/components/chip-family/chip-family').then((m) => m.ChipFamily));
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('chip', undefined, { locale }));

@@ -68,7 +68,7 @@ const BUDGETS = {
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
     // Raised 175 → 177 (23/12/2026), same reason as the home: 174.0 on a local build.
     '/chip/station/page': 177,
-    // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
+    // Họ nhà Chip (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
     // Gia đình & Kids (20/12/2026): two static SVG files for the hero, five game rails (GameRail, as on the home page),
     // the family groups and Hỏi Chip for parents as before; measured 181.6 (was 171 without the rails).

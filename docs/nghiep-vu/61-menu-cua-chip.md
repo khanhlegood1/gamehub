@@ -19,18 +19,18 @@ Nhánh `claude/chip-menu`. Không có SQL. Không có trang mới, không có đ
 
 | Thứ tự | Mục | Biểu tượng | Làm gì | Lý do |
 | --- | --- | --- | --- | --- |
-| 1 | Điện thoại | 📱 | `/chip` | Trang chính của Chip: tin nhắn mỗi ngày (31), lối vào Garage, Họ nhà Cún |
+| 1 | Điện thoại | 📱 | `/chip` | Trang chính của Chip: tin nhắn mỗi ngày (31), lối vào Garage, Họ nhà Chip |
 | 2 | Nhà | 🏡 | `/chip/home` | Nuôi Chip (45) |
 | 3 | Garage | 🔧 | `/chip/garage` | Đồ của Chip, 9KShip (44). Tài liệu 44 từng chốt "không có mục menu"; yêu cầu ngày 20/12/2026 của chủ dự án thay quyết định đó |
-| 4 | Họ nhà Cún | 🌳 | `/chip/family` | Gia phả (42) |
+| 4 | Họ nhà Chip | 🌳 | `/chip/family` | Gia phả (42) |
 | 5 | Hỏi Chip | 💬 | Mở khung chat tìm game đang có trên trang (sự kiện `g9k:chat-open`, `chat-launcher.tsx`) | Trợ lý chat của Chip. Ở trang khung chat bị ẩn (`CHAT_HIDDEN`: `/search`, `/studio`, `/admin`, `/login`, trang chơi game…), mục này là link tới `/search`, nơi ô tìm game có sẵn |
 | 6 | Phóng sao | ⭐ | Ở `/` và `/play`: focus vào phi thuyền (mũi tên để nhắm, Enter để phóng; chạm vào nó là phóng tới một game ngẫu nhiên). Từ 21/12/2026 phi thuyền không còn thu gọn. Ở trang khác: link tới `/play`, nơi phi thuyền đứng | 9KShip góc trái (58). Không làm trang mới trùng chức năng; menu không sửa `src/components/play/chip-ship/` (phiên khác đang làm) mà chỉ bấm và focus nút có sẵn của nó |
 
 **Cập nhật 22/12/2026** (tài liệu 75, chờ duyệt): thêm trang **Trạm** 🚀 (`/chip/station`) sau Garage, nên menu có bảy mục và thanh tab có năm trang.
 
-**Cập nhật 23/12/2026** (tài liệu 94, chờ duyệt): thêm link **Bài Viết từ Chip** 📰 (`/news`) sau Họ nhà Cún. Menu có tám mục; thanh tab trên `/chip/*` không đổi.
+**Cập nhật 23/12/2026** (tài liệu 94, chờ duyệt): thêm link **Bài Viết từ Chip** 📰 (`/news`) sau Họ nhà Chip. Menu có tám mục; thanh tab trên `/chip/*` không đổi.
 
-**Cập nhật 25/12/2026** (tài liệu 141): thêm trang **Thiệp Giáng sinh** 🎄 (`/chip/holiday-card`) sau Họ nhà Cún. Menu có chín mục; thanh tab trên `/chip/*` có sáu trang.
+**Cập nhật 25/12/2026** (tài liệu 141): thêm trang **Thiệp Giáng sinh** 🎄 (`/chip/holiday-card`) sau Họ nhà Chip. Menu có chín mục; thanh tab trên `/chip/*` có sáu trang.
 
 Không đưa vào menu:
 
@@ -38,7 +38,7 @@ Không đưa vào menu:
 - **Chip bay tìm Game9K** 🚀 (51): đã có nút riêng ngay sau ô tìm kiếm trên mọi trang. Thêm vào menu sẽ là hai lối giống nhau cạnh nhau.
 - **Game của Chip** (Chip Giao Hàng 59, Chip Taxi Xếp Xe 60): là game trong kho, vào từ kệ game. Chờ chủ dự án quyết (mục 6).
 
-Chữ: khoá `nav.chip`, `nav.chip.*` trong `src/constants/i18n/*.ts`, đủ 12 ngôn ngữ (lô `tools/i18n/batches/chip-menu.json`). Tên Họ nhà Cún lấy đúng tên đã dịch ở `src/components/chip-family/`.
+Chữ: khoá `nav.chip`, `nav.chip.*` trong `src/constants/i18n/*.ts`, đủ 12 ngôn ngữ (lô `tools/i18n/batches/chip-menu.json`). Tên Họ nhà Chip lấy đúng tên đã dịch ở `src/components/chip-family/`.
 
 ## 3. Thanh menu con trên các trang /chip/*
 

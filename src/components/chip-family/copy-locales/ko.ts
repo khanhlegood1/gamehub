@@ -1,12 +1,12 @@
 import type { FamilyCopy } from '../copy';
 
 const ko: FamilyCopy = {
-    title: "쿤네 가족",
+    title: "Chip네 가족",
     intro: "Chip의 가족: 4대, 10명, 모두 탐험과 함께 노는 걸 좋아해요.",
     gens: ["할아버지 할머니", "엄마 아빠", "Chip과 형제자매", "꼬마들"],
-    seeAll: "쿤네 가족 가계도 보기",
+    seeAll: "Chip네 가족 가계도 보기",
     back: "Chip의 휴대폰으로 돌아가기",
-    treeLabel: "쿤네 가족 가계도, 4대",
+    treeLabel: "Chip네 가족 가계도, 4대",
     members: {
         grandpa: { name: "소이 할아버지", trait: "느긋하고, 나무 이름을 모두 알며 옛날이야기를 좋아해요.", role: "지구 단계에서 숲, 바람, 비 이야기를 들려줘요." },
         grandma: { name: "메이 할머니", trait: "다정하고, 구름 모양으로 날씨를 맞혀요.", role: "구름, 비, 계절 이야기와 날씨 수수께끼를 내요." },

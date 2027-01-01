@@ -79,7 +79,7 @@ const GARAGE_STICKERS: readonly string[] = [
     'shelf-moon-rock',
 ] as const;
 
-/** Family stickers: the ten portraits of Họ nhà Cún. */
+/** Family stickers: the ten portraits of Họ nhà Chip. */
 const FAMILY_FILE: Record<string, string> = {
     grandpa: 'grandpa',
     grandma: 'grandma',

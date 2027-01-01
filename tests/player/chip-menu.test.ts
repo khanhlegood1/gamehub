@@ -23,7 +23,7 @@ const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko
 test('Chip is a main menu entry, current on every page under /chip and nowhere else', () => {
     assert.ok(NAV_ITEMS.some((i) => i.href === '/chip'));
     for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/chip/bakery', '/chip/holiday-card', '/chip/quiz', '/chip/stickers', '/chip/tv', '/chip/how-far']) assert.equal(activeNav(p), '/chip', p);
-    assert.equal(activeNav('/family'), '/family', '/family is the family hub, not Họ nhà Cún');
+    assert.equal(activeNav('/family'), '/family', '/family is the family hub, not Họ nhà Chip');
     assert.equal(activeNav('/chipper'), null);
     assert.equal(chipPageOf('/chip'), '/chip');
     assert.equal(chipPageOf('/chip/garage'), '/chip/garage');

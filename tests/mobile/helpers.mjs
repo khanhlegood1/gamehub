@@ -49,7 +49,7 @@ export const PAGES = [
     '/chip/garage',
     // Trạm 9KShip (doc 75): the room with nine tap spots, the next piece, the list.
     '/chip/station',
-    // Họ nhà Cún; the Chip tab bar sits on all six Chip pages (doc 61).
+    // Họ nhà Chip; the Chip tab bar sits on all six Chip pages (doc 61).
     '/chip/family',
     // Tiệm bánh nhà Chip: cake cards, the station room, the choose-a-cake dialog.
     '/chip/bakery',

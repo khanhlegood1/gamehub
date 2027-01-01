@@ -1,12 +1,12 @@
 import type { FamilyCopy } from '../copy';
 
 const ja: FamilyCopy = {
-    title: "クン一家",
+    title: "Chip一家",
     intro: "Chipの家族：4世代、10人。みんな探検といっしょに遊ぶのが大好き。",
     gens: ["おじいちゃんとおばあちゃん", "お父さんとお母さん", "Chipときょうだい", "ちびっこたち"],
-    seeAll: "クン一家の家系図を見る",
+    seeAll: "Chip一家の家系図を見る",
     back: "Chipのスマホにもどる",
-    treeLabel: "クン一家の家系図（4世代）",
+    treeLabel: "Chip一家の家系図（4世代）",
     members: {
         grandpa: { name: "ソイおじいちゃん", trait: "おだやかで、木の名前を全部知っている。昔話が大好き。", role: "地球ステージで森や風、雨のお話をする。" },
         grandma: { name: "メイおばあちゃん", trait: "やさしくて、雲の形で天気を当てる。", role: "雲や雨、季節のお話をして、お天気クイズを出す。" },

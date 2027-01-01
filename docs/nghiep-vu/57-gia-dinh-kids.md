@@ -11,7 +11,7 @@ Chủ dự án, 20/12/2026: `/family` thành một "menu" Gia đình & Kids có 
    - Tiêu đề `<h1>` "Gia đình & Kids" rất to (`clamp(2.75rem, 11vw, 7.5rem)`), trắng, có bóng xanh đậm.
    - Nút vàng `#FFEA00` "Chơi ngay ↓" (chữ xanh đậm, gạch chân) và liên kết vàng gạch chân "Khu phụ huynh ↓".
    - Ba lời hứa ngắn: chỉ game mọi lứa tuổi, không game bài hay may rủi, ba mẹ đặt giờ chơi.
-   - Cảnh `public/brand/chip-fox/family-play.svg`: Họ nhà Cún (đúng 10 nhân vật của `src/components/chip-family/data.ts`, cùng màu lông, khăn, mũ như chân dung) dã ngoại, đá bóng, thả diều trên đồi cỏ. Vẽ bằng `familyPlay()` trong `tools/brand/chip-fox/make.cjs`, dùng lại thân, tư thế, mũ của Chip; 60 kB, gzip 3,6 kB, không ảnh raster. Khúc giữa (x 450–1150) giữ bố mẹ, Chip và trận bóng để điện thoại cắt hai bên vẫn thấy cả nhà.
+   - Cảnh `public/brand/chip-fox/family-play.svg`: Họ nhà Chip (đúng 10 nhân vật của `src/components/chip-family/data.ts`, cùng màu lông, khăn, mũ như chân dung) dã ngoại, đá bóng, thả diều trên đồi cỏ. Vẽ bằng `familyPlay()` trong `tools/brand/chip-fox/make.cjs`, dùng lại thân, tư thế, mũ của Chip; 60 kB, gzip 3,6 kB, không ảnh raster. Khúc giữa (x 450–1150) giữ bố mẹ, Chip và trận bóng để điện thoại cắt hai bên vẫn thấy cả nhà.
    - Góc trời: **9KShip** chính thức (hướng B, `card-flying.svg`, PR #195): tên lửa thân dài, Chip ở ô cửa. Không đĩa bay, không UFO (luật A8).
 2. **Các hàng game** (`src/components/family-hub/rows.tsx`, chọn ở server bằng `src/lib/shelves/family.ts`). Năm hàng, mỗi hàng tối đa 12 game, một game chỉ ở một hàng:
 
