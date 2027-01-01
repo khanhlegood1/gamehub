@@ -7078,6 +7078,8 @@ const ar: Catalogue = {
         "حفّار Chip العميق",
     "owngame.g9k-science-match.title":
         "مطابقة العلوم",
+    "owngame.g9k-glass-story.title":
+        "9 نوافذ زجاجية عجيبة",
     "ach.title":
         "الإنجازات",
     "ach.count":

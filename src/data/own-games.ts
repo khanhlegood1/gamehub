@@ -726,6 +726,16 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
         added: '2027-01-01',
     },
+    {
+        id: 'g9k-glass-story',
+        title: '9 Ô Kính Nhiệm Màu',
+        url: '/g/glass-story/index.html',
+        image: '/g/covers/glass-story.png',
+        description: 'Ghép chín ô cửa kính màu, mỗi ô một cảnh trong cuộc đời Đức Giêsu theo sách Tin Mừng, từ Bê-lem đến ngôi mộ trống. Kéo từng mảnh kính vào khung; ghép xong, ánh sáng rọi qua và hiện lời kể. Ai cũng chơi được.',
+        searchEn: 'Stained glass jigsaw puzzle, story windows.',
+        category: 'puzzle',
+        added: '2027-01-02',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -782,6 +792,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-science-match': ['MEMORY', 'LOGIC'],
+    'g9k-glass-story': ['LOGIC', 'CREATIVITY'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],

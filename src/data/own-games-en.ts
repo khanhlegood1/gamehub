@@ -9,6 +9,7 @@ import type { PlayComboGame } from './playcombo';
  * would ride along on every page (tests/player/client-bundle.test.ts).
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
+    'g9k-glass-story': 'Set nine stained-glass windows, each a scene from the life of Jesus as the Gospels tell it, from Bethlehem to the empty tomb. Drag each piece of glass into the frame; when a window is whole, light shines through and the story is told. Everyone is welcome.',
     'g9k-science-match': 'Match each idea with its meaning over three rounds: the human body, the cell and the Solar System. The fewer mistakes, the higher your score.',
     'g9k-lat-the': 'Flip two matching cards to score, over 3 boards. The fewer wrong flips and the faster you are, the higher your score.',
     'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds. Two people can also play on one device, each at their own level.',
