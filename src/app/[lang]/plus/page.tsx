@@ -42,6 +42,11 @@ export default async function PlusPage({ params }: { params: Promise<{ lang?: st
             <Navbar />
             <div lang={code} dir="ltr" className="mx-auto w-full max-w-6xl px-4 pb-16 lg:px-6">
                 <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{c.title}</h1>
+                {userId && (
+                    <a href="#points-title" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-semibold text-color_text">
+                        {c.points.title} ↓
+                    </a>
+                )}
                 <p className="mt-2 max-w-3xl text-color_text_sec">{c.lead}</p>
                 {items.some((i) => i.canInterest) ? (
                     <p className="mt-2 max-w-3xl text-color_text_sec">{c.adultNote}</p>

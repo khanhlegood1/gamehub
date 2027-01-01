@@ -68,7 +68,7 @@ export default function PointsPanel({ code, names, signedIn }: { code: Code; nam
     if (load === 'hidden') return null;
 
     return (
-        <section aria-labelledby="points-title" className="mt-10 rounded-xl border border-border_detail bg-color_sec p-4">
+        <section aria-labelledby="points-title" className="mt-10 scroll-mt-28 rounded-xl border border-border_detail bg-color_sec p-4">
             <h2 id="points-title" className="text-lg font-semibold text-color_text">{c.title}</h2>
             <p className="mt-1 max-w-3xl text-color_text_sec">{c.note}</p>
 
@@ -88,8 +88,9 @@ export default function PointsPanel({ code, names, signedIn }: { code: Code; nam
                             const enough = state.balance >= price;
                             return (
                                 <li key={id} className="rounded-xl border border-border_detail bg-color_main p-3">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <span className="font-semibold text-color_text">{names[id] ?? id}</span>
+                                    <div className="flex items-center gap-3">
+                                        <img src={`/brand/chip-items/${id}-icon.svg`} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 shrink-0 object-contain" />
+                                        <span className="min-w-0 flex-1 font-semibold text-color_text">{names[id] ?? id}</span>
                                         <span className="whitespace-nowrap text-sm tabular-nums text-color_text_sec">{c.price.replace('{n}', String(price))}</span>
                                     </div>
                                     {has ? (
