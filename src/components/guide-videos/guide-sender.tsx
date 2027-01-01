@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
-import { TOPICS, watchUrl, type MyGuides, type Topic } from '@/src/lib/guide-videos/rules';
+import { TOPICS, type MyGuides, type Topic } from '@/src/lib/guide-videos/rules';
 import type { GuideView } from './guide-videos-view';
+import { YouTubePlayer } from './youtube-player';
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 const CHIP = 'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-1.5 text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-color_accent';
@@ -12,7 +13,13 @@ type Notice = 'thanks' | 'link' | 'rate' | 'duplicate' | 'unfit' | 'youtube' | '
 const NOTICES: Record<string, Notice> = { link: 'link', rate: 'rate', duplicate: 'duplicate', gone: 'unfit', blocked: 'unfit', kids: 'unfit', adult: 'unfit', long: 'unfit', off: 'youtube', youtube: 'youtube' };
 
 /** Send a link, and see one's own with their state. Loaded when the player asks for it. The server decides who may send. */
-export function GuideSender({ view, onGone }: { view: GuideView; onGone: (id: string) => void }) {
+export function GuideSender({ view, playing, onPlay, onGone }: {
+    view: GuideView;
+    /** The one video playing in this block: at most one at a time. */
+    playing: string | null;
+    onPlay: (key: string | null) => void;
+    onGone: (id: string) => void;
+}) {
     const { c, game } = view;
     const id = useId();
     const [mine, setMine] = useState<MyGuides | null>(null);
@@ -109,14 +116,23 @@ export function GuideSender({ view, onGone }: { view: GuideView; onGone: (id: st
                 <div className="mt-3">
                     <h3 className="text-sm font-semibold text-color_text">{c.yours}</h3>
                     <ul>
-                        {mine.items.map((x) => (
-                            <li key={x.id} className="flex min-h-11 flex-wrap items-center gap-x-3 text-sm text-color_text">
-                                <span>{c[`t_${x.topic}`]}</span>
-                                <span className="text-color_text_sec">{c[`s_${x.status}`]}</span>
-                                <a href={watchUrl(x.videoId)} target="_blank" rel="noopener noreferrer" className={`break-all text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`}>{watchUrl(x.videoId)}</a>
-                                <button type="button" disabled={busy} onClick={() => void withdraw(x.id)} className={`ms-auto inline-flex min-h-11 items-center px-1 text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`}>{c.remove}</button>
-                            </li>
-                        ))}
+                        {mine.items.map((x) => {
+                            const key = `mine-${x.id}`;
+                            const on = playing === key;
+                            const name = c[`t_${x.topic}`];
+                            return (
+                                <li key={x.id} className="text-sm text-color_text">
+                                    <div className="flex min-h-11 flex-wrap items-center gap-x-3">
+                                        <span>{name}</span>
+                                        <span className="text-color_text_sec">{c[`s_${x.status}`]}</span>
+                                        {/* Plays here: nobody is sent away to youtube.com. */}
+                                        <button type="button" aria-expanded={on} onClick={() => onPlay(on ? null : key)} className={`inline-flex min-h-11 items-center px-1 font-medium text-color_accent underline underline-offset-4 ${FOCUS}`}>{on ? c.close : c.play.replace('{topic}', name)}</button>
+                                        <button type="button" disabled={busy} onClick={() => void withdraw(x.id)} className={`ms-auto inline-flex min-h-11 items-center px-1 text-color_text_sec underline underline-offset-4 hover:text-color_text ${FOCUS}`}>{c.remove}</button>
+                                    </div>
+                                    {on ? <YouTubePlayer videoId={x.videoId} lang={view.lang} title={name} /> : null}
+                                </li>
+                            );
+                        })}
                     </ul>
                 </div>
             ) : null}
