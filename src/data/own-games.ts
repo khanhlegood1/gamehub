@@ -716,6 +716,16 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
         added: '2026-12-28',
     },
+    {
+        id: 'g9k-science-match',
+        title: 'Ghép Cặp Khoa Học',
+        url: '/g/science-match/index.html',
+        image: '/g/covers/science-match.png',
+        description: 'Nối mỗi khái niệm với ý đúng của nó qua ba màn: cơ thể người, tế bào và Hệ Mặt Trời. Ghép càng ít sai, điểm càng cao.',
+        searchEn: 'Science concept matching quiz game.',
+        category: 'puzzle',
+        added: '2027-01-01',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -771,6 +781,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-music-hall': ['REFLEX', 'MEMORY'],
     'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
+    'g9k-science-match': ['MEMORY', 'LOGIC'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
