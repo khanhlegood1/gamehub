@@ -7076,6 +7076,8 @@ const pt: Catalogue = {
         "Escreva uma frase e o Chip a transforma em desenho numa TV antiga. A direção é sua.",
     "owngame.g9k-chip-drill.title":
         "Chip na perfuração",
+    "owngame.g9k-science-match.title":
+        "Pares da Ciência",
     "ach.title":
         "Conquistas",
     "ach.count":

@@ -7076,6 +7076,8 @@ const en: Catalogue = {
         "Write one sentence and Chip acts it out as a cartoon on a vintage TV. You are the director.",
     "owngame.g9k-chip-drill.title":
         "Chip's Deep Drill",
+    "owngame.g9k-science-match.title":
+        "Science Match",
     "ach.title":
         "Achievements",
     "ach.count":

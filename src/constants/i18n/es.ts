@@ -7076,6 +7076,8 @@ const es: Catalogue = {
         "Escribe una frase y Chip la convierte en dibujos animados en una tele antigua. Tú diriges.",
     "owngame.g9k-chip-drill.title":
         "Chip perforador",
+    "owngame.g9k-science-match.title":
+        "Parejas de Ciencia",
     "ach.title":
         "Logros",
     "ach.count":
