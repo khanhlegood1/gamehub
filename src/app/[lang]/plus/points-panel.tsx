@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from '@/src/components/locale-link';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { POINT_ITEMS } from '@/src/lib/plus-points/points';
 import type { PointsState } from '@/src/lib/plus-points/server';
@@ -68,7 +69,7 @@ export default function PointsPanel({ code, names, signedIn }: { code: Code; nam
     if (load === 'hidden') return null;
 
     return (
-        <section aria-labelledby="points-title" className="mt-10 scroll-mt-28 rounded-xl border border-border_detail bg-color_sec p-4">
+        <section aria-labelledby="points-title" className="mb-10 rounded-xl border border-border_detail bg-color_sec p-4">
             <h2 id="points-title" className="text-lg font-semibold text-color_text">{c.title}</h2>
             <p className="mt-1 max-w-3xl text-color_text_sec">{c.note}</p>
 
@@ -94,7 +95,12 @@ export default function PointsPanel({ code, names, signedIn }: { code: Code; nam
                                         <span className="whitespace-nowrap text-sm tabular-nums text-color_text_sec">{c.price.replace('{n}', String(price))}</span>
                                     </div>
                                     {has ? (
-                                        <p className="mt-2 text-sm font-semibold text-color_accent">{c.redeemed}</p>
+                                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                                            <p className="text-sm font-semibold text-color_accent">{c.redeemed}</p>
+                                            <Link href={`/chip/garage#item-${id}`} className="inline-flex min-h-11 items-center rounded-lg border border-border_detail px-4 text-sm font-semibold text-color_text">
+                                                {c.view} →
+                                            </Link>
+                                        </div>
                                     ) : asking === id ? (
                                         <div className="mt-2">
                                             <p className="text-sm text-color_text">{c.confirmText.replace('{n}', String(price))}</p>

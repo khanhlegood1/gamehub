@@ -63,10 +63,14 @@ export function GarageView() {
     const [saved, setSaved] = useState<unknown>(null);
     const [tab, setTab] = useState<Tab>('chip');
     const [trying, setTrying] = useState<string | null>(null);
+    /** The item a link asked for: /chip/garage#item-<id> (the points panel on /plus). */
+    const [focused, setFocused] = useState<string | null>(null);
     // The journey map links straight to a shelf: /chip/garage#ship, #vehicles.
     useEffect(() => {
-        const asked = TABS.find((id) => `#${id}` === window.location.hash);
+        const item = ITEM_BY_ID.get(window.location.hash.replace(/^#item-/, ''));
+        const asked = item ? tabOf(item) : TABS.find((id) => `#${id}` === window.location.hash);
         if (asked) setTab(asked);
+        if (item) setFocused(item.id);
     }, []);
     const [today] = useState(() => vnDay());
     const stageRef = useRef<HTMLElement>(null);
@@ -154,6 +158,10 @@ export function GarageView() {
     const stageBook = tried?.kind === 'paint' ? NO_PAINT : book;
     const paintable = (id: string) => canChange && owned.has(id) && canPaint(id);
     const loading = !player?.identity || state === 'loading';
+    // The tiles exist only once the journey is read.
+    useEffect(() => {
+        if (focused && !loading) document.getElementById(`item-${focused}`)?.scrollIntoView({ block: 'center' });
+    }, [focused, loading]);
     const guest = player?.identity?.kind !== 'account';
 
     return (
@@ -286,7 +294,7 @@ export function GarageView() {
                                     const label = has ? (on ? c.equipped : item.kind === 'shipPart' ? c.fitted : c.owned) : c.locked;
                                     const later = has ? null : laterText(c, item, facts);
                                     return (
-                                        <li key={item.id} className="flex min-w-0 flex-col gap-1.5">
+                                        <li key={item.id} id={`item-${item.id}`} className={`flex min-w-0 flex-col gap-1.5 ${focused === item.id ? 'rounded-lg ring-4 ring-amber-400' : ''}`}>
                                             <button
                                                 type="button"
                                                 onClick={() => onTile(item)}
