@@ -372,9 +372,9 @@
         "slow": 9
     },
     "g9k-science-match": {
-        "kb": 11,
+        "kb": 18,
         "webgl": false,
-        "fps": 60,
+        "fps": 59,
         "slow": 0
     }
 }
