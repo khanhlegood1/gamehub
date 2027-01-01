@@ -23,7 +23,7 @@ function chip(cx, feetY, h, t, o = {}, { flip = false, seed = 1, idle = true } =
     const flipT = flip ? ' translate(200 0) scale(-1 1)' : '';
     return `<g transform="translate(${r1(cx - 100 * s)} ${r1(feetY - 198 * s)}) scale(${r2(s * 1000) / 1000})${flipT}">${inner}</g>`;
 }
-/** Thành viên họ nhà Cún (khách mời), cùng cách đặt như chip(). */
+/** Thành viên họ nhà Chip (khách mời), cùng cách đặt như chip(). */
 function cousin(id, cx, feetY, h, t, o = {}, { flip = false, seed = 2 } = {}) {
     const s = h / 200;
     const inner = member(id, { blink: blink(t, seed), tail: wave(t, 1.9, 8, seed), flutter: wave(t, 1, 6, seed), ...o });

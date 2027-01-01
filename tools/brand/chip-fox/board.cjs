@@ -51,7 +51,7 @@ h1{font-size:28px;margin-bottom:6px}p{opacity:.75;margin-bottom:24px;font-size:1
         '#FFFFFF',
         '#0F172A',
         5,
-        `<h1>Họ nhà Cún (gia đình ChipFox) · 4 đời, 10 nhân vật · bản phác 2</h1><p>Cùng hệ hình khối với Chip; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-ho-nha-cun.md.</p><div class="g">${FAMILY.map(
+        `<h1>Họ nhà Chip (gia đình ChipFox) · 4 đời, 10 nhân vật · bản phác 2</h1><p>Cùng hệ hình khối với Chip; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-ho-nha-cun.md.</p><div class="g">${FAMILY.map(
             (m) => `<div class="c">${sized(familyFiles[`gia-pha/${m.id}.svg`], 200)}<b>${m.name}</b><span>Đời ${m.gen}</span></div>`,
         ).join('')}</div>`,
     );

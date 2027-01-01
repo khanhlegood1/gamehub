@@ -5655,13 +5655,13 @@ const it: Catalogue = {
     "seo.chip.description":
         "Un messaggio al giorno da Chip, la volpe navigatrice: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
     "seo.chipFamily.title":
-        "La famiglia Cún: la famiglia di Chip",
+        "La famiglia Chip: quattro generazioni",
     "seo.chipFamily.description":
-        "Conosci i dieci membri della famiglia Cún, quattro generazioni: i nonni raccontano la Terra, papà costruisce la 9KShip, mamma guida la 9KCar.",
+        "Conosci i dieci membri della famiglia Chip, quattro generazioni: i nonni raccontano la Terra, papà costruisce la 9KShip, mamma guida la 9KCar.",
     "seo.chipBakery.title":
         "La pasticceria di Chip: disegna una torta di Chip",
     "seo.chipBakery.description":
-        "Disegna torte a forma della famiglia Cún, dei veicoli di Chip e della stazione 9KShip, copia la scheda e cucina. Gratis, niente in vendita.",
+        "Disegna torte a forma della famiglia Chip, dei veicoli di Chip e della stazione 9KShip, copia la scheda e cucina. Gratis, niente in vendita.",
     "chip.open":
         "Messaggi di Chip",
     "chip.new":
@@ -6275,7 +6275,7 @@ const it: Catalogue = {
     "nav.chip.garage":
         "Garage",
     "nav.chip.family":
-        "La famiglia Cún",
+        "La famiglia Chip",
     "nav.chip.bakery":
         "Pasticceria",
     "nav.chip.ask":

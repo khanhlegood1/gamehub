@@ -11,7 +11,7 @@ const SHOTS = process.env.CATALOG_SHOTS || '';
 const SIZES = [[390, 844], [1440, 900]];
 const g = (id, title, cover, category) => ({ id, title, image: `/g/covers/${cover}.png`, url: `/g/${cover}.html`, category, description: '' });
 const TOP = {
-    group: { name: 'Nhà Cún', family: true },
+    group: { name: 'Nhà Chip', family: true },
     games: [
         g('g9k-2048', 'Ghép số 2048', 'merge-2048', '2048'),
         g('g9k-lat-the', 'Lật thẻ trí nhớ', 'memory-match', 'memory'),
@@ -104,7 +104,7 @@ for (const engine of ENGINES) {
             // gives no innerText; the rows above still arrive and can push this one away again.
             const said = await shelf.textContent();
             assert.match(said, /Top 10 nhà mình/);
-            assert.match(said, /Nhà Cún/);
+            assert.match(said, /Nhà Chip/);
             assert.equal(await shelf.locator('li').count(), 5);
             assert.ok((await sideways(page)) <= 1);
             assert.deepEqual(uncaught(errors), []);

@@ -5655,13 +5655,13 @@ const en: Catalogue = {
     "seo.chip.description":
         "One message a day from Chip, the navigator fox: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
     "seo.chipFamily.title":
-        "The Cún family: Chip’s family",
+        "The Chip family: four generations",
     "seo.chipFamily.description":
-        "Meet the ten members of the Cún family, Chip’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
+        "Meet the ten members of the Chip family, Chip’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
     "seo.chipBakery.title":
         "Chip's Cake Shop: design a Chip-shaped cake",
     "seo.chipBakery.description":
-        "Design cakes shaped like the Cún family, Chip’s vehicles and the 9KShip station pieces, then copy the card and bake. Free, nothing for sale.",
+        "Design cakes shaped like the Chip family, Chip’s vehicles and the 9KShip station pieces, then copy the card and bake. Free, nothing for sale.",
     "chip.open":
         "Messages from Chip",
     "chip.new":
@@ -6275,7 +6275,7 @@ const en: Catalogue = {
     "nav.chip.garage":
         "Garage",
     "nav.chip.family":
-        "The Cún family",
+        "The Chip family",
     "nav.chip.bakery":
         "Cake Shop",
     "nav.chip.ask":

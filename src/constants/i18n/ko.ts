@@ -5655,13 +5655,13 @@ const ko: Catalogue = {
     "seo.chip.description":
         "항해사 여우 Chip이 매일 보내는 메시지: 바람, 비, 계절에 관한 진짜 이야기를 읽고 답을 고른 뒤 짧은 게임을 해 보세요. 무료.",
     "seo.chipFamily.title":
-        "쿤네 가족: Chip의 가족",
+        "Chip네 가족: 4대가 함께",
     "seo.chipFamily.description":
-        "4대 10명의 쿤네 가족을 만나 보세요. 조부모는 지구 이야기를, 아빠는 9KShip을 만들고, 엄마는 9KCar를 운전해요.",
+        "4대 10명의 Chip네 가족을 만나 보세요. 조부모는 지구 이야기를, 아빠는 9KShip을 만들고, 엄마는 9KCar를 운전해요.",
     "seo.chipBakery.title":
         "Chip의 케이크 가게: Chip 모양 케이크 디자인",
     "seo.chipBakery.description":
-        "Cún 가족, Chip의 탈것, 9KShip 스테이션 물건 모양의 케이크를 디자인하고 카드를 복사해 만들어 보세요. 무료이며 아무것도 팔지 않아요.",
+        "Chip 가족, Chip의 탈것, 9KShip 스테이션 물건 모양의 케이크를 디자인하고 카드를 복사해 만들어 보세요. 무료이며 아무것도 팔지 않아요.",
     "chip.open":
         "Chip의 메시지",
     "chip.new":
@@ -6275,7 +6275,7 @@ const ko: Catalogue = {
     "nav.chip.garage":
         "차고",
     "nav.chip.family":
-        "쿤네 가족",
+        "Chip네 가족",
     "nav.chip.bakery":
         "케이크 가게",
     "nav.chip.ask":

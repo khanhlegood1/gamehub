@@ -49,5 +49,5 @@ Chủ dự án duyệt các sửa chữa này sau khi PR đầu gộp:
 
 ## 6. Test
 
-- `tests/player/chip-holiday-card.test.ts`: dòng credit, không còn máy móc Claude, lưu thiệp bằng localStorage và link `#c.<token>`, không CDN và đủ file vendor/phông, trang có tab Chip và chuyển fragment vào khung, có mặt trong menu Chip, sitemap và SEO; vòng rà soát: không ô thêm ảnh, `unseal` không tin JSON, chỉ tiếng Việt, nút "Mở thiệp", Clarity loại trừ; vòng hai gồm lời chúc soạn sẵn, nút 44px, ngày vi-VN, "Họ nhà Cún", `h1`, màu nút chuẩn và Chip chữ Latin ở SEO.
+- `tests/player/chip-holiday-card.test.ts`: dòng credit, không còn máy móc Claude, lưu thiệp bằng localStorage và link `#c.<token>`, không CDN và đủ file vendor/phông, trang có tab Chip và chuyển fragment vào khung, có mặt trong menu Chip, sitemap và SEO; vòng rà soát: không ô thêm ảnh, `unseal` không tin JSON, chỉ tiếng Việt, nút "Mở thiệp", Clarity loại trừ; vòng hai gồm lời chúc soạn sẵn, nút 44px, ngày vi-VN, "Họ nhà Chip", `h1`, màu nút chuẩn và Chip chữ Latin ở SEO.
 - `tests/player/chip-menu.test.ts` và `tests/mobile/chip-menu.test.mjs`: sáu trang của Chip thay vì năm.

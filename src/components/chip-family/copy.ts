@@ -1,5 +1,5 @@
 /**
- * Wording of Họ nhà Cún (end of /chip and /chip/family). Vietnamese and English ship with the
+ * Wording of Họ nhà Chip (end of /chip and /chip/family). Vietnamese and English ship with the
  * page; the other ten languages are in copy-locales/, loaded when chosen.
  *
  * Names: the given name (Sồi, Mây, Ốc…) stays the same in every language, like "Chip" (written in
@@ -30,12 +30,12 @@ export interface FamilyCopy {
 }
 
 const vi: FamilyCopy = {
-    title: 'Họ nhà Cún',
+    title: 'Họ nhà Chip',
     intro: 'Gia đình của Chip: bốn đời, mười thành viên, ai cũng mê khám phá và chơi cùng nhau.',
     gens: ['Ông bà', 'Bố mẹ', 'Chip và anh chị em', 'Các cháu'],
-    seeAll: 'Xem gia phả Họ nhà Cún',
+    seeAll: 'Xem gia phả Họ nhà Chip',
     back: 'Về Điện thoại của Chip',
-    treeLabel: 'Gia phả Họ nhà Cún, bốn đời',
+    treeLabel: 'Gia phả Họ nhà Chip, bốn đời',
     members: {
         grandpa: { name: 'Ông Sồi', trait: 'Chậm rãi, biết tên mọi loài cây, thích kể chuyện ngày xưa.', role: 'Kể chuyện rừng, gió, mưa ở chặng Trái Đất.' },
         grandma: { name: 'Bà Mây', trait: 'Hiền hậu, hay đoán thời tiết qua hình mây.', role: 'Kể chuyện mây, mưa và các mùa; ra câu đố thời tiết.' },
@@ -51,12 +51,12 @@ const vi: FamilyCopy = {
 };
 
 const en: FamilyCopy = {
-    title: 'The Cún family',
+    title: 'The Chip family',
     intro: 'Chip’s family: four generations, ten members, all of them love to explore and play together.',
     gens: ['Grandparents', 'Parents', 'Chip and siblings', 'The little ones'],
-    seeAll: 'See the Cún family tree',
+    seeAll: 'See the Chip family tree',
     back: 'Back to Chip’s phone',
-    treeLabel: 'The Cún family tree, four generations',
+    treeLabel: 'The Chip family tree, four generations',
     members: {
         grandpa: { name: 'Grandpa Sồi', trait: 'Calm, knows the name of every tree, loves telling old stories.', role: 'Tells about forests, wind and rain on the Earth stage.' },
         grandma: { name: 'Grandma Mây', trait: 'Gentle, guesses the weather from the shape of clouds.', role: 'Tells about clouds, rain and seasons; sets weather riddles.' },

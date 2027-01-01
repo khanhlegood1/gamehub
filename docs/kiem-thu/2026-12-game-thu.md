@@ -87,7 +87,7 @@ Giả lập cỡ chữ hệ thống 150% trên iPhone.
 ![Điện thoại, Nhà, Garage của Chip và Thời gian chơi](anh/chip-pages-phone.jpg)
 
 - Chip luôn là chú cáo tên "Chip" không dấu ở vi, en, ja, ar ("Chip のスマホ", "هاتف Chip"). Giọng thân thiện, không doạ: "Bỏ lỡ hôm nào cũng không mất gì", Chip chỉ "hơi buồn ngủ", không đói hay ốm.
-- Họ nhà Cún (/chip/family): 10 nhân vật, mỗi người một tính cách và việc kể ở chặng nào. Dễ thương.
+- Họ nhà Chip (/chip/family): 10 nhân vật, mỗi người một tính cách và việc kể ở chặng nào. Dễ thương.
 - **Vấp:** nút tròn Chip ở góc phải dưới đè chữ ở nhiều trang (Garage: "Chặng Trái Đất đạt 25…" bị che; Nhà của Chip: đè thẻ "Chip lớn lên").
 
 ![Nút Chip đè chữ ở Garage](anh/chip-button-covers-garage-text.jpg)

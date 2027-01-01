@@ -5657,13 +5657,13 @@ const vi = {
     "seo.chip.description":
         "Mỗi ngày một tin nhắn từ Chip, chú cáo hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
     "seo.chipFamily.title":
-        "Họ nhà Cún: gia đình của Chip",
+        "Họ nhà Chip: gia đình bốn đời",
     "seo.chipFamily.description":
-        "Gặp mười thành viên Họ nhà Cún, gia đình bốn đời của Chip: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
+        "Gặp mười thành viên Họ nhà Chip, gia đình bốn đời của Chip: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
     "seo.chipBakery.title":
         "Tiệm bánh nhà Chip: thiết kế bánh hình Chip",
     "seo.chipBakery.description":
-        "Thiết kế bánh hình Họ nhà Cún, xe của Chip và món trong Trạm 9KShip, rồi chép phiếu để tự làm. Miễn phí, không bán gì.",
+        "Thiết kế bánh hình Họ nhà Chip, xe của Chip và món trong Trạm 9KShip, rồi chép phiếu để tự làm. Miễn phí, không bán gì.",
     "chip.open":
         "Tin nhắn của Chip",
     "chip.new":
@@ -6277,7 +6277,7 @@ const vi = {
     "nav.chip.garage":
         "Garage",
     "nav.chip.family":
-        "Họ nhà Cún",
+        "Họ nhà Chip",
     "nav.chip.bakery":
         "Tiệm bánh",
     "nav.chip.ask":
@@ -6679,7 +6679,7 @@ const vi = {
     "chip.sticker.group.station":
         "Trạm",
     "chip.sticker.group.family":
-        "Họ nhà Cún",
+        "Họ nhà Chip",
     "chip.sticker.target.laptop":
         "Laptop",
     "chip.sticker.target.phone":

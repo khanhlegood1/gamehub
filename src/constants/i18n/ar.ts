@@ -5655,13 +5655,13 @@ const ar: Catalogue = {
     "seo.chip.description":
         "رسالة كل يوم من Chip، الثعلب الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
     "seo.chipFamily.title":
-        "عائلة كون: عائلة Chip",
+        "عائلة Chip: أربعة أجيال",
     "seo.chipFamily.description":
-        "تعرّف إلى أفراد عائلة كون العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
+        "تعرّف إلى أفراد عائلة Chip العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
     "seo.chipBakery.title":
         "متجر كعك Chip: صمم كعكة بشكل Chip",
     "seo.chipBakery.description":
-        "صمم كعكًا على شكل عائلة Cún ومركبات Chip وقطع محطة 9KShip، ثم انسخ البطاقة واخبز. مجاني ولا يُباع شيء.",
+        "صمم كعكًا على شكل عائلة Chip ومركبات Chip وقطع محطة 9KShip، ثم انسخ البطاقة واخبز. مجاني ولا يُباع شيء.",
     "chip.open":
         "رسائل Chip",
     "chip.new":
@@ -6275,7 +6275,7 @@ const ar: Catalogue = {
     "nav.chip.garage":
         "المرآب",
     "nav.chip.family":
-        "عائلة كون",
+        "عائلة Chip",
     "nav.chip.bakery":
         "متجر الكعك",
     "nav.chip.ask":

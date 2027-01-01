@@ -1,10 +1,10 @@
 # 41 · Linh vật ChipFox và bộ phương tiện 9KShip, 9KCar, xe ủi tuyết (đề xuất, chờ duyệt)
 
-Ngày: 19/12/2026. Trạng thái: **đã duyệt** (chủ dự án 19/12/2026): phương án A, Chip là chú cáo ở mọi nơi; tên xe ủi tuyết là **9KPlow**; **ChipFox chỉ là tên thương hiệu của linh vật**, không phải tên phương tiện nào. Đã làm: thẻ Hành trình trên trang chủ; ảnh Chip cáo ở Hỏi Chip và mọi chỗ dùng `Mascot`/`ChipAvatar`; câu chữ "robot" đổi thành "chú cáo" ở 12 ngôn ngữ; Họ nhà Cún ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt** (chủ dự án 19/12/2026): phương án A, Chip là chú cáo ở mọi nơi; tên xe ủi tuyết là **9KPlow**; **ChipFox chỉ là tên thương hiệu của linh vật**, không phải tên phương tiện nào. Đã làm: thẻ Hành trình trên trang chủ; ảnh Chip cáo ở Hỏi Chip và mọi chỗ dùng `Mascot`/`ChipAvatar`; câu chữ "robot" đổi thành "chú cáo" ở 12 ngôn ngữ; Họ nhà Chip ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
 
 Tài liệu đi kèm:
 
-- Họ nhà Cún (gia phả của ChipFox): [`42-ho-nha-cun.md`](42-ho-nha-cun.md)
+- Họ nhà Chip (gia phả của ChipFox): [`42-ho-nha-cun.md`](42-ho-nha-cun.md)
 - Nghiên cứu mã nguồn mở cho linh vật và cây gia phả: [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md)
 
 ## 0. Chủ dự án yêu cầu (19/12/2026, nguyên văn đã sửa chính tả nhẹ)
@@ -226,7 +226,7 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 | --- | --- | --- |
 | Tên gọi | Một Chip duy nhất, đúng luật "một người dẫn chuyện" | Phải đặt tên mới cho robot và chia ai nói câu nào |
 | Câu chữ cũ "Chip nói…", "Hỏi Chip" | Giữ nguyên | Giữ nguyên, nhưng người cũ dễ hỏi "robot Chip đâu?" |
-| Trẻ em | Dễ nhớ, một nhân vật (cộng Họ nhà Cún ở tài liệu 42) | Thêm một nhân vật nữa |
+| Trẻ em | Dễ nhớ, một nhân vật (cộng Họ nhà Chip ở tài liệu 42) | Thêm một nhân vật nữa |
 | Di sản robot | Mắt sao vàng, khăn xanh Chip, sao trên ăng-ten 9KShip và 9KCar đều lấy từ robot, nên người cũ vẫn thấy quen | Giữ nguyên hình robot |
 | Công sức | Thay một component (`Mascot`) là đổi khắp nơi | Thay hình và viết thêm lời cho nhân vật thứ hai |
 
@@ -236,7 +236,7 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 
 | Bước | Việc | SQL? |
 | --- | --- | --- |
-| 1 (PR này) | Tài liệu 41, 42 và bài nghiên cứu; bộ ảnh phác `docs/brand/chip-fox/` (Chip, 3 phương tiện bản tạm, 10 nhân vật Họ nhà Cún, sơ đồ gia phả); mã vẽ `tools/brand/chip-fox/`; bản thử thẻ trang chủ (ảnh và 2 câu mới × 12 ngôn ngữ) | Không |
+| 1 (PR này) | Tài liệu 41, 42 và bài nghiên cứu; bộ ảnh phác `docs/brand/chip-fox/` (Chip, 3 phương tiện bản tạm, 10 nhân vật Họ nhà Chip, sơ đồ gia phả); mã vẽ `tools/brand/chip-fox/`; bản thử thẻ trang chủ (ảnh và 2 câu mới × 12 ngôn ngữ) | Không |
 | 2 | Chủ dự án duyệt: hình ChipFox, tên xe ủi tuyết, phương án A/B, gia phả | — |
 | 3 | Thay `src/components/chat/mascot.tsx` bằng ChipFox SVG nội tuyến có hoạt hình CSS (theo kết luận bài nghiên cứu; giữ API `mood`, `talking`, `mouthOpen`; giữ tĩnh khi người dùng chọn giảm chuyển động; dưới 30 kB). Mọi nơi dùng `Mascot`/`ChipAvatar` đổi theo. Sửa các câu "tàu" ở mục 6 cho 12 ngôn ngữ | Không |
 | 4 | Trang /journey: 9KCar ở chặng 1, phim cất cánh, món lắp thêm mỗi chặng (tính từ `JourneyStage.completedAt` đã có) | **Không cần.** Suy ra từ chặng và % đã lưu |
@@ -253,7 +253,7 @@ PR này **không có SQL**.
 2. Tên tàu: **9KShip**. Bản vẽ phương tiện do phiên phương tiện làm.
 3. Tên xe ủi tuyết: **9KPlow**. ChipFox chỉ là tên thương hiệu linh vật.
 4. Phương án **A**: Hỏi Chip và mọi chỗ khác dùng chú cáo, bỏ robot hành tinh.
-5. Họ nhà Cún: duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
+5. Họ nhà Chip: duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family` (tài liệu 42).
 6. Thay Kon-Chan trong game Xe ủi tuyết: đã làm ở PR #189.
 
 ## Phụ lục: tệp

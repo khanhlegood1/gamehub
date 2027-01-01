@@ -353,7 +353,7 @@ function familyTree() {
     return `<rect width="1080" height="770" rx="24" fill="#fff"/>${lines}${nodes}${gens}`;
 }
 
-// ---------------------------------------------------------------- Họ nhà Cún at play (/family hero)
+// ---------------------------------------------------------------- Họ nhà Chip at play (/family hero)
 /** A whole family member in a 200 × 200 box: Chip's body and pose, the member's fur, scarf, hat. */
 function memberFox(m, pose = 'stand', mood) {
     const keep = { ...F };
@@ -372,7 +372,7 @@ function memberFox(m, pose = 'stand', mood) {
 }
 
 /**
- * The /family hero (owner 20/12/2026): Họ nhà Cún playing outdoors on Earth, a kite, a ball, a
+ * The /family hero (owner 20/12/2026): Họ nhà Chip playing outdoors on Earth, a kite, a ball, a
  * picnic. 1600 × 560, transparent sky (the page paints it), ground at the bottom. The middle
  * 700 units (450-1150) hold the ball game and the parents, so a phone that crops the sides
  * still shows the family together; the picnic and the kite fill a laptop's width.
@@ -454,7 +454,7 @@ const files = {
     'chip-chang-1-trai-dat.svg': svgDoc(earthScene(), { box: '0 0 200 200', title: 'ChipFox lái 9KCar trên Trái Đất, 9KShip chờ ở bệ' }),
 };
 const familyFiles = Object.fromEntries(FAMILY.map((m) => [`gia-pha/${m.id}.svg`, svgDoc(member(m), { box: '28 -10 144 156', title: m.name })]));
-familyFiles['gia-pha/so-do.svg'] = svgDoc(familyTree(), { box: '0 0 1080 770', size: 1080, title: 'Họ nhà Cún: gia phả của ChipFox' }).replace('height="1080"', 'height="770"');
+familyFiles['gia-pha/so-do.svg'] = svgDoc(familyTree(), { box: '0 0 1080 770', size: 1080, title: 'Họ nhà Chip: gia phả của ChipFox' }).replace('height="1080"', 'height="770"');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const DOCS = path.join(ROOT, 'docs/brand/chip-fox');
@@ -463,7 +463,7 @@ fs.mkdirSync(path.join(DOCS, 'gia-pha'), { recursive: true });
 fs.mkdirSync(PUB, { recursive: true });
 for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileSync(path.join(DOCS, n), c);
 // Only the two pictures the home-card prototype shows are served (no title: the card has its own text).
-// Họ nhà Cún on /chip and /chip/family (docs/nghiep-vu/42): one portrait per member, English file names.
+// Họ nhà Chip on /chip and /chip/family (docs/nghiep-vu/42): one portrait per member, English file names.
 fs.mkdirSync(path.join(PUB, 'family'), { recursive: true });
 for (const m of FAMILY) fs.writeFileSync(path.join(PUB, 'family', `${m.slug}.svg`), svgDoc(member(m), { box: '28 -10 144 156', size: 96 }));
 // The /family hero (owner 20/12/2026): no title, the page names it.

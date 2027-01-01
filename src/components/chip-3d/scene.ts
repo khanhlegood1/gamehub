@@ -1,5 +1,5 @@
 /**
- * The 3D view of Họ nhà Cún, Garage and Trạm: plain three.js, loaded only when the player presses "3D".
+ * The 3D view of Họ nhà Chip, Garage and Trạm: plain three.js, loaded only when the player presses "3D".
  * Draws what the page already knows (items and which are still locked); stores nothing.
  */
 import * as THREE from 'three';

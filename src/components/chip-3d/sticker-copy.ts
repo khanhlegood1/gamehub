@@ -16,7 +16,7 @@ const vi = {
     group: {
         garage: 'Garage',
         station: 'Trạm',
-        family: 'Họ nhà Cún',
+        family: 'Họ nhà Chip',
     },
     target: {
         laptop: 'Laptop',

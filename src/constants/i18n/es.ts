@@ -5655,13 +5655,13 @@ const es: Catalogue = {
     "seo.chip.description":
         "Un mensaje al día de Chip, el zorro navegante: historias reales sobre el viento, la lluvia y las estaciones; elige una respuesta y juega un minijuego. Gratis.",
     "seo.chipFamily.title":
-        "La familia Cún: la familia de Chip",
+        "La familia Chip: cuatro generaciones",
     "seo.chipFamily.description":
-        "Conoce a los diez miembros de la familia Cún, cuatro generaciones: los abuelos cuentan historias de la Tierra, papá construye la 9KShip, mamá conduce el 9KCar.",
+        "Conoce a los diez miembros de la familia Chip, cuatro generaciones: los abuelos cuentan historias de la Tierra, papá construye la 9KShip, mamá conduce el 9KCar.",
     "seo.chipBakery.title":
         "La pastelería de Chip: diseña un pastel de Chip",
     "seo.chipBakery.description":
-        "Diseña pasteles con la forma de la familia Cún, los vehículos de Chip y la estación 9KShip, copia la ficha y hornea. Gratis, no se vende nada.",
+        "Diseña pasteles con la forma de la familia Chip, los vehículos de Chip y la estación 9KShip, copia la ficha y hornea. Gratis, no se vende nada.",
     "chip.open":
         "Mensajes de Chip",
     "chip.new":
@@ -6275,7 +6275,7 @@ const es: Catalogue = {
     "nav.chip.garage":
         "Garaje",
     "nav.chip.family":
-        "La familia Cún",
+        "La familia Chip",
     "nav.chip.bakery":
         "Pastelería",
     "nav.chip.ask":

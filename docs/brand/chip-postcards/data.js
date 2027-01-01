@@ -29,6 +29,6 @@ const opened = (c) => rule(c).pct >= 100;
 const bar = (pct) => `<span class="bar"><i style="width:${Math.min(100, Math.round(pct))}%"></i></span>`;
 document.querySelector('#top').innerHTML = `
 <header class="nav"><span class="logo"><b>9K</b>Game9K</span><span class="search">🔍 Tìm game</span><span class="xp">Cấp ${ME.level} · ${ME.xp} XP</span></header>
-<nav class="tabs"><a>📱 Điện thoại của Chip</a><a class="on">🏡 Nhà của Chip</a><a>🔧 Garage</a><a>🚀 Trạm 9KShip</a><a>🌳 Họ nhà Cún</a></nav>`;
+<nav class="tabs"><a>📱 Điện thoại của Chip</a><a class="on">🏡 Nhà của Chip</a><a>🔧 Garage</a><a>🚀 Trạm 9KShip</a><a>🌳 Họ nhà Chip</a></nav>`;
 const on = document.querySelector('.tabs .on');
 on.parentElement.scrollLeft = on.offsetLeft - 60;

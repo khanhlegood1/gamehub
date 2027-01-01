@@ -2,7 +2,7 @@
 
 /**
  * /family · the hero of Gia đình & Kids (owner 20/12/2026): a bright cartoon sky, round white
- * clouds, a very large white title, yellow underlined links, and Họ nhà Cún playing outdoors on
+ * clouds, a very large white title, yellow underlined links, and Họ nhà Chip playing outdoors on
  * Earth in the lower half (public/brand/chip-fox/family-play.svg, drawn by
  * tools/brand/chip-fox/make.cjs). 9KShip, the official ship B (card-flying.svg), flies in the
  * top corner. Two static SVG files and no script of its own beyond the words.

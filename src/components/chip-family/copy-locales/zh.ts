@@ -1,12 +1,12 @@
 import type { FamilyCopy } from '../copy';
 
 const zh: FamilyCopy = {
-    title: "Cún 一家",
+    title: "Chip 一家",
     intro: "Chip 的家人：四代十口，个个都爱探索、爱一起玩。",
     gens: ["爷爷奶奶", "爸爸妈妈", "Chip 和兄弟姐妹", "小朋友们"],
-    seeAll: "查看 Cún 一家的家谱",
+    seeAll: "查看 Chip 一家的家谱",
     back: "返回 Chip 的手机",
-    treeLabel: "Cún 一家家谱，四代",
+    treeLabel: "Chip 一家家谱，四代",
     members: {
         grandpa: { name: "Sồi 爷爷", trait: "慢条斯理，认得每一种树，爱讲老故事。", role: "在地球站讲森林、风和雨的故事。" },
         grandma: { name: "Mây 奶奶", trait: "慈祥，会看云的形状猜天气。", role: "讲云、雨和四季，出天气小谜题。" },
