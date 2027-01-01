@@ -5655,13 +5655,13 @@ const ja: Catalogue = {
     "seo.chip.description":
         "航海士のキツネ Chip から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
     "seo.chipFamily.title":
-        "クン一家：Chipの家族",
+        "Chip一家：4世代の家族",
     "seo.chipFamily.description":
-        "4世代10人のクン一家を紹介。祖父母は地球のお話、お父さんは 9KShip をつくり、お母さんは 9KCar を運転します。",
+        "4世代10人のChip一家を紹介。祖父母は地球のお話、お父さんは 9KShip をつくり、お母さんは 9KCar を運転します。",
     "seo.chipBakery.title":
         "Chipのケーキ屋さん：Chipの形のケーキをデザイン",
     "seo.chipBakery.description":
-        "Cún一家、Chipの乗り物、9KShipステーションのアイテムの形のケーキをデザインして、カードをコピーして作ろう。無料で、販売はありません。",
+        "Chip一家、Chipの乗り物、9KShipステーションのアイテムの形のケーキをデザインして、カードをコピーして作ろう。無料で、販売はありません。",
     "chip.open":
         "Chip からのメッセージ",
     "chip.new":
@@ -6275,7 +6275,7 @@ const ja: Catalogue = {
     "nav.chip.garage":
         "ガレージ",
     "nav.chip.family":
-        "クン一家",
+        "Chip一家",
     "nav.chip.bakery":
         "ケーキ屋さん",
     "nav.chip.ask":

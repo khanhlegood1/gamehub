@@ -23,7 +23,7 @@ G = 0,40·82 + 0,25·85 + 0,20·85 + 0,15·75 = **82,3**. Điểm từng mục l
 
 ## 2. Cách chơi
 
-Dàn chuông tay treo trước phố tuyết. Đốm sáng bay từ ngôi sao trên cây thông xuống quả chuông, vòng sáng khép dần. Vòng khép vừa quả chuông thì chạm. Mỗi tiếng chuông thắp thêm ô cửa trong phố, và người trong Họ nhà Cún lần lượt ra nghe. Hụt nốt thì bài vẫn chạy tiếp.
+Dàn chuông tay treo trước phố tuyết. Đốm sáng bay từ ngôi sao trên cây thông xuống quả chuông, vòng sáng khép dần. Vòng khép vừa quả chuông thì chạm. Mỗi tiếng chuông thắp thêm ô cửa trong phố, và người trong Họ nhà Chip lần lượt ra nghe. Hụt nốt thì bài vẫn chạy tiếp.
 
 | Mức | Khoảng đúng nhịp / gần đúng | Tốc độ | Khác |
 | --- | --- | --- | --- |

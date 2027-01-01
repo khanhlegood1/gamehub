@@ -172,7 +172,7 @@ const BASE_F = { fur: C.orange, scarf: C.blue, mask: C.cream, eye: 1 };
  *  o.mood, o.blink, o.look, o.talk, o.earL/earR, o.brow, o.blush
  *  o.tail (độ), o.flutter (khăn, độ), o.tilt (đầu, độ), o.lean (cả người, độ)
  *  o.sx/o.sy: co giãn quanh chân; o.extras: false để tắt hình trang trí
- *  o.F: màu lông/khăn khác (họ nhà Cún), o.acc: phụ kiện (accessory của make.cjs)
+ *  o.F: màu lông/khăn khác (họ nhà Chip), o.acc: phụ kiện (accessory của make.cjs)
  */
 function rig(o = {}) {
     const p = PRESET[o.pose || 'stand'];
@@ -225,7 +225,7 @@ function sleeping({ breathe = 0, z = true, wake = 0 } = {}) {
     ].join('')}</g>`;
 }
 
-// ---------------------------------------------------------------- họ nhà Cún (make.cjs, docs/nghiep-vu/42)
+// ---------------------------------------------------------------- họ nhà Chip (make.cjs, docs/nghiep-vu/42)
 function accessory(kind, color) {
     const o = ol;
     switch (kind) {
@@ -240,7 +240,7 @@ function accessory(kind, color) {
         default: return '';
     }
 }
-/** 10 thành viên họ nhà Cún, đúng màu ở make.cjs (FAMILY). */
+/** 10 thành viên họ nhà Chip, đúng màu ở make.cjs (FAMILY). */
 const FAMILY = [
     { id: 'ong-soi', name: 'Ông Sồi', elder: true, fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
     { id: 'ba-may', name: 'Bà Mây', elder: true, fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
@@ -253,7 +253,7 @@ const FAMILY = [
     { id: 'chau-tieu', name: 'Bé Tiêu', fur: C.orange, scarf: C.coral, acc: 'bow', accColor: C.coral, gen: 4 },
     { id: 'chau-mit', name: 'Bé Mít', fur: '#FB923C', scarf: '#84CC16', acc: 'pompom', accColor: '#84CC16', gen: 4 },
 ];
-/** Thành viên họ nhà Cún toàn thân (thân Chip, màu và phụ kiện của người đó). */
+/** Thành viên họ nhà Chip toàn thân (thân Chip, màu và phụ kiện của người đó). */
 function member(id, o = {}) {
     const m = FAMILY.find((x) => x.id === id);
     const F = { fur: m.fur, scarf: m.scarf, mask: m.elder ? '#FFFFFF' : C.cream, eye: m.gen === 4 ? 1.18 : 1 };

@@ -31,7 +31,7 @@ Chip cũng viết hướng dẫn chơi và kể những chuyện khoa học có 
 | Nhà | Cho Chip ăn, vuốt ve, đưa Chip đi ngủ |
 | Garage | Mũ, kính, khăn cho Chip; bộ phận và màu sơn cho 9KShip |
 | Trạm | Nhà chứa tàu có mười món, tự sửa xong khi bạn đạt mốc |
-| Họ nhà Cún | Gia đình mười nhân vật của Chip |
+| Họ nhà Chip | Gia đình mười nhân vật của Chip |
 
 Chip không bao giờ đói lả, ốm hay bỏ đi. Bạn nghỉ vài hôm thì Chip chỉ ngủ thôi. Mọi món đồ đều nhận được bằng cách chơi, biết trước cần làm gì, không bán và không may rủi.
 
@@ -39,7 +39,7 @@ Chip không bao giờ đói lả, ốm hay bỏ đi. Bạn nghỉ vài hôm thì
 
 Tên "Chip" viết không dấu và giống hệt nhau ở mọi ngôn ngữ. "ChipFox" là tên thương hiệu của linh vật.
 `,
-            infobox: { 'Loài': 'Cáo đỏ', 'Vai trò': 'Hoa tiêu, linh vật của Game9K', 'Phương tiện': '9KShip, 9KCar, 9KPlow', 'Gia đình': 'Họ nhà Cún, 10 nhân vật', 'Ra mắt': 'Tháng 12/2026' },
+            infobox: { 'Loài': 'Cáo đỏ', 'Vai trò': 'Hoa tiêu, linh vật của Game9K', 'Phương tiện': '9KShip, 9KCar, 9KPlow', 'Gia đình': 'Họ nhà Chip, 10 nhân vật', 'Ra mắt': 'Tháng 12/2026' },
         },
         en: {
             title: 'Chip',
@@ -68,7 +68,7 @@ Chip also writes game guides and tells true science stories in News from Chip.
 | Home | Feed Chip, stroke Chip, tuck Chip in |
 | Garage | Hats, goggles and scarves for Chip; parts and paint for the 9KShip |
 | Station | A hangar with ten things that mend themselves as you reach milestones |
-| The Cún family | Chip's family of ten |
+| The Chip family | Chip's family of ten |
 
 Chip never starves, falls ill or runs away. If you are gone for a few days, Chip simply sleeps. Every item is earned by playing, you always know what it takes, and nothing is sold or left to chance.
 
@@ -76,7 +76,7 @@ Chip never starves, falls ill or runs away. If you are gone for a few days, Chip
 
 "Chip" is written the same way in every language. "ChipFox" is the brand name of the mascot.
 `,
-            infobox: { Species: 'Red fox', Role: 'Navigator and mascot of Game9K', Rides: '9KShip, 9KCar, 9KPlow', Family: 'The Cún family, 10 characters', Introduced: 'December 2026' },
+            infobox: { Species: 'Red fox', Role: 'Navigator and mascot of Game9K', Rides: '9KShip, 9KCar, 9KPlow', Family: 'The Chip family, 10 characters', Introduced: 'December 2026' },
         },
     },
     gameIds: ['g9k-xe-ui-tuyet', 'g9k-chip-courier', 'g9k-command-car'],

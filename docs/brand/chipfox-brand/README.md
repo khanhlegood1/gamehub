@@ -20,7 +20,7 @@ Tên tàu: **9KShip** (chủ dự án chốt từ trước).
 
 ## 0. Chip là ai
 
-**Chip**, tên đầy đủ **ChipFox**, là chú cáo nhỏ sống ở Trái Đất, thuộc họ nhà Cún. Chip là người bạn của người chơi: trên web, trong điện thoại (chạm Chip giữa người thân và bạn bè bằng QR hoặc NFC), sau này có thể có thú bông. Ở chặng 1 của Hành trình Hệ Mặt Trời, người chơi cùng Chip chơi game nhỏ để đóng **9KShip**, rồi bay tới Mặt Trăng và các hành tinh.
+**Chip**, tên đầy đủ **ChipFox**, là chú cáo nhỏ sống ở Trái Đất, thuộc họ nhà Chip. Chip là người bạn của người chơi: trên web, trong điện thoại (chạm Chip giữa người thân và bạn bè bằng QR hoặc NFC), sau này có thể có thú bông. Ở chặng 1 của Hành trình Hệ Mặt Trời, người chơi cùng Chip chơi game nhỏ để đóng **9KShip**, rồi bay tới Mặt Trăng và các hành tinh.
 
 Nét nhận diện, không được bỏ: lông cam, mặt và bụng màu kem, viền xanh đêm, **hai chấm lông mày**, **mắt có ánh sao vàng**, má hồng, **khăn xanh dương có ghim ngôi sao vàng**, **một đuôi đầu trắng**.
 

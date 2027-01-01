@@ -127,8 +127,8 @@ test('second review round: ready-made greetings only, 44px targets, Vietnamese d
     assert.match(card, /\.btn\.sm\{min-height:44px/, '"Sao chép link" is 44px tall');
     assert.match(card, /toLocaleDateString\('vi-VN'/, 'the saved date is Vietnamese, not "Dec 25"');
     assert.match(card, /placeholder="An"/);
-    assert.doesNotMatch(card, /Họ nhà Chip/);
-    assert.match(card, /label: 'Họ nhà Cún'/, 'the family\u2019s name in rule 03');
+    assert.doesNotMatch(card, /Họ nhà Cún/);
+    assert.match(card, /label: 'Họ nhà Chip'/, 'the family\u2019s name in rule 03');
     const frame = read('src/app/[lang]/chip/holiday-card/holiday-card-frame.tsx');
     assert.match(frame, /bg-color_accent/, 'the primary button uses the house colour');
     assert.match(frame, /text-white dark:text-background/);

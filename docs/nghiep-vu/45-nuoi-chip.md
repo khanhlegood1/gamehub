@@ -14,7 +14,7 @@ Nghiên cứu nền: [`docs/research/nuoi-thu-ao-chip.md`](../research/nuoi-thu-
 
 | Phần | Ở đâu | Nuôi Chip dùng gì |
 | --- | --- | --- |
-| Hình Chip (7 tư thế), tàu (PR #187 vẽ với tên cũ "Hạt Dẻ"; tên chốt là **9KShip**), Họ nhà Cún | PR #187, `docs/brand/chip-fox/`, `docs/nghiep-vu/41-linh-vat-cao-chip.md` | Ảnh SVG, bảng màu, tính cách, bộ phận tàu theo chặng |
+| Hình Chip (7 tư thế), tàu (PR #187 vẽ với tên cũ "Hạt Dẻ"; tên chốt là **9KShip**), Họ nhà Chip | PR #187, `docs/brand/chip-fox/`, `docs/nghiep-vu/41-linh-vat-cao-chip.md` | Ảnh SVG, bảng màu, tính cách, bộ phận tàu theo chặng |
 | Hệ vật phẩm, trang Garage | nhánh `claude/vat-pham-chip` | Chip đeo phụ kiện đã nhận. Không tạo vật phẩm mới. |
 | Bộ khung Chip trong game: màn chờ, gợi ý, màn kết quả | nhánh `claude/chip-kit` | Chỉ đưa ra một hàm `chipMood()` để màn kết quả chọn tư thế. Không thêm gì vào lúc chơi. |
 
@@ -145,7 +145,7 @@ Chip lớn theo **Hành trình 10 chặng** và học trò mới theo **9 cấp 
 - Chip **không đọc HP** (`HP_IDLE_DECAY_PER_DAY`). HP là hệ riêng của các game suy luận; nối vào Chip sẽ biến vắng mặt thành hình phạt.
 - Dáng mới cần vẽ thêm. Giai đoạn 1 dùng 7 tư thế của PR #187 cộng phụ kiện chồng lên (khăn, ống nhòm), chưa vẽ lại thân.
 
-## 5. Nối với vật phẩm, Họ nhà Cún và nhóm Gia đình
+## 5. Nối với vật phẩm, Họ nhà Chip và nhóm Gia đình
 
 ### 5.1 Vật phẩm (nhánh `claude/vat-pham-chip`)
 
@@ -153,9 +153,9 @@ Chip lớn theo **Hành trình 10 chặng** và học trò mới theo **9 cấp 
 - Nuôi Chip **không tạo vật phẩm mới** và không có cửa hàng. Món ăn (mục 2.2) không phải vật phẩm: không lưu kho, không đếm.
 - Quà khi quay lại (mục 3.2) là đồ trang trí nhỏ cho nhà Chip (tranh, khăn). Nếu phiên vật phẩm muốn gom vào một kho chung thì gom bên đó.
 
-### 5.2 Họ nhà Cún (PR #187)
+### 5.2 Họ nhà Chip (PR #187)
 
-- **Khách tới chơi theo lịch cố định**, ví dụ một người trong Họ nhà Cún ghé nhà Chip dịp Tết, Mùa Giáng Sinh, sinh nhật Game9K. Lịch công bố trước, ai cũng gặp, không ngẫu nhiên, không "khách hiếm".
+- **Khách tới chơi theo lịch cố định**, ví dụ một người trong Họ nhà Chip ghé nhà Chip dịp Tết, Mùa Giáng Sinh, sinh nhật Game9K. Lịch công bố trước, ai cũng gặp, không ngẫu nhiên, không "khách hiếm".
 - Sổ tay ghi "Hôm nay bác … tới chơi". Gia phả xem ở trang của PR #187, Nuôi Chip chỉ đặt link.
 
 ### 5.3 Nhóm Gia đình: một Chip chung hay mỗi người một Chip
@@ -269,7 +269,7 @@ Một "ngày công" ở đây là một phiên Claude làm cả mã, test, 12 ng
 | **0 (PR này)** | Nghiên cứu, đề xuất, 3 bản phác | — | 0 | Không |
 | **1. Chip nhỏ** | `src/lib/chip/care.ts` (`chipMood`, `ChipCareMeta`, ghi outbox) + test; góc Chip trang chủ; trang Nhà của Chip với 3 việc nhỏ (cho ăn, vuốt ve, đi ngủ); chào lại sau vắng; nút Ẩn; nối giới hạn giờ; câu chữ 12 ngôn ngữ | 4–5 | Góc Chip ≤ 3 KB (tâm trạng tính trên máy, ảnh SVG 5–7 KB tải cùng thẻ); trang Nhà ≤ 15 KB | Không |
 | **2. Chip của nhà mình** | Chip chung cho nhóm Gia đình (API đọc `TrackEvent`); sổ tay; quà khi quay lại; đồ của Chip (nối Garage); ô Chip trên hồ sơ; huy hiệu "Bạn thân"; `chipMood()` cho màn kết quả chip-kit | 3–4 | ≤ 5 KB | Không |
-| **3. Tuỳ chọn** | Tắm tuyết, chơi đùa, chụp ảnh; khách Họ nhà Cún theo lịch; vẽ thêm dáng Chip nhỏ, Chip lớn, Hoa tiêu; xét Rive (tải lười, ~0,4 MB WASM, chỉ ở trang Nhà); nút "Mỗi người một Chip", tên riêng | 5–8 (chưa tính vẽ) | Rive: chỉ trang Nhà, tải khi bấm | Có (mục 8.3), chờ duyệt |
+| **3. Tuỳ chọn** | Tắm tuyết, chơi đùa, chụp ảnh; khách Họ nhà Chip theo lịch; vẽ thêm dáng Chip nhỏ, Chip lớn, Hoa tiêu; xét Rive (tải lười, ~0,4 MB WASM, chỉ ở trang Nhà); nút "Mỗi người một Chip", tên riêng | 5–8 (chưa tính vẽ) | Rive: chỉ trang Nhà, tải khi bấm | Có (mục 8.3), chờ duyệt |
 
 ### 9.2 Đo thành công lành mạnh
 
@@ -347,7 +347,7 @@ Nghiên cứu cho phần này: `docs/research/nuoi-thu-ao-chip.md`, mục 12–1
 
 ## 12. Câu chuyện cốt lõi
 
-> **Chip là chú cáo nhỏ của Họ nhà Cún, sống ở Trái Đất.** Mỗi người chơi mang theo một Chip trong điện thoại của mình. Bạn chơi game, Chip lớn lên, cả nhà cùng góp sức đóng con tàu và bay qua 10 chặng của Hệ Mặt Trời. Ngoài đời, khi bạn gặp bà, gặp bạn thân, hai bạn chạm điện thoại để hai chú Chip chào nhau. Chip không giữ bạn lại màn hình: chơi đủ thì Chip ngáp, bảo bạn đi uống nước, ra sân vận động, gọi cho người thân. Nhớ Chip là nhớ những người mình thương.
+> **Chip là chú cáo nhỏ của Họ nhà Chip, sống ở Trái Đất.** Mỗi người chơi mang theo một Chip trong điện thoại của mình. Bạn chơi game, Chip lớn lên, cả nhà cùng góp sức đóng con tàu và bay qua 10 chặng của Hệ Mặt Trời. Ngoài đời, khi bạn gặp bà, gặp bạn thân, hai bạn chạm điện thoại để hai chú Chip chào nhau. Chip không giữ bạn lại màn hình: chơi đủ thì Chip ngáp, bảo bạn đi uống nước, ra sân vận động, gọi cho người thân. Nhớ Chip là nhớ những người mình thương.
 >
 > *Chơi để hiểu thế giới, sống để thương nhau.*
 
@@ -357,7 +357,7 @@ Bốn sợi nối:
 | --- | --- |
 | **Hành trình 10 chặng** | Chip lớn theo chặng (mục 4). Chặng mới thì Chip học kỹ năng mới và tàu lắp thêm một món. |
 | **Con tàu 9KShip** (tên chủ dự án đã chốt) | Chip lái tàu. Phụ kiện tàu thuộc hệ vật phẩm. |
-| **Họ nhà Cún** | Mỗi người trong nhà có một Chip riêng, có thể chọn một **vai** trong Họ nhà Cún (ví dụ Chip của bà là "bà Cún") khi PR #187 chốt gia phả. Chạm điện thoại là "họ hàng gặp nhau". |
+| **Họ nhà Chip** | Mỗi người trong nhà có một Chip riêng, có thể chọn một **vai** trong Họ nhà Chip (ví dụ Chip của bà là "bà Chip") khi PR #187 chốt gia phả. Chạm điện thoại là "họ hàng gặp nhau". |
 | **Người thật** | Chip nhắc nghỉ, vận động, gặp người thân. Mọi phần thưởng "ngoài đời" đều cố định và chỉ đến từ việc **gặp nhau thật**: không GPS, không may rủi. |
 
 ### 12.1 Một Chip chung, mỗi điện thoại một "Chip của tôi" (đã duyệt 19/12/2026)
@@ -365,7 +365,7 @@ Bốn sợi nối:
 Đã duyệt (mục 11, câu 2): **nhóm Gia đình dùng chung một Chip.** Ý sau của chủ dự án là mỗi điện thoại cũng đại diện cho một Chip. Đề xuất ghép hai ý:
 
 - **Chip chung của nhà:** lớn lên theo Hành trình nhóm, sống trong vườn chung, lái tàu chung. Việc nhỏ của ai cũng chăm cho Chip này. Sổ tay ghi "Bố cho Chip ăn, Minh chơi đùa với Chip".
-- **"Chip của <tên>" trên mỗi điện thoại:** là Chip chung đi theo từng người, đeo phụ kiện người đó chọn (từ hệ vật phẩm). Có thể mang một **vai** trong Họ nhà Cún khi PR #187 chốt gia phả. Đây là thứ dùng để Chạm Chip (mục 14).
+- **"Chip của <tên>" trên mỗi điện thoại:** là Chip chung đi theo từng người, đeo phụ kiện người đó chọn (từ hệ vật phẩm). Có thể mang một **vai** trong Họ nhà Chip khi PR #187 chốt gia phả. Đây là thứ dùng để Chạm Chip (mục 14).
 - **Người không ở nhóm Gia đình nào:** có Chip riêng như mục 2–4.
 - **Nhóm bạn:** mỗi người giữ "Chip của tôi", chung hành tinh nhóm như hiện có.
 - Cột `FriendGroup.chipMode` trong bản nháp mục 8.3 **không cần nữa**. Chỉ còn `Player.chipName` nếu cho đặt tên.

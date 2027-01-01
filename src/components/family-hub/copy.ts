@@ -8,7 +8,7 @@ const vi = {
     play: 'Chơi ngay',
     parents: 'Khu phụ huynh',
     promises: ['Chỉ game mọi lứa tuổi', 'Không game bài, may rủi', 'Ba mẹ đặt giờ chơi cho con'],
-    sceneAlt: 'Họ nhà Cún của Chip vui chơi ngoài trời trên Trái Đất: dã ngoại, đá bóng, thả diều.',
+    sceneAlt: 'Họ nhà Chip vui chơi ngoài trời trên Trái Đất: dã ngoại, đá bóng, thả diều.',
     gamesTitle: 'Chọn game cho cả nhà',
     rows: {
         little: { title: 'Cho bé', sub: 'Game làm riêng cho trẻ nhỏ' },

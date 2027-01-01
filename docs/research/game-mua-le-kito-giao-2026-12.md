@@ -112,7 +112,7 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 
 ### 4.1 Chip Rung Chuông Đêm Đông (nhóm A, làm trước)
 
-- **Ý tưởng:** Chip và Họ nhà Cún chơi bộ chuông tay trên quảng trường tuyết. Mỗi bài xong, thêm một cửa sổ trong phố sáng đèn.
+- **Ý tưởng:** Chip và Họ nhà Chip chơi bộ chuông tay trên quảng trường tuyết. Mỗi bài xong, thêm một cửa sổ trong phố sáng đèn.
 - **Vòng chơi:** chuông sáng theo nhịp, người chơi chạm đúng lúc. Bài 60–90 giây. Đúng liên tiếp thì phố sáng dần. Trượt nhịp chỉ mất chuỗi, bài vẫn chạy tiếp.
 - **Hai người:** mỗi người giữ nửa bộ chuông, chỉ thành bài khi cả hai cùng đánh. Đây là "thương yêu nhau bằng việc làm" ngay trong luật chơi.
 - **Tham chiếu:** Blob Opera 9,2/10 từ 72.931 lượt; [Virtual Piano](https://www.crazygames.com/game/virtual-piano) 8,4/10 từ 74.528 lượt trên CrazyGames; [Magic Tiles 3](https://play.google.com/store/apps/details?id=com.youmusic.magictiles) 500M+ tải.
@@ -131,7 +131,7 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 
 ### 4.3 Chip Thắp Đèn Đêm Đông (nhóm A)
 
-- **Ý tưởng:** mất điện giữa đêm tuyết. Chip cầm đèn, một người bạn trong Họ nhà Cún đẩy xe và mở cổng, cùng mang quà tới hàng xóm.
+- **Ý tưởng:** mất điện giữa đêm tuyết. Chip cầm đèn, một người bạn trong Họ nhà Chip đẩy xe và mở cổng, cùng mang quà tới hàng xóm.
 - **Vòng chơi:** giải đố đi cảnh từng màn 2–3 phút. Chip soi đường cho bạn, bạn mở lối cho Chip, không ai tới đích một mình được. Chơi một người thì đổi qua lại hai nhân vật.
 - **Tham chiếu:** [Fireboy and Watergirl](https://www.crazygames.com/game/fireboy-and-watergirl-the-forest-temple) 8,1/10 từ 475.285 lượt; [Duo Survival](https://poki.com/en/g/duo-survival) 4,41/5 từ 1.463.317 lượt. Chỉ học thể loại hợp tác, không lấy hình, màn hay nhân vật.
 - **Không trùng:** các game hai người tự làm (Bạch Cầu, Xe Tăng, Tuần Tra, Khám Phá Cơ Thể) là game hành động. Chưa có game **giải đố hợp tác**.
@@ -167,7 +167,7 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 
 **Về bức ảnh chủ dự án gửi:** không xác định được đó là game nào. Có một game web cùng đề tài là [Bethlehem của Jcodefox](https://jcodefox.itch.io/bethlehem) (pixel art, làm bằng Godot), nhưng **chưa xác nhận** ảnh thuộc game này. Trang itch.io chặn truy cập tự động nên chưa xem được ảnh và giấy phép. Không dùng lại hình, nhân vật hay phong cách trong ảnh.
 
-**Cách giữ không khí đó trong luật:** làm một cảnh nền "đường đêm sao" cho Chip Thắp Đèn hoặc trang sự kiện "Theo ngôi sao". Dùng bầu trời thật và Họ nhà Cún, không có nhân vật tôn giáo.
+**Cách giữ không khí đó trong luật:** làm một cảnh nền "đường đêm sao" cho Chip Thắp Đèn hoặc trang sự kiện "Theo ngôi sao". Dùng bầu trời thật và Họ nhà Chip, không có nhân vật tôn giáo.
 
 ## 6. Nếu chủ dự án muốn mở nhóm B
 

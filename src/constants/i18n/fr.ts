@@ -5655,13 +5655,13 @@ const fr: Catalogue = {
     "seo.chip.description":
         "Un message par jour de Chip, le renard navigateur : de vraies histoires sur le vent, la pluie et les saisons, choisis une réponse, puis joue à un petit jeu. Gratuit.",
     "seo.chipFamily.title":
-        "La famille Cún : la famille de Chip",
+        "La famille Chip : quatre générations",
     "seo.chipFamily.description":
-        "Rencontre les dix membres de la famille Cún, quatre générations : les grands-parents racontent la Terre, papa construit le 9KShip, maman conduit le 9KCar.",
+        "Rencontre les dix membres de la famille Chip, quatre générations : les grands-parents racontent la Terre, papa construit le 9KShip, maman conduit le 9KCar.",
     "seo.chipBakery.title":
         "La pâtisserie de Chip : crée un gâteau Chip",
     "seo.chipBakery.description":
-        "Crée des gâteaux en forme de la famille Cún, des véhicules de Chip et de la station 9KShip, puis copie la fiche et cuisine. Gratuit, rien à vendre.",
+        "Crée des gâteaux en forme de la famille Chip, des véhicules de Chip et de la station 9KShip, puis copie la fiche et cuisine. Gratuit, rien à vendre.",
     "chip.open":
         "Messages de Chip",
     "chip.new":
@@ -6275,7 +6275,7 @@ const fr: Catalogue = {
     "nav.chip.garage":
         "Garage",
     "nav.chip.family":
-        "La famille Cún",
+        "La famille Chip",
     "nav.chip.bakery":
         "Pâtisserie",
     "nav.chip.ask":

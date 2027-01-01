@@ -1,6 +1,6 @@
-# 42 · Họ nhà Cún: gia phả của ChipFox (đề xuất, chờ duyệt)
+# 42 · Họ nhà Chip: gia phả của ChipFox (đề xuất, chờ duyệt)
 
-Ngày: 19/12/2026. Trạng thái: **đã duyệt và đã làm** (chủ dự án duyệt 10 nhân vật ngày 19/12/2026): mục "Họ nhà Cún" ở cuối `/chip` và trang `/chip/family`. Mã: `src/components/chip-family/`. Đi kèm: [`41-linh-vat-cao-chip.md`](41-linh-vat-cao-chip.md), [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md) (mục 5: thư viện vẽ cây gia phả).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt và đã làm** (chủ dự án duyệt 10 nhân vật ngày 19/12/2026): mục "Họ nhà Chip" ở cuối `/chip` và trang `/chip/family`. Mã: `src/components/chip-family/`. Đi kèm: [`41-linh-vat-cao-chip.md`](41-linh-vat-cao-chip.md), [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md) (mục 5: thư viện vẽ cây gia phả).
 
 ## 0. Yêu cầu
 
@@ -8,17 +8,19 @@ Chủ dự án (nguyên văn): "Hãy nghiên cứu thêm open source để làm:
 
 **Chủ dự án đã chốt (19/12/2026, nguyên văn):** "Họ nhà Cún và dùng hình phiên đó đang design đẹp đó".
 
-- Gia đình của Chip tên là **"Họ nhà Cún"**. Đây là tên gọi thân mật của cả nhà. Linh vật vẫn tên là **ChipFox**, và hình giữ đúng nét vẽ Chip ở bản phác 1 (dáng cáo, má tròn, hai chấm lông mày, khăn xanh ghim sao).
+**Đổi tên (1/1/2027):** chủ dự án yêu cầu gọi là **"Họ nhà Chip"** thống nhất toàn dự án. Lời chốt ngày 19/12 ở trên giữ nguyên văn làm lịch sử; tên file giữ nguyên để liên kết cũ không hỏng.
+
+- Gia đình của Chip tên là **"Họ nhà Chip"**. Đây là tên gọi thân mật của cả nhà. Linh vật vẫn tên là **ChipFox**, và hình giữ đúng nét vẽ Chip ở bản phác 1 (dáng cáo, má tròn, hai chấm lông mày, khăn xanh ghim sao).
 - Mọi nhân vật vẽ cùng hệ hình khối với Chip. Mỗi người khác nhau ở màu nhấn, phụ kiện, cỡ người và độ tuổi.
 
-## 1. Nhân vật: 4 đời, 10 nhân vật của Họ nhà Cún
+## 1. Nhân vật: 4 đời, 10 nhân vật của Họ nhà Chip
 
 Luật chung:
 
 - Ai cũng cùng hệ hình khối với Chip: đầu chibi, mắt sao, khăn quàng, má hồng.
 - Mỗi người khác nhau ở ba điểm: **màu lông**, **màu khăn** (màu nhấn riêng) và **một vật đặc trưng**. Nhờ vậy ở 40 px vẫn phân biệt được (xem `docs/brand/chip-fox/board-nho.png`).
 - **Độ tuổi:** ông bà có lông nhạt hơn, mõm trắng và chỏm lông trắng ở hai má; ông thêm kính tròn. Các cháu nhỏ hơn, đầu to so với người, mắt to hơn khoảng 18%.
-- **Tên:** phần tên riêng (Sồi, Mây, Ốc…) **giữ nguyên ở 12 ngôn ngữ**, giữ cả dấu; riêng tiếng Nga, Nhật, Hàn viết theo chữ của ngôn ngữ đó. Riêng "Chip" luôn là chữ Latin, không dấu, ở cả 12 ngôn ngữ (chủ dự án 19/12/2026, `docs/quy-tac/01-san-pham.md` luật P12). Từ chỉ quan hệ (Ông, Bà, Bố, Mẹ, Chị, Anh, Em, Bé) **được dịch**. Ví dụ: en "Grandpa Sồi", ja "ソイおじいちゃん". Tên gia đình: vi "Họ nhà Cún", en "The Cún family".
+- **Tên:** phần tên riêng (Sồi, Mây, Ốc…) **giữ nguyên ở 12 ngôn ngữ**, giữ cả dấu; riêng tiếng Nga, Nhật, Hàn viết theo chữ của ngôn ngữ đó. Riêng "Chip" luôn là chữ Latin, không dấu, ở cả 12 ngôn ngữ (chủ dự án 19/12/2026, `docs/quy-tac/01-san-pham.md` luật P12). Từ chỉ quan hệ (Ông, Bà, Bố, Mẹ, Chị, Anh, Em, Bé) **được dịch**. Ví dụ: en "Grandpa Sồi", ja "ソイおじいちゃん". Tên gia đình: vi "Họ nhà Chip", en "The Chip family".
 
 | Đời | Tên | Màu nhấn | Vật đặc trưng | Tính cách (một câu) | Vai trò trong Game9K |
 | --- | --- | --- | --- | --- | --- |
@@ -33,18 +35,18 @@ Luật chung:
 | 4 | **Bé Tiêu** (con chị Na) | san hô `#FB7185` | Nơ hồng | Lanh lợi, hỏi "vì sao" liên tục. | Người chơi nhỏ mẫu: chơi trong giới hạn giờ, đi ngủ đúng giờ |
 | 4 | **Bé Mít** (con chị Na) | xanh nõn `#84CC16` | Mũ len có quả bông | Nhút nhát, thích vẽ và xếp hình. | Người chơi nhỏ mẫu: rủ ông bà chơi cùng (nhóm Gia đình) |
 
-Chặng 10 Mặt Trời do cả Họ nhà Cún cùng dẫn: một phim kết mùa có đủ 10 nhân vật.
+Chặng 10 Mặt Trời do cả Họ nhà Chip cùng dẫn: một phim kết mùa có đủ 10 nhân vật.
 
 ## 2. Nối với tính năng nhóm Gia đình
 
-- Họ nhà Cún là **"gia đình mẫu"** ở trang giới thiệu nhóm Gia đình: cho thấy một gia đình 4 đời chơi cùng nhau thế nào (ông bà kể chuyện, bố mẹ lái tàu, các cháu chơi trong giờ cho phép).
-- Khi người chơi lập nhóm Gia đình, gợi ý vai trò giống Họ nhà Cún (người kể chuyện, người dẫn chặng) **chỉ để vui**, không bắt buộc và không ảnh hưởng XP.
+- Họ nhà Chip là **"gia đình mẫu"** ở trang giới thiệu nhóm Gia đình: cho thấy một gia đình 4 đời chơi cùng nhau thế nào (ông bà kể chuyện, bố mẹ lái tàu, các cháu chơi trong giờ cho phép).
+- Khi người chơi lập nhóm Gia đình, gợi ý vai trò giống Họ nhà Chip (người kể chuyện, người dẫn chặng) **chỉ để vui**, không bắt buộc và không ảnh hưởng XP.
 - Bé Tiêu và Bé Mít minh hoạ đúng luật đã có cho người dưới 18 (giới hạn giờ theo Nghị định 147/2024, luật A7). Ví dụ: "Bé Tiêu đi ngủ rồi, mai chơi tiếp nhé." Câu này dùng hình `chip-ngu`, không đếm ngược, không gây áp lực.
 
 ### Không dark pattern
 
 - **Không bao giờ** có câu kiểu "Ông bà buồn vì bạn không chơi", "Bé Mít đang chờ bạn", "Đừng để Chip cô đơn".
-- Nhân vật Họ nhà Cún **không bao giờ nhắn trước** để kéo người chơi quay lại, ngoài các tin đã có lịch của Điện thoại của Chip (tài liệu 31). Bỏ lỡ không mất gì.
+- Nhân vật Họ nhà Chip **không bao giờ nhắn trước** để kéo người chơi quay lại, ngoài các tin đã có lịch của Điện thoại của Chip (tài liệu 31). Bỏ lỡ không mất gì.
 - Không có "điểm tình thân", "mức yêu thương" hay thanh tụt dần khi vắng mặt.
 - Không bán nhân vật, không mở khoá nhân vật bằng tiền hay may rủi. Cả 10 nhân vật hiện cho mọi người, ngay từ đầu.
 - Không nghi lễ, không thờ cúng, không gắn với tôn giáo (luật A6). Không có nhân vật "đã mất" hay "ở trên trời".
@@ -61,7 +63,7 @@ Chặng 10 Mặt Trời do cả Họ nhà Cún cùng dẫn: một phim kết mù
 
 ## 4. Nơi hiện gia phả (đã làm)
 
-**Chỗ:** một mục "Họ nhà Cún" ở cuối trang `/chip` (Điện thoại của Chip: bốn hàng chân dung 48 px và nút "Xem gia phả Họ nhà Cún"), và trang riêng **`/chip/family`** (đường dẫn tiếng Anh; chưa từng có `/chip/nha` nên không cần chuyển hướng). Không đặt trên trang chủ. Liên kết từ trang nhóm Gia đình để làm sau.
+**Chỗ:** một mục "Họ nhà Chip" ở cuối trang `/chip` (Điện thoại của Chip: bốn hàng chân dung 48 px và nút "Xem gia phả Họ nhà Chip"), và trang riêng **`/chip/family`** (đường dẫn tiếng Anh; chưa từng có `/chip/nha` nên không cần chuyển hướng). Không đặt trên trang chủ. Liên kết từ trang nhóm Gia đình để làm sau.
 
 | Màn hình | Cách hiện |
 | --- | --- |
@@ -73,14 +75,14 @@ Chặng 10 Mặt Trời do cả Họ nhà Cún cùng dẫn: một phim kết mù
 
 ## 5. Quyết định
 
-Chủ dự án (19/12/2026): tên "Họ nhà Cún", giữ nét vẽ Chip, duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family`.
+Chủ dự án (19/12/2026): tên "Họ nhà Chip", giữ nét vẽ Chip, duyệt 10 nhân vật, hiện ở cuối `/chip` và trang `/chip/family`.
 
 ## 6. Triển khai
 
 | Bước | Việc | SQL? |
 | --- | --- | --- |
 | 1 (đã làm) | Câu chữ tên, tính cách, vai trò × 12 ngôn ngữ: `src/components/chip-family/copy.ts` và `copy-locales/`; SEO `seo.chipFamily.*` | Không |
-| 2 (đã làm) | Component `ChipFamily` (SVG thuần), mục "Họ nhà Cún" ở `/chip`, trang `/chip/family`, sitemap; chân dung `public/brand/chip-fox/family/*.svg` | Không |
+| 2 (đã làm) | Component `ChipFamily` (SVG thuần), mục "Họ nhà Chip" ở `/chip`, trang `/chip/family`, sitemap; chân dung `public/brand/chip-fox/family/*.svg` | Không |
 | 3 | Lời dẫn chặng 2–9 chuyển sang Chị Na hoặc Em Đậu; lời nhắc nghỉ chuyển sang Anh Khoai và Bé Tiêu | Không |
 
-Không cần lưu gì vào cơ sở dữ liệu: Họ nhà Cún là nội dung cố định trong mã.
+Không cần lưu gì vào cơ sở dữ liệu: Họ nhà Chip là nội dung cố định trong mã.
