@@ -11,7 +11,7 @@
 **Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
 
 - **Không có truyện hư cấu.** Bản đầu (vật thể ngoài vũ trụ "Khối Lạnh", hạn chót, ám chỉ phim) đã **bỏ**. Các mốc sự kiện bám ngày có thật trong năm (theo lịch Kitô giáo, Tết và thiên văn thật).
-- **Tên mốc người xem thấy** (chủ dự án duyệt 17/12/2026, vì luật quảng cáo và luật tín ngưỡng, tôn giáo quản chặt). Chỉ dùng tên ở cột phải; không dùng chữ "Lễ …", "Chúa", "Kinh Thánh" trên trang, thẻ chia sẻ, thông báo, quảng cáo.
+- **Tên mốc người xem thấy** (chủ dự án duyệt 17/12/2026, vì luật quảng cáo và luật tín ngưỡng, tôn giáo quản chặt). Chỉ dùng tên ở cột phải; không dùng chữ "Lễ …", "Chúa", "Kinh Thánh" trên trang, thẻ chia sẻ, thông báo, quảng cáo. Ngoại lệ duy nhất từ 2/1/2027: trong game kể chuyện ở luật A6 (file 02) và trên trang của chính game đó; thông báo, quảng cáo, thẻ chia sẻ và tên mốc sự kiện vẫn theo dòng này.
 
   | Ngày | Tên hiển thị |
   | --- | --- |
