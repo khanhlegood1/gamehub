@@ -1,0 +1,209 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "settle",
+   "kind": "tip",
+   "title": {
+    "vi": "Lắng: bùn đất chìm xuống",
+    "en": "Settling: mud sinks"
+   },
+   "text": {
+    "vi": "Để nước đứng yên, hạt đất nặng chìm xuống đáy. Làm bước này trước thì các bước sau đỡ bị tắc.",
+    "en": "Left to stand, heavy bits of soil sink. Doing this first keeps the later steps from clogging."
+   }
+  },
+  {
+   "id": "sand",
+   "kind": "tip",
+   "title": {
+    "vi": "Lọc cát giữ cặn nhỏ",
+    "en": "Sand catches fine bits"
+   },
+   "text": {
+    "vi": "Nước chảy chậm qua cát thì cặn nhỏ bị giữ lại. Nước trong hơn nhưng vẫn cần khử trùng.",
+    "en": "Water trickling through sand leaves fine bits behind. It looks clearer but still needs disinfecting."
+   }
+  },
+  {
+   "id": "carbon",
+   "kind": "tip",
+   "title": {
+    "vi": "Than hoạt tính giảm mùi, màu",
+    "en": "Activated carbon cuts smell and colour"
+   },
+   "text": {
+    "vi": "Than hoạt tính có rất nhiều lỗ nhỏ giữ được nhiều chất gây mùi và màu. Nó không thay được khử trùng.",
+    "en": "Activated carbon is full of tiny pores that hold many smells and colours. It does not replace disinfection."
+   }
+  },
+  {
+   "id": "ro",
+   "kind": "tip",
+   "title": {
+    "vi": "Màng RO chặn chất hoà tan",
+    "en": "RO membranes stop dissolved matter"
+   },
+   "text": {
+    "vi": "Muối và một số chất như asen tan trong nước, cát không giữ được. Màng thẩm thấu ngược chặn được phần lớn.",
+    "en": "Salt and some substances such as arsenic dissolve in water, so sand cannot hold them. A reverse osmosis membrane stops most of them."
+   }
+  },
+  {
+   "id": "disinfect",
+   "kind": "tip",
+   "title": {
+    "vi": "Khử trùng làm sau cùng",
+    "en": "Disinfect last"
+   },
+   "text": {
+    "vi": "Đun sôi, clo hoặc đèn UV đúng cách diệt được vi trùng. Làm sau cùng để nước sạch không bị bẩn lại.",
+    "en": "Boiling, chlorine or UV done properly kill germs. Do it last so clean water does not get dirty again."
+   }
+  },
+  {
+   "id": "stage-1",
+   "kind": "found",
+   "title": {
+    "vi": "Suối trong veo",
+    "en": "Clear stream"
+   },
+   "text": {
+    "vi": "Nước trong veo vẫn có thể có vi khuẩn và virus. Mắt thường không nhìn thấy chúng.",
+    "en": "Crystal clear water can still carry bacteria and viruses. You cannot see them."
+   }
+  },
+  {
+   "id": "stage-2",
+   "kind": "found",
+   "title": {
+    "vi": "Nước mưa",
+    "en": "Rainwater"
+   },
+   "text": {
+    "vi": "Nước mưa đầu trận cuốn theo bụi bẩn trên mái, nên hứng bỏ đi. Nước hứng sau vẫn cần lọc và khử trùng.",
+    "en": "The first rain washes dirt off the roof, so let it run away. Rain caught later still needs filtering and disinfecting."
+   }
+  },
+  {
+   "id": "stage-3",
+   "kind": "found",
+   "title": {
+    "vi": "Sông đục",
+    "en": "Muddy river"
+   },
+   "text": {
+    "vi": "Để lắng và lọc trước giúp bước khử trùng hiệu quả hơn, vì vi trùng hết chỗ nấp trong cặn.",
+    "en": "Settling and filtering first helps disinfection work, because germs lose their hiding places in the dirt."
+   }
+  },
+  {
+   "id": "stage-4",
+   "kind": "found",
+   "title": {
+    "vi": "Giếng có mùi",
+    "en": "Smelly well"
+   },
+   "text": {
+    "vi": "Than hoạt tính giảm mùi và màu, nhưng không thay được khử trùng.",
+    "en": "Activated carbon reduces smell and colour, but it does not replace disinfection."
+   }
+  },
+  {
+   "id": "stage-5",
+   "kind": "found",
+   "title": {
+    "vi": "Nước máy mùi clo",
+    "en": "Tap water smelling of chlorine"
+   },
+   "text": {
+    "vi": "Clo được cho vào nước máy để diệt vi trùng. Than hoạt tính làm giảm mùi clo.",
+    "en": "Chlorine is added to tap water to kill germs. Activated carbon reduces its smell."
+   }
+  },
+  {
+   "id": "stage-6",
+   "kind": "found",
+   "title": {
+    "vi": "Ao sau mưa",
+    "en": "Pond after rain"
+   },
+   "text": {
+    "vi": "Sau mưa lớn, ao hồ nhận nhiều đất và chất bẩn từ xung quanh.",
+    "en": "After heavy rain, ponds and lakes collect soil and dirt from all around."
+   }
+  },
+  {
+   "id": "stage-7",
+   "kind": "found",
+   "title": {
+    "vi": "Giếng nhiễm mặn",
+    "en": "Salty well"
+   },
+   "text": {
+    "vi": "Đun sôi không làm nước hết mặn. Nước bốc hơi đi, muối còn lại đậm hơn.",
+    "en": "Boiling does not remove salt. Water steams away and the salt left behind gets stronger."
+   }
+  },
+  {
+   "id": "stage-8",
+   "kind": "found",
+   "title": {
+    "vi": "Nước lũ",
+    "en": "Flood water"
+   },
+   "text": {
+    "vi": "Đun sôi bùng ít nhất 1 phút diệt được vi khuẩn, virus và ký sinh trùng.",
+    "en": "A rolling boil for at least 1 minute kills bacteria, viruses and parasites."
+   }
+  },
+  {
+   "id": "stage-9",
+   "kind": "found",
+   "title": {
+    "vi": "Giếng nhiễm asen",
+    "en": "Well with arsenic"
+   },
+   "text": {
+    "vi": "Đun sôi không loại được asen. Giếng cần được xét nghiệm.",
+    "en": "Boiling does not remove arsenic. Wells need to be tested."
+   }
+  },
+  {
+   "id": "stage-10",
+   "kind": "found",
+   "title": {
+    "vi": "Nước cửa biển",
+    "en": "River mouth water"
+   },
+   "text": {
+    "vi": "Muốn uống nước lợ hay nước biển phải tách muối, chẳng hạn bằng màng RO hoặc chưng cất.",
+    "en": "To drink brackish or sea water the salt must be taken out, for example with an RO membrane or by distilling."
+   }
+  },
+  {
+   "id": "stage-11",
+   "kind": "found",
+   "title": {
+    "vi": "Giếng sau bão",
+    "en": "Well after a storm"
+   },
+   "text": {
+    "vi": "Giếng bị ngập sau bão cần được làm vệ sinh, khử trùng và kiểm tra trước khi dùng lại.",
+    "en": "A well flooded by a storm should be cleaned, disinfected and tested before use."
+   }
+  },
+  {
+   "id": "stage-12",
+   "kind": "found",
+   "title": {
+    "vi": "Nguồn khó nhất",
+    "en": "The hardest source"
+   },
+   "text": {
+    "vi": "Đựng nước đã xử lý trong bình sạch có nắp, và không thò tay hay cốc bẩn vào bình.",
+    "en": "Keep treated water in a clean covered container, and keep hands and dirty cups out of it."
+   }
+  }
+ ]
+}

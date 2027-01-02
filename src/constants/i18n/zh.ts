@@ -7120,6 +7120,8 @@ const zh: Catalogue = {
         "玩一局{game}，拿到第一个成就。",
     "ach.cardNext":
         "{n}/{total} · 下一个：{name}",
+    "owngame.g9k-clean-water.title":
+        "Chip 净水记",
 };
 
 export default zh;

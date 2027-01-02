@@ -94,6 +94,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-chip-spot-the-mistake': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-green-village': { controls: ['touch', 'mouse', 'arrows', 'space'] },
     'g9k-hex-gems': { controls: ['touch', 'mouse', 'arrows'] },
+    'g9k-clean-water': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-chip-drill': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-color-lab': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-chip-zoo': { controls: ['touch', 'mouse', 'arrows', 'space'] },
