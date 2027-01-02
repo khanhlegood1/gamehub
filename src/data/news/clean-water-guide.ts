@@ -1,0 +1,121 @@
+import type { NewsArticle } from '@/src/lib/news/types';
+
+const article: NewsArticle = {
+    game: 'g9k-clean-water',
+    topic: 'puzzle',
+    health: true,
+    date: '2027-01-02T12:00',
+    chipOnCover: 'left',
+    shots: [
+        {
+            from: 'docs/nghiep-vu/anh/clean-water/1-pick-1440x900.webp',
+            crop: [360, 160, 720],
+            vi: 'Chặng 1 “Suối trong veo”: bàn ống mờ khi chưa chọn đủ máy. Năm thẻ máy ở dưới; thẻ Lọc cát vừa bị chạm nhầm nên game báo “Nước này không cần Lọc cát.”',
+            en: 'Stage 1 “Clear stream”: the pipe board is faded until enough devices are picked. Five device cards below; the Sand filter card was tapped by mistake, and the game says “This water does not need: Sand filter.”',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/clean-water/2-pipe-1440x900.webp',
+            crop: [360, 0, 720],
+            vi: 'Chọn xong Khử trùng, bàn sáng lên và nước chảy từ giọt ở mép trái, qua biểu tượng mặt trời cam rồi ngả màu xanh hơn. Ô viền vàng ở chặng đầu là ô nên xoay tiếp theo.',
+            en: 'Disinfection picked, the board lights up and water flows from the drop at the left edge, through the orange sun device, turning bluer. The yellow-outlined tile in stage 1 is the next one to turn.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/clean-water/3-win-1440x900.webp',
+            crop: [360, 120, 720],
+            vi: 'Thẻ thắng “Nước đã sạch!”: 1.050 điểm vì chạm nhầm một lần, “6 lượt xoay · gọn nhất 6”, một điều về nước suối trong veo và nút “Chặng tiếp theo”.',
+            en: 'The win card “The water is clean!”: 1,050 points after one wrong tap, “6 turns · fewest 6”, a fact about clear stream water, and a “Next stage” button.',
+        },
+    ],
+    vi: {
+        title: 'Chip Lọc Nước Sạch: chọn đúng máy, xoay đúng ống, đưa nước tới cốc',
+        dek: 'Mười hai nguồn nước từ suối trong veo tới nước cửa biển. Đọc dòng “Nước này có” để chọn máy, rồi xoay ống đưa nước sạch tới cốc.',
+        story: [
+            'Chip hứng một cốc nước suối trong veo. Trong veo tới mức thấy cả viên sỏi dưới đáy! Chip định uống ngay, rồi nhớ ra vi khuẩn và virus nhỏ tới mức mắt thường không thấy được.',
+            'Thế là Chip dựng một trạm lọc nhỏ: để bùn đất chìm xuống trước, lọc cát giữ cặn nhỏ, than hoạt tính lo mùi và màu, màng RO chặn muối hay asen đã tan, cuối cùng mới khử trùng diệt vi trùng.',
+            'Mỗi nguồn nước mang theo thứ khác nhau: suối trong chỉ cần diệt vi trùng, còn giếng nhiễm mặn phải thêm màng RO. Chọn sai máy chỉ mất điểm, xoay ống sai thì xoay lại tới khi nước qua đủ máy tới cốc.',
+        ],
+        steps: [
+            'Bấm “Bắt đầu” ở trang đầu (những lần sau nút này thành “Chơi tiếp” hoặc số chặng kế tiếp). Mười hai chặng đánh số ở dưới; chặng chưa mở bị mờ cho tới khi bạn làm xong chặng trước.',
+            'Đọc dòng “Nước này có: …” trên đầu bàn ống để biết nước mang theo gì. Chạm thẻ máy ở dưới theo đúng thứ tự nước đi qua: Lắng, Lọc cát, Than hoạt tính, Màng RO, Khử trùng — chỉ chạm những máy nước này cần, và không chạm lại máy đã chọn.',
+            'Chọn sai máy không làm bạn thua chặng. Máy thừa sẽ được báo “Nước này không cần …”, còn máy cần nhưng chưa tới lượt sẽ được báo “… để sau. Còn một bước phải làm trước.” Mỗi lần chọn sai trừ 50 điểm ở phần thưởng chọn máy. Bàn ống còn mờ và chưa xoay được cho tới khi chọn đủ máy.',
+            'Chọn đủ máy thì bàn ống sáng lên. Nước vào từ giọt nước ở mép trái. Chạm một ô ống để xoay ô đó một góc vuông; ô ướt hiện tới đâu là nước chảy tới đó, đứt ở đâu nước dừng ở đó. Ở chặng đầu, ô cần xoay đầu tiên có viền vàng sáng lên.',
+            'Xoay sao cho đường ống dẫn nước qua lần lượt đúng các máy đã chọn, rồi ra cốc ở mép phải. Nước tới cốc mà chưa qua đủ máy thì game nhắc “Nước đã tới cốc nhưng chưa qua đủ máy.” — chưa thắng đâu, cứ kiểm tra lại từng máy trên đường ống rồi xoay tiếp ô còn sai.',
+            'Nước qua đủ máy tới đúng cốc thì thẻ “Nước đã sạch!” hiện điểm, số lượt xoay kèm “gọn nhất” (số lượt ít nhất có thể), một điều về nước an toàn của chặng đó và nút “Chặng tiếp theo”. Qua đủ 12 chặng, game hiện “Bạn đã làm sạch cả 12 nguồn nước!”. Trên máy tính, phím 1–5 chọn thẻ máy lúc đang chọn máy; phím mũi tên chọn ô, Enter hoặc Space để xoay, Esc về trang đầu. Muốn chơi lại từ đầu, bấm “Tuỳ chọn” rồi “Chơi lại từ đầu” — kỷ lục vẫn được giữ.',
+        ],
+        tips: [
+            'Thứ tự máy không đổi: bùn đất cần Lắng chìm xuống, cặn nhỏ cần Lọc cát, mùi và màu cần Than hoạt tính, muối hay asen đã tan cần Màng RO, vi trùng cần Khử trùng sau cùng. Dòng “Nước này có” chỉ liệt kê vấn đề trong nước, xếp theo thứ tự chữ cái, nên đừng chọn máy theo thứ tự đọc của dòng đó — hãy chọn theo thứ tự máy ở trên.',
+            'Thấy “muối hay asen tan” là nghĩ ngay tới Màng RO: cát giữ cặn nổi, còn chất đã tan trong nước thì phải tới màng này. Chặng 7 “Giếng nhiễm mặn”, chặng 9 “Giếng nhiễm asen” và chặng 10 “Nước cửa biển” đều cần Màng RO.',
+            'Nước mưa chặng 2 không cần Lắng: hứng bỏ nước mưa đầu trận cuốn bụi trên mái, nước hứng sau chảy qua Lọc cát rồi Khử trùng là đủ trong game.',
+            'Nước máy mùi clo ở chặng 5 chỉ cần Than hoạt tính. Clo đã diệt vi trùng trong nước máy rồi, than chỉ lo giảm mùi clo còn lại — đừng chạm thẻ Khử trùng ở chặng này.',
+            'Điểm mỗi chặng gồm 500 điểm hoàn thành, 100 điểm cho mỗi máy đúng, tối đa 300 điểm cho lượt xoay không vượt “gọn nhất” và tối đa 200 điểm cho việc không chọn sai máy. Chạm thừa một ô ống sau mốc gọn nhất trừ 15 điểm, chọn sai một máy trừ 50 điểm. Chạm một ô bốn lần là ống quay về như cũ, nên cứ thoải mái thử.',
+        ],
+        facts: [
+            'Nước suối trong veo vẫn có thể có vi khuẩn và virus. Mắt thường không nhìn thấy chúng, nên trong veo không có nghĩa là uống được ngay.',
+            'Đun sôi bùng ít nhất 1 phút diệt được vi khuẩn, virus và ký sinh trùng. Nhưng đun sôi không làm nước hết mặn — nước bốc hơi đi, muối còn đậm hơn — cũng không loại được asen; giếng có asen cần được xét nghiệm.',
+            'Để lắng và lọc trước giúp bước khử trùng làm việc tốt hơn, vì vi trùng hết chỗ nấp trong cặn. Đó là lý do Khử trùng luôn đứng sau cùng trong thứ tự của game.',
+            'Nước đã xử lý nên đựng trong bình sạch có nắp, và không thò tay hay cốc bẩn vào bình, để nước sạch không bẩn lại.',
+        ],
+        who: 'Hợp với các bạn thích giải đố nối ống, tò mò về nước uống an toàn, và cả gia đình muốn cùng chọn máy cho từng nguồn nước.',
+        time: 'Khoảng 10–15 phút cho cả 12 chặng khi đã thuộc thứ tự máy, mỗi chặng một đến hai phút. Game tự lưu chặng dở và kỷ lục trên máy.',
+        dare: 'Chip qua chặng 1 được 1.050 điểm vì chạm nhầm một lần. Bạn qua chặng 1 trọn 1.100 điểm không?',
+        share: {
+            question: 'Nước suối trong veo có uống ngay được không',
+            topic: 'nước uống an toàn và các bước lọc nước',
+            subject: 'Khoa học tự nhiên',
+        },
+        note: 'Đây là trò chơi, game đơn giản hoá các bước xử lý nước và không phải hướng dẫn làm nước uống tại nhà. Ngoài đời, khi không chắc nước có sạch không, hãy hỏi người lớn hoặc trạm y tế.',
+    },
+    en: {
+        title: "Chip's Clean Water: pick the right devices, turn the pipes, fill the glass",
+        dek: 'Twelve water sources, from a clear stream to river-mouth water. Read the “This water has” line to pick devices, then turn the pipes to the glass.',
+        story: [
+            'Chip filled a glass with crystal clear stream water. So clear you could see the pebbles at the bottom! Chip was about to drink it, then remembered that bacteria and viruses are too small for the eye to see.',
+            'So Chip set up a little treatment station: let the mud sink first, sand catch the fine grit, activated carbon deal with smell and colour, an RO membrane stop dissolved salt or arsenic, and disinfection last to kill germs.',
+            'Every source carries something different: a clear stream only needs disinfection, while a salty well also needs the RO membrane. A wrong device only costs points, and a wrong pipe can be turned again until the water passes every device and reaches the glass.',
+        ],
+        steps: [
+            'Press “Start” on the home screen (on later visits the button becomes “Resume” or the next stage number). The twelve numbered stages sit below it; locked stages stay greyed out until you finish the stage before them.',
+            'Read the “This water has: …” line at the top of the pipe board to see what the water carries. Tap the device cards below in the order the water meets them: Settling, Sand filter, Activated carbon, RO membrane, Disinfection — only the devices this water needs, and not the same card twice.',
+            'Picking a wrong device never loses the stage. A device that is not needed gets “This water does not need: …”, and one that is needed but not yet its turn gets “… comes later. Another step goes first.” Each wrong pick takes 50 points from the picking bonus. The board stays faded and cannot be turned until every needed device is picked.',
+            'Once the devices are picked, the board lights up. Water enters at the drop on the left edge. Tap a pipe tile to turn it by a quarter turn; the wet tiles show exactly how far the water gets. In stage 1, the first tile to turn is outlined in glowing yellow.',
+            'Turn the pipes so the water passes through the picked devices in order and out to the glass on the right. If the water reaches the glass without passing every device, the game says “The water reached the glass but missed a device.” — not a win yet, so check each device on the route and keep turning the tile that is still wrong.',
+            'When the water passes every device into the glass, the “The water is clean!” card shows your score, your turns with “fewest” (the smallest number possible), one safe-water fact for that stage, and a “Next stage” button. After all 12 stages the game says “You cleaned all 12 water sources!” On a computer, keys 1–5 pick device cards while picking; arrow keys choose a tile, Enter or Space turns it, and Esc goes home. To start over, press “Options” then “Start over” — your best score is kept.',
+        ],
+        tips: [
+            'The device order never changes: mud needs Settling to sink, fine grit needs the Sand filter, smell and colour need Activated carbon, dissolved salt or arsenic needs the RO membrane, and germs need Disinfection last. The “This water has” line only lists the problems, in alphabetical order, so pick by device order, not by reading order.',
+            'Seeing “dissolved salt or arsenic” means the RO membrane: sand catches floating bits, but matter dissolved in water needs that membrane. Stage 7 “Salty well”, stage 9 “Well with arsenic” and stage 10 “River mouth water” all need it.',
+            'Rainwater in stage 2 needs no Settling: let the first rain wash roof dirt away, then the later rain passes the Sand filter and Disinfection — that is enough in the game.',
+            'Tap water smelling of chlorine in stage 5 needs only Activated carbon. Chlorine has already dealt with germs in tap water; the carbon only reduces the chlorine smell left behind — do not touch the Disinfection card in this stage.',
+            'Each stage scores 500 points for finishing, 100 for every correct device, up to 300 for not turning past the “fewest” count and up to 200 for never picking wrong. Every extra quarter turn past fewest costs 15 points, and every wrong pick costs 50. Tapping one tile four times brings it back to where it started, so experiment freely.',
+        ],
+        facts: [
+            'Crystal clear stream water can still carry bacteria and viruses. You cannot see them, so clear does not mean safe to drink right away.',
+            'A rolling boil for at least 1 minute kills bacteria, viruses and parasites. But boiling does not remove salt — the water steams away and the salt left behind gets stronger — and it does not remove arsenic either; wells with arsenic need testing.',
+            'Settling and filtering first helps disinfection work better, because germs lose their hiding places in the dirt. That is why Disinfection always comes last in the game’s order.',
+            'Treated water belongs in a clean covered container, with no hands or dirty cups dipped into it, so clean water stays clean.',
+        ],
+        who: 'Great for players who enjoy pipe puzzles, are curious about safe drinking water, and families choosing devices for each source together.',
+        time: 'About 10–15 minutes for all 12 stages once the device order is familiar, a minute or two per stage. The game saves your unfinished stage and best score on your device.',
+        dare: 'Chip scored 1,050 on stage 1 after one wrong tap. Can you score the full 1,100?',
+        share: {
+            question: 'Can crystal clear stream water be drunk right away',
+            topic: 'safe drinking water and filtration steps',
+            subject: 'science',
+        },
+        note: 'This is a game that simplifies the steps of water treatment; it is not a guide to making drinking water at home. In real life, if you are not sure water is safe, ask a grown-up or a health centre.',
+    },
+    cards: {
+        zh: '十二个水源从山泉到入海口。看“这种水含有什么”挑对设备，再转水管把清水送到杯子。',
+        es: 'Doce fuentes de agua, del arroyo claro al agua de desembocadura. Elige los equipos y gira las tuberías hasta el vaso.',
+        hi: 'स्वच्छ धारा से मुहाने तक बारह जल स्रोत। सही उपकरण चुनें और पाइप घुमाकर साफ पानी गिलास तक लाएँ।',
+        ar: 'اثنا عشر مصدر ماء من الجدول الصافي إلى مصب النهر. اختر الأجهزة الصحيحة وأدر الأنابيب لإيصال الماء النظيف إلى الكوب.',
+        fr: 'Douze sources d’eau, du ruisseau clair à l’eau d’embouchure. Choisis les bons appareils, puis tourne les tuyaux jusqu’au verre.',
+        pt: 'Doze fontes de água, do riacho límpido à água da foz. Escolha os aparelhos certos e gire os canos até o copo.',
+        ru: 'Двенадцать источников воды — от чистого ручья до воды у устья реки. Выберите приборы и поворачивайте трубы к стакану.',
+        ja: '澄んだ沢から河口の水まで12の水源。正しい装置を選んで、パイプを回してコップへきれいな水を届けよう。',
+        ko: '맑은 시냇물부터 강 어귀 물까지 열두 수원. 올바른 장비를 고르고 파이프를 돌려 컵까지 깨끗한 물을 보내세요.',
+        it: 'Dodici fonti d’acqua, dal ruscello limpido all’acqua alla foce. Scegli gli apparecchi giusti e gira i tubi fino al bicchiere.',
+    },
+};
+
+export default article;
