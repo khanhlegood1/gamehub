@@ -15,6 +15,10 @@ Chủ dự án, 01/01/2027: "Làm Game về uống nước sạch đưa lên k�
 2. Xoay ống đưa nước qua các máy tới cốc. Nước trong dần sau mỗi máy.
 3. 12 chặng, mỗi chặng xong hiện một điều về nước an toàn. Điểm cao hơn là tốt hơn.
 
+## Bài hướng dẫn
+
+Bài Viết từ Chip `/news/clean-water-guide` (02/01/2027): cách chơi viết từ lượt chơi thật chặng 1 bằng Playwright (chọn sai một máy, xoay ống tới khi thắng, 1.050 điểm), kèm ba ảnh game thật và ảnh chia sẻ. Bài giữ nguyên câu an toàn của trang đầu game và ghi rõ game đơn giản hoá, không phải hướng dẫn làm nước uống tại nhà.
+
 ## Nguồn cho các điều ghi trong game
 
 Game đơn giản hoá, không phải hướng dẫn xử lý nước; trang đầu nhắc hỏi người lớn hoặc trạm y tế.
