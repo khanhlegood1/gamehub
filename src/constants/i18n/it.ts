@@ -7120,6 +7120,8 @@ const it: Catalogue = {
         "Gioca un turno a {game} per il tuo primo obiettivo.",
     "ach.cardNext":
         "{n}/{total} · adesso: {name}",
+    "owngame.g9k-clean-water.title":
+        "L'acqua pulita di Chip",
 };
 
 export default it;

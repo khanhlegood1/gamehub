@@ -7120,6 +7120,8 @@ const ru: Catalogue = {
         "Один раунд в {game} — и первое достижение ближе.",
     "ach.cardNext":
         "{n}/{total} · дальше: {name}",
+    "owngame.g9k-clean-water.title":
+        "Чистая вода с Chip",
 };
 
 export default ru;
