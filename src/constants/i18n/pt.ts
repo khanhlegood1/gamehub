@@ -7122,6 +7122,8 @@ const pt: Catalogue = {
         "Jogue uma rodada de {game} para ganhar sua primeira conquista.",
     "ach.cardNext":
         "{n}/{total} · a seguir: {name}",
+    "owngame.g9k-clean-water.title":
+        "Água Limpa do Chip",
 };
 
 export default pt;

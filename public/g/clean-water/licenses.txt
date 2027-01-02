@@ -1,0 +1,3 @@
+Chip Lọc Nước Sạch (clean-water): rules, drawings and text are Game9K's own work, written for this game.
+chip.svg is a copy of Game9K's own mascot drawing (public/brand/chip-fox/chip-wave.svg).
+Fonts: SIL Open Font License 1.1, see ../chip-courier/fonts/licenses.txt.

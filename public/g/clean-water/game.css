@@ -1,0 +1,24 @@
+/* Chip Lọc Nước Sạch. Xanh nước, thẻ trắng, nút chính vàng. */
+:root { --deep: #0b3256; --paper: #f4fbff; --card: #fff; --blue: #0b74c4; --gold: #ffc52e; --coral: #b8322b; --green: #1f7a45; --soft: #466785; --line: rgba(11, 50, 86, .16); --pale: #ddf0fb; --accent: #ffc52e; }
+body { background: linear-gradient(180deg, #1287cf, #0b4d84 60%, #08355f); user-select: none; -webkit-user-select: none; }
+#play { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); max-width: 1100px; margin: auto; color: #fff; }
+.bank { min-width: 170px; background: #fff; color: var(--deep); } .bank span { color: var(--soft); white-space: normal; }
+.problems { margin: 0; text-align: center; font-size: 15px; line-height: 1.3; color: #ffeeb8; text-wrap: balance; }
+.area { position: relative; flex: 1; min-height: 0; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+#scene:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 12px; }
+.tray { display: flex; justify-content: center; gap: 6px; width: 100%; max-width: 620px; margin: 0 auto; }
+.card { flex: 1 1 0; min-width: 0; min-height: 84px; padding: 5px 2px; border-radius: 16px; background: #fff; color: var(--deep); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 14px; line-height: 1.15; box-shadow: 0 4px 0 #08355f; overflow-wrap: anywhere; }
+.card canvas { width: 40px; height: 40px; }
+.card:active { transform: translateY(2px); box-shadow: 0 2px 0 #08355f; }
+.card.used { background: #cdf1dc; } .card.used::after { content: '✓ ' attr(data-n); font-weight: 800; color: var(--green); line-height: 1; }
+.card.no { animation: nope .4s; background: #ffe0dc; } @keyframes nope { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.tip { margin: 0; min-height: 38px; font-size: 15px; line-height: 1.3; text-align: center; text-wrap: balance; }
+.stages { display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)); gap: 8px; max-width: 360px; margin: 10px auto 0; } .stages button { min-height: 48px; border-radius: 14px; background: var(--pale); color: var(--deep); font: 800 19px/1 'Baloo 2', Jakarta, sans-serif; } .stages button.done { background: #cdf1dc; } .stages button.next { box-shadow: 0 0 0 3px var(--gold); } .stages button:disabled { opacity: .4; }
+.pic { display: block; width: 100%; height: 140px; margin: -2px 0 4px; }
+.mate { display: block; width: 84px; height: 84px; margin: 0 auto 2px; }
+.veil.home { background: rgba(8, 53, 95, .4); }
+@media (max-height: 700px) { .pic { height: 92px; } .card { min-height: 72px; } .card canvas { width: 30px; height: 30px; } }
+@media (max-height: 600px) { .pic, .mate { display: none; } }
+@media (max-height: 460px) { #play { gap: 2px; padding-top: 4px; padding-bottom: 4px; } .tip { min-height: 18px; font-size: 14px; } .card { min-height: 46px; flex-direction: row; justify-content: center; } .card canvas { width: 24px; height: 24px; } .round, .top .fx-sound { width: 44px; height: 44px; } .bank b { font-size: 18px; } .stages { grid-template-columns: repeat(6, minmax(44px, 1fr)); max-width: 420px; } }
+@media (min-width: 900px) and (min-height: 620px) { .problems { font-size: 20px; } .tip { font-size: 18px; } .card { font-size: 16px; min-height: 100px; } .card canvas { width: 52px; height: 52px; } .pic { height: 190px; } }

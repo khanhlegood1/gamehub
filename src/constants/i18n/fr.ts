@@ -7122,6 +7122,8 @@ const fr: Catalogue = {
         "Une manche de {game} pour obtenir le premier succès.",
     "ach.cardNext":
         "{n}/{total} · ensuite : {name}",
+    "owngame.g9k-clean-water.title":
+        "L'eau propre de Chip",
 };
 
 export default fr;

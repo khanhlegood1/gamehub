@@ -7122,6 +7122,8 @@ const ja: Catalogue = {
         "{game}を1回遊んで、最初の実績を手に入れよう。",
     "ach.cardNext":
         "{n}/{total} · 次は：{name}",
+    "owngame.g9k-clean-water.title":
+        "Chipのきれいな水",
 };
 
 export default ja;

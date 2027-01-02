@@ -365,6 +365,12 @@
         "fps": 52,
         "slow": 2
     },
+    "g9k-clean-water": {
+        "kb": 100,
+        "webgl": false,
+        "fps": 58,
+        "slow": 0
+    },
     "g9k-chip-drill": {
         "kb": 108,
         "webgl": false,

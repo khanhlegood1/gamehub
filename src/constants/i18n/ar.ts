@@ -7122,6 +7122,8 @@ const ar: Catalogue = {
         "العب جولة من {game} لتحقق أول إنجاز لك.",
     "ach.cardNext":
         "{n}/{total} · التالي: {name}",
+    "owngame.g9k-clean-water.title":
+        "ماء Chip النظيف",
 };
 
 export default ar;
