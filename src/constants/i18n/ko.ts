@@ -7080,6 +7080,8 @@ const ko: Catalogue = {
         "과학 짝 맞추기",
     "owngame.g9k-glass-story.title":
         "신비로운 스테인드글라스 9장",
+    "owngame.g9k-share-bread.title":
+        "보리떡 다섯 개와 물고기 두 마리",
     "ach.title":
         "업적",
     "ach.count":

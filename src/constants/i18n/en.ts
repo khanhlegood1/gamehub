@@ -7080,6 +7080,8 @@ const en: Catalogue = {
         "Science Match",
     "owngame.g9k-glass-story.title":
         "9 Wondrous Glass Windows",
+    "owngame.g9k-share-bread.title":
+        "Five Loaves and Two Fish",
     "ach.title":
         "Achievements",
     "ach.count":

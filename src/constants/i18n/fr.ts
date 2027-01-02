@@ -7080,6 +7080,8 @@ const fr: Catalogue = {
         "Paires Scientifiques",
     "owngame.g9k-glass-story.title":
         "9 Vitraux Merveilleux",
+    "owngame.g9k-share-bread.title":
+        "Cinq Pains et Deux Poissons",
     "ach.title":
         "Succès",
     "ach.count":

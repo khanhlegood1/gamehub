@@ -388,5 +388,11 @@
         "webgl": false,
         "fps": 60,
         "slow": 0
+    },
+    "g9k-share-bread": {
+        "kb": 24,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
     }
 }
