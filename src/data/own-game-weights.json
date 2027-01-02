@@ -376,5 +376,11 @@
         "webgl": false,
         "fps": 59,
         "slow": 0
+    },
+    "g9k-glass-story": {
+        "kb": 29,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
     }
 }

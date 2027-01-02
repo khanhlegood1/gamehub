@@ -7078,6 +7078,8 @@ const it: Catalogue = {
         "Chip trivella",
     "owngame.g9k-science-match.title":
         "Coppie della Scienza",
+    "owngame.g9k-glass-story.title":
+        "9 Vetrate Meravigliose",
     "ach.title":
         "Obiettivi",
     "ach.count":

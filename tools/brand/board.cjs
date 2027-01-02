@@ -25,7 +25,7 @@ const seasons = [
   ['christmas', 'Mùa Giáng Sinh', 'Sao có quầng sáng, vài bông tuyết'],
   ['tet', 'Tết', 'Sao thành bông mai vàng'],
   ['forty', '40 ngày tử tế', 'Quỹ đạo thành 40 chấm'],
-  ['renewal', 'Mùa Hồi Sinh', 'Chồi non trên hành tinh'],
+  ['renewal', 'Mùa Phục Sinh', 'Chồi non trên hành tinh'],
   ['connect', 'Mùa Kết Nối', 'Nhiều sao nhỏ nối nhau'],
 ];
 const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8">

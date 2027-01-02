@@ -7078,6 +7078,8 @@ const es: Catalogue = {
         "Chip perforador",
     "owngame.g9k-science-match.title":
         "Parejas de Ciencia",
+    "owngame.g9k-glass-story.title":
+        "9 Vitrales Maravillosos",
     "ach.title":
         "Logros",
     "ach.count":
