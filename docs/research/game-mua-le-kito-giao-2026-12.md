@@ -250,14 +250,14 @@ Không tìm thấy game mã mở về mùa lễ nào đủ đẹp để lên k�
 | --- | --- | --- |
 | Mùa Giáng Sinh 2026 (18–31/12), Đêm Giáng Sinh (23/12–10/01) | Đang chạy, đã có Xe ủi tuyết, Đấu pháo tuyết, Mê cung Giáng Sinh | Không chen game mới |
 | Tết 2027 (30/01–12/02) | Đã có lịch và hội làm game riêng | Không đổi. Nếu Rung Chuông kịp thì thêm bài Tết |
-| 40 ngày tử tế (10/02–27/03), Mùa Hồi Sinh (28/03) | Chưa thấy game riêng trong `seasonal.ts` | Hợp để ra mắt Rung Chuông với bài mùa xuân |
+| 40 ngày tử tế (10/02–27/03), Mùa Phục Sinh (28/03) | Chưa thấy game riêng trong `seasonal.ts` | Hợp để ra mắt Rung Chuông với bài mùa xuân |
 | Giáng Sinh 2027 | Chưa có kế hoạch | Rung Chuông bản đêm đông; Thắp Đèn nếu đã duyệt |
 
 Game mới vẫn phải qua cổng 2–5. Sau 21 ngày, không đạt thì gỡ.
 
 ## 9. Chủ dự án cần quyết
 
-1. **Làm game nào trước?** Khuyến nghị: chỉ **Chip Rung Chuông Đêm Đông**, ra mắt dịp Mùa Hồi Sinh, rồi xem số liệu mới làm tiếp.
+1. **Làm game nào trước?** Khuyến nghị: chỉ **Chip Rung Chuông Đêm Đông**, ra mắt dịp Mùa Phục Sinh, rồi xem số liệu mới làm tiếp.
 2. **Có mở nhóm B không?** Khuyến nghị: **chưa**, giữ nguyên A6 và dòng 14 cho tới khi luật sư trả lời ba câu hỏi ở mục 6.2.
 3. **Có duyệt danh sách từ ở tài liệu 64 không?** Cần có trước khi làm Ghép tiếng cùng Chip.
 4. **Chip Thắp Đèn: tự làm hay mời studio?** Khuyến nghị: mời studio trước.

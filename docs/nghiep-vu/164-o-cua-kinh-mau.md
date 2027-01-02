@@ -1,6 +1,6 @@
 # 164 · 9 Ô Kính Nhiệm Màu: game ghép kính kể chuyện từ Bê-lem đến mộ trống
 
-**Trạng thái (2/1/2027): đã làm xong bản đầu, chờ chủ dự án xác nhận hai điểm ở mục 6 trước khi lên trang.**
+**Trạng thái (2/1/2027): đã làm xong bản đầu. Chủ dự án quyết đưa lên trang ngày 2/1/2027; lời kể chờ Tiến sĩ kiểm định (mục 6).**
 
 Chủ dự án duyệt 2/1/2027: tên game **"9 ô Kính Nhiệm Màu"** (trên trang viết "9 Ô Kính Nhiệm Màu" cho cùng kiểu với các game khác), thuộc sự kiện mùa Phục Sinh, ở trang chủ nằm trong nhóm giải đố, phong cách hình như bản phác.
 
@@ -10,7 +10,7 @@ Người soạn mới đọc được tiêu đề video, chưa xem nội dung. G
 
 ## 1. Cổng 1: vì sao làm game này
 
-Lý do thật: chủ dự án quyết định làm, như một game nổi bật theo mùa cho **Mùa Hồi Sinh (28/3/2027)**. Đây là loại ngoại lệ mà skill `game9k-own-game-quality` cho phép, không phải vì số liệu.
+Lý do thật: chủ dự án quyết định làm, như một game nổi bật theo mùa cho **Mùa Phục Sinh (28/3/2027)**. Đây là loại ngoại lệ mà skill `game9k-own-game-quality` cho phép, không phải vì số liệu.
 
 Số liệu hiện có không đủ để nói người chơi muốn game này:
 
@@ -67,10 +67,10 @@ Lời kể (`public/g/glass-story/text.js`, tiếng Việt và tiếng Anh): ph�
 - Chromium giả lập 390×844, 360×640 và 900×600: ghép trọn chín ô bằng cả kéo thả lẫn chạm, thả sai không được nhận, không lỗi, không cuộn. Đo: 29 kB, 60 khung hình/giây.
 - **Chưa thử:** iPhone và Android thật, Safari; chưa so cạnh game ghép hình đứng đầu Poki/CrazyGames (cổng 2).
 - Tên game 12 ngôn ngữ do AI dịch, chưa có người bản ngữ đọc. Trong game chỉ có tiếng Việt và tiếng Anh.
-- Sự kiện mùa Phục Sinh (tên hiển thị theo file 01: "Mùa Hồi Sinh", 28/3/2027) chưa có trong mã; khi làm trang sự kiện đó thì gắn game này vào.
+- Sự kiện Mùa Phục Sinh (28/3/2027; chủ dự án đổi tên từ "Mùa Hồi Sinh" ngày 2/1/2027) chưa có trong mã; khi làm trang sự kiện đó thì gắn game này vào.
 
-## 6. Còn chờ chủ dự án
+## 6. Còn mở
 
-1. **Ai đọc kiểm lời kể.** Chín đoạn do AI soạn; cần một linh mục hoặc giáo lý viên đọc trước khi lên trang.
-2. **Ý kiến luật sư** về luật tín ngưỡng, tôn giáo (Nghị định 95/2023/NĐ-CP; báo chí cho biết Luật Tín ngưỡng, tôn giáo sửa đổi có quy định về hoạt động tôn giáo trên không gian mạng). Người soạn không phải luật sư và chưa đọc văn bản luật. Luật A6 ghi: chưa đưa game lên trang trước khi chủ dự án xác nhận điểm này.
-3. Tên hiển thị của sự kiện: file 01 đang ghi "Mùa Hồi Sinh"; chủ dự án gọi là "mùa Phục Sinh". Chưa đổi file 01.
+1. **Kiểm định lời kể.** Chín đoạn do AI soạn. Chủ dự án, 2/1/2027: Tiến sĩ sẽ kiểm định sau. Tới lúc đó lời kể trên trang là bản chưa kiểm.
+2. **Luật tín ngưỡng, tôn giáo.** Chưa có ý kiến luật sư (Nghị định 95/2023/NĐ-CP; báo chí cho biết Luật Tín ngưỡng, tôn giáo sửa đổi có quy định về hoạt động tôn giáo trên không gian mạng). Người soạn không phải luật sư và chưa đọc văn bản luật. Chủ dự án quyết đưa game lên trang ngày 2/1/2027.
+3. Trang sự kiện Mùa Phục Sinh chưa có; game chưa gắn vào sự kiện nào.

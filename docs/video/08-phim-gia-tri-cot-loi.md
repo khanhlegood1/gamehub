@@ -14,7 +14,7 @@
 
 **Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Thế giới thật đẹp và thật rộng: bầu trời, Trái Đất, sự sống. Muốn hiểu nó thì phải học. Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Game9K là cổng game gom thật nhiều game hay, cả game giải trí lẫn game học tập. Mọi người chơi cùng nhau, với bạn bè và gia đình.
 
-Các mốc trong năm của Game9K bám **ngày có thật**: Mùa Giáng Sinh, Đêm Giáng Sinh, Theo ngôi sao (03/01), Tết, 40 ngày tử tế, Mùa Hồi Sinh, Mùa Kết Nối, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh). Trên phim **không dùng chữ "Lễ …"**.
+Các mốc trong năm của Game9K bám **ngày có thật**: Mùa Giáng Sinh, Đêm Giáng Sinh, Theo ngôi sao (03/01), Tết, 40 ngày tử tế, Mùa Phục Sinh, Mùa Kết Nối, cùng các hiện tượng thiên văn thật (Đông chí, nhật thực, giao hội hành tinh). Trên phim **không dùng chữ "Lễ …"**.
 
 Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein trực tuyến đã dựng được mô hình giúp các nhà khoa học giải cấu trúc một enzyme của virus. Các nhà khoa học đã bế tắc với bài toán này hơn 10 năm, còn game thủ làm được trong một cuộc thi khoảng 3 tuần. Kết quả được đăng trên tạp chí *Nature Structural & Molecular Biology*.
 

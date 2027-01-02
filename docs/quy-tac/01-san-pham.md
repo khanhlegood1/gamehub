@@ -20,7 +20,7 @@
   | 03/01 | **Theo ngôi sao** |
   | 06/02/2027 | **Tết** |
   | 10/02 → 27/03 | **40 ngày tử tế** |
-  | 28/03 | **Mùa Hồi Sinh** |
+  | 28/03 | **Mùa Phục Sinh** (chủ dự án đổi 2/1/2027; trước đó là "Mùa Hồi Sinh") |
   | 16/05 | **Mùa Kết Nối** |
 - **Làm theo, không chỉ nói.** Thông điệp lấy đại ý Lời Chúa, viết bằng lời thường. **Không trích nguyên văn câu Kinh Thánh, không ghi chương câu** trong sự kiện, video, quảng cáo. Ý chủ dự án: làm theo ý Chúa thì tốt hơn là chỉ bằng môi bằng miệng. Vì vậy tiến độ sự kiện tính bằng **việc làm** (chơi cùng nhau, giúp bạn, mời người thân), không bằng đọc thuộc hay trả lời câu hỏi đức tin.
 - **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói "góp sức cho khoa học" khi người chơi chơi game khoa học công dân thật (Foldit, Eterna, Phylo…) hoặc khi có phòng thí nghiệm đối tác.

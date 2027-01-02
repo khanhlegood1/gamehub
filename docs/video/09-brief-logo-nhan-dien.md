@@ -52,7 +52,7 @@ Khung logo giữ nguyên, chỉ đổi ngôi sao:
 | Mùa Giáng Sinh | Sao sáng có quầng, vài bông tuyết |
 | Tết | Sao thành bông mai vàng |
 | 40 ngày tử tế | Quỹ đạo thành 40 chấm |
-| Mùa Hồi Sinh | Chồi non trên hành tinh |
+| Mùa Phục Sinh | Chồi non trên hành tinh |
 | Mùa Kết Nối | Nhiều sao nhỏ nối nhau |
 
 Không dùng biểu tượng tôn giáo (thánh giá, hào quang…), không dùng hình gợi cờ bạc (xu, đá quý, xúc xắc), không neon hay kiểu esport.
