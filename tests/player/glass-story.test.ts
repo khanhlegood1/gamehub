@@ -1,5 +1,5 @@
 /**
- * 9 Ô Kính Nhiệm Màu (docs/nghiep-vu/164-o-cua-kinh-mau.md): the one own game the owner allowed to tell this story
+ * 9 Ô Kính Nhiệm Màu (docs/nghiep-vu/165-o-cua-kinh-mau.md): the one own game the owner allowed to tell this story
  * (docs/quy-tac/02, A6, 2/1/2027). What stays of A6 is checked here: points come from setting glass only, the story
  * is told in plain words without chapter and verse, and nothing asks or rewards belief.
  */

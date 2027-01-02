@@ -7122,6 +7122,8 @@ const hi: Catalogue = {
         "पहली उपलब्धि पाने के लिए {game} का एक राउंड खेलें।",
     "ach.cardNext":
         "{n}/{total} · अगला: {name}",
+    "owngame.g9k-clean-water.title":
+        "Chip का साफ़ पानी",
 };
 
 export default hi;

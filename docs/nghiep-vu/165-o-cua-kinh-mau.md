@@ -1,4 +1,6 @@
-# 164 · 9 Ô Kính Nhiệm Màu: game ghép kính kể chuyện từ Bê-lem đến mộ trống
+# 165 · 9 Ô Kính Nhiệm Màu: game ghép kính kể chuyện từ Bê-lem đến mộ trống
+
+Tài liệu này mang số 164 tới ngày 2/1/2027; đổi thành 165 khi gộp nhánh cha, vì 164 ở đó là Chip Lọc Nước Sạch. Migration đã áp vẫn ghi số cũ trong chú thích.
 
 **Trạng thái (2/1/2027): đã làm xong bản đầu. Chủ dự án quyết đưa lên trang ngày 2/1/2027; lời kể chờ Tiến sĩ kiểm định (mục 6).**
 

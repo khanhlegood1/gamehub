@@ -7124,6 +7124,8 @@ const vi = {
         "Chơi một lượt {game} để lấy thành tựu đầu tiên.",
     "ach.cardNext":
         "{n}/{total} · thử tiếp: {name}",
+    "owngame.g9k-clean-water.title":
+        "Chip Lọc Nước Sạch",
 };
 
 export type TranslationKey = keyof typeof vi;

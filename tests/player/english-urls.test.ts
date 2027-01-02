@@ -57,6 +57,7 @@ const APPROVED = new Set(
     pin coast ground fine places gloss played today
     pea garden scene design plan models sprites
     breeder color lab hex gems
+    clean water
     tide
     how far
     robot workshop

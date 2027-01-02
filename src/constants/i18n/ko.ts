@@ -7122,6 +7122,8 @@ const ko: Catalogue = {
         "{game} 한 판으로 첫 업적을 얻어 보세요.",
     "ach.cardNext":
         "{n}/{total} · 다음: {name}",
+    "owngame.g9k-clean-water.title":
+        "Chip의 깨끗한 물",
 };
 
 export default ko;

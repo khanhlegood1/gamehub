@@ -707,6 +707,16 @@ export const ownGames: OwnGame[] = [
         added: '2026-12-27',
     },
     {
+        id: 'g9k-clean-water',
+        title: 'Chip Lọc Nước Sạch',
+        url: '/g/clean-water/index.html',
+        image: '/g/covers/clean-water.png',
+        description: 'Chọn đúng máy lắng, lọc cát, than hoạt tính, màng RO và khử trùng cho từng nguồn nước, rồi xoay ống đưa nước sạch tới cốc. Mười hai chặng, mỗi chặng một điều về nước uống an toàn. Đủ 12 ngôn ngữ.',
+        searchEn: 'Clean drinking water pipe puzzle, water filter science.',
+        category: 'puzzle',
+        added: '2027-01-02',
+    },
+    {
         id: 'g9k-chip-drill',
         title: 'Chip Khoan Lòng Đất',
         url: '/g/chip-drill/index.html',
@@ -809,5 +819,6 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
     'g9k-robot-workshop': ['MEMORY', 'CREATIVITY'],
     'g9k-hex-gems': ['LOGIC'],
+    'g9k-clean-water': ['LOGIC'],
     'g9k-chip-drill': ['LOGIC', 'MATH'],
 };
