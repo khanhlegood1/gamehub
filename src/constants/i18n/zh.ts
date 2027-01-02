@@ -7080,6 +7080,8 @@ const zh: Catalogue = {
         "科学配对",
     "owngame.g9k-glass-story.title":
         "9扇奇妙彩窗",
+    "owngame.g9k-share-bread.title":
+        "五饼二鱼",
     "ach.title":
         "成就",
     "ach.count":

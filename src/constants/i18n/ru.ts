@@ -7080,6 +7080,8 @@ const ru: Catalogue = {
         "Научные пары",
     "owngame.g9k-glass-story.title":
         "9 чудесных витражей",
+    "owngame.g9k-share-bread.title":
+        "Пять хлебов и две рыбы",
     "ach.title":
         "Достижения",
     "ach.count":

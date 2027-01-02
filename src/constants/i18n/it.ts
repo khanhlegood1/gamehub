@@ -7080,6 +7080,8 @@ const it: Catalogue = {
         "Coppie della Scienza",
     "owngame.g9k-glass-story.title":
         "9 Vetrate Meravigliose",
+    "owngame.g9k-share-bread.title":
+        "Cinque Pani e Due Pesci",
     "ach.title":
         "Obiettivi",
     "ach.count":

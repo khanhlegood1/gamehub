@@ -7082,6 +7082,8 @@ const vi = {
         "Ghép Cặp Khoa Học",
     "owngame.g9k-glass-story.title":
         "9 Ô Kính Nhiệm Màu",
+    "owngame.g9k-share-bread.title":
+        "Năm Chiếc Bánh Hai Con Cá",
     "ach.title":
         "Thành tựu",
     "ach.count":

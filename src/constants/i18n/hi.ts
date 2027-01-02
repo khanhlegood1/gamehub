@@ -7080,6 +7080,8 @@ const hi: Catalogue = {
         "विज्ञान जोड़ी मिलाओ",
     "owngame.g9k-glass-story.title":
         "9 अद्भुत रंगीन काँच की खिड़कियाँ",
+    "owngame.g9k-share-bread.title":
+        "पाँच रोटियाँ और दो मछलियाँ",
     "ach.title":
         "उपलब्धियाँ",
     "ach.count":
