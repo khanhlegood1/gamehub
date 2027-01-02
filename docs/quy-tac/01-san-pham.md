@@ -11,7 +11,7 @@
 **Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau.** Học tốt mà không khô khan, không bị ép thì học bằng cách chơi game. Cổng gom thật nhiều game giải trí và game học tập cho sứ mệnh này. Hình mẫu có thật: năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus mà họ bế tắc hơn 10 năm.
 
 - **Không có truyện hư cấu.** Bản đầu (vật thể ngoài vũ trụ "Khối Lạnh", hạn chót, ám chỉ phim) đã **bỏ**. Các mốc sự kiện bám ngày có thật trong năm (theo lịch Kitô giáo, Tết và thiên văn thật).
-- **Tên mốc người xem thấy** (chủ dự án duyệt 17/12/2026, vì luật quảng cáo và luật tín ngưỡng, tôn giáo quản chặt). Chỉ dùng tên ở cột phải; không dùng chữ "Lễ …", "Chúa", "Kinh Thánh" trên trang, thẻ chia sẻ, thông báo, quảng cáo.
+- **Tên mốc người xem thấy** (chủ dự án duyệt 17/12/2026, vì luật quảng cáo và luật tín ngưỡng, tôn giáo quản chặt). Chỉ dùng tên ở cột phải; không dùng chữ "Lễ …", "Chúa", "Kinh Thánh" trên trang, thẻ chia sẻ, thông báo, quảng cáo. Ngoại lệ duy nhất từ 2/1/2027: trong game kể chuyện ở luật A6 (file 02) và trên trang của chính game đó; thông báo, quảng cáo, thẻ chia sẻ và tên mốc sự kiện vẫn theo dòng này.
 
   | Ngày | Tên hiển thị |
   | --- | --- |
@@ -20,7 +20,7 @@
   | 03/01 | **Theo ngôi sao** |
   | 06/02/2027 | **Tết** |
   | 10/02 → 27/03 | **40 ngày tử tế** |
-  | 28/03 | **Mùa Hồi Sinh** |
+  | 28/03 | **Mùa Phục Sinh** (chủ dự án đổi 2/1/2027; trước đó là "Mùa Hồi Sinh") |
   | 16/05 | **Mùa Kết Nối** |
 - **Làm theo, không chỉ nói.** Thông điệp lấy đại ý Lời Chúa, viết bằng lời thường. **Không trích nguyên văn câu Kinh Thánh, không ghi chương câu** trong sự kiện, video, quảng cáo. Ý chủ dự án: làm theo ý Chúa thì tốt hơn là chỉ bằng môi bằng miệng. Vì vậy tiến độ sự kiện tính bằng **việc làm** (chơi cùng nhau, giúp bạn, mời người thân), không bằng đọc thuộc hay trả lời câu hỏi đức tin.
 - **Không nói quá:** game tự làm của Game9K là game học bằng mô hình đơn giản, chưa đóng góp cho nghiên cứu thật. Chỉ nói "góp sức cho khoa học" khi người chơi chơi game khoa học công dân thật (Foldit, Eterna, Phylo…) hoặc khi có phòng thí nghiệm đối tác.

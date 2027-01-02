@@ -7078,6 +7078,8 @@ const ko: Catalogue = {
         "Chip의 땅속 드릴",
     "owngame.g9k-science-match.title":
         "과학 짝 맞추기",
+    "owngame.g9k-glass-story.title":
+        "신비로운 스테인드글라스 9장",
     "ach.title":
         "업적",
     "ach.count":

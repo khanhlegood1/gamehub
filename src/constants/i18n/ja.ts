@@ -7078,6 +7078,8 @@ const ja: Catalogue = {
         "Chipの地底ドリル",
     "owngame.g9k-science-match.title":
         "科学ペア合わせ",
+    "owngame.g9k-glass-story.title":
+        "9枚のふしぎなステンドグラス",
     "ach.title":
         "実績",
     "ach.count":

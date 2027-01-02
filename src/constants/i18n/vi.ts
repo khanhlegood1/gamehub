@@ -7080,6 +7080,8 @@ const vi = {
         "Chip Khoan Lòng Đất",
     "owngame.g9k-science-match.title":
         "Ghép Cặp Khoa Học",
+    "owngame.g9k-glass-story.title":
+        "9 Ô Kính Nhiệm Màu",
     "ach.title":
         "Thành tựu",
     "ach.count":

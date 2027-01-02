@@ -378,7 +378,13 @@
         "slow": 9
     },
     "g9k-science-match": {
-        "kb": 11,
+        "kb": 18,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
+    "g9k-glass-story": {
+        "kb": 29,
         "webgl": false,
         "fps": 60,
         "slow": 0

@@ -7078,6 +7078,8 @@ const en: Catalogue = {
         "Chip's Deep Drill",
     "owngame.g9k-science-match.title":
         "Science Match",
+    "owngame.g9k-glass-story.title":
+        "9 Wondrous Glass Windows",
     "ach.title":
         "Achievements",
     "ach.count":

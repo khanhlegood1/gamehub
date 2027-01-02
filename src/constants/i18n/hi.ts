@@ -7078,6 +7078,8 @@ const hi: Catalogue = {
         "Chip की गहरी ड्रिल",
     "owngame.g9k-science-match.title":
         "विज्ञान जोड़ी मिलाओ",
+    "owngame.g9k-glass-story.title":
+        "9 अद्भुत रंगीन काँच की खिड़कियाँ",
     "ach.title":
         "उपलब्धियाँ",
     "ach.count":

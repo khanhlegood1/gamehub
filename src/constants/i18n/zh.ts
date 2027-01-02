@@ -7078,6 +7078,8 @@ const zh: Catalogue = {
         "Chip 地心钻探",
     "owngame.g9k-science-match.title":
         "科学配对",
+    "owngame.g9k-glass-story.title":
+        "9扇奇妙彩窗",
     "ach.title":
         "成就",
     "ach.count":

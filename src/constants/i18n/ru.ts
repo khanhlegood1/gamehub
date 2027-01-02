@@ -7078,6 +7078,8 @@ const ru: Catalogue = {
         "Бур Chip",
     "owngame.g9k-science-match.title":
         "Научные пары",
+    "owngame.g9k-glass-story.title":
+        "9 чудесных витражей",
     "ach.title":
         "Достижения",
     "ach.count":
