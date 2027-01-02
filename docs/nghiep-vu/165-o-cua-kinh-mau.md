@@ -10,6 +10,10 @@ Chủ dự án, 2/1/2027: gửi video "Tóm Tắt Toàn Bộ Cuộc Đời Chúa
 
 Người soạn mới đọc được tiêu đề video, chưa xem nội dung. Game không dùng lời, hình hay bố cục của video: câu chuyện lấy từ bốn sách Tin Mừng, lời và hình tự làm.
 
+## Bài hướng dẫn
+
+Bài Viết từ Chip `/news/glass-story-guide` (02/01/2027): cách chơi viết từ lượt chơi thật ô kính đầu bằng Playwright (kéo thả và chạm-đặt đều được, ghép xong 1.986 điểm trong 7 giây), kèm ba ảnh game thật (đang ghép, ghép xong hiện đoạn kể, trang đầu chín ô) và ảnh chia sẻ. Phần chữ chia sẻ của bài tránh gọi tên nhân vật và địa danh của câu chuyện theo luật A6, chỉ gọi tên trong thân bài của chính game; bài ghi rõ lời kể chờ người am hiểu kiểm định và Chip không xuất hiện trong game.
+
 ## 1. Cổng 1: vì sao làm game này
 
 Lý do thật: chủ dự án quyết định làm, như một game nổi bật theo mùa cho **Mùa Phục Sinh (28/3/2027)**. Đây là loại ngoại lệ mà skill `game9k-own-game-quality` cho phép, không phải vì số liệu.
