@@ -7080,6 +7080,8 @@ const ar: Catalogue = {
         "مطابقة العلوم",
     "owngame.g9k-glass-story.title":
         "9 نوافذ زجاجية عجيبة",
+    "owngame.g9k-share-bread.title":
+        "خمسة أرغفة وسمكتان",
     "ach.title":
         "الإنجازات",
     "ach.count":

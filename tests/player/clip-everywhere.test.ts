@@ -12,7 +12,7 @@ const read = (f: string) => readFileSync(join(process.cwd(), f), 'utf8');
  * nothing for MediaRecorder to capture. When one of them learns to paint on a canvas, move
  * it out of this list — the game's page then asks for its clip.js tag.
  */
-const DOM_ONLY = new Set(['g9k-science-match', 'g9k-glass-story', 
+const DOM_ONLY = new Set(['g9k-science-match', 'g9k-glass-story', 'g9k-share-bread', 
     'g9k-lat-the', // memory-match.html
     'g9k-tinh-nham', // mental-math.html
     'g9k-2048', // merge-2048.html

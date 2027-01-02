@@ -746,6 +746,16 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
         added: '2027-01-02',
     },
+    {
+        id: 'g9k-share-bread',
+        title: 'Năm Chiếc Bánh Hai Con Cá',
+        url: '/g/share-bread/index.html',
+        image: '/g/covers/share-bread.png',
+        description: 'Giúp chia năm chiếc bánh và hai con cá cho đám đông ngồi trên đồi cỏ, theo chuyện sách Tin Mừng kể về Đức Giêsu. Chạm giỏ bánh hoặc giỏ cá rồi chạm nhóm đang chờ; mười đợt chia, rồi thu mười hai giỏ còn thừa. Ai cũng chơi được.',
+        searchEn: 'Sharing bread and fish serving game.',
+        category: 'arcade',
+        added: '2027-01-02',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -803,6 +813,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-science-match': ['MEMORY', 'LOGIC'],
     'g9k-glass-story': ['LOGIC', 'CREATIVITY'],
+    'g9k-share-bread': ['REFLEX', 'LOGIC'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],

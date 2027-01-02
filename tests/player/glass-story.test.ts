@@ -1,5 +1,5 @@
 /**
- * 9 Ô Kính Nhiệm Màu (docs/nghiep-vu/165-o-cua-kinh-mau.md): the one own game the owner allowed to tell this story
+ * 9 Ô Kính Nhiệm Màu (docs/nghiep-vu/165-o-cua-kinh-mau.md): one of the two own games the owner allowed to tell this story
  * (docs/quy-tac/02, A6, 2/1/2027). What stays of A6 is checked here: points come from setting glass only, the story
  * is told in plain words without chapter and verse, and nothing asks or rewards belief.
  */
@@ -73,5 +73,5 @@ test('the page: the SDK first, nothing from outside, Vietnamese title, on the pu
     // The address carries no word of a religion (skill game9k-english-urls, rule 5).
     assert.doesNotMatch(`${game?.url} ${game?.image} ${game?.id}`, /jesus|christ|bible|gospel|church|easter|holy|god/i);
     // The rule that allows this one game names it, and keeps the rest of A6.
-    assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /Ngoại lệ \(chủ dự án 2\/1\/2027\):\*\* được làm \*\*một\*\* game tự làm/);
+    assert.match(read('docs/quy-tac/02-noi-dung-an-toan.md'), /Ngoại lệ \(chủ dự án 2\/1\/2027\):\*\* được làm \*\*hai\*\* game tự làm[^|]*9 Ô Kính Nhiệm Màu/);
 });

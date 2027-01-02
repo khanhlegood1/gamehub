@@ -7080,6 +7080,8 @@ const ja: Catalogue = {
         "科学ペア合わせ",
     "owngame.g9k-glass-story.title":
         "9枚のふしぎなステンドグラス",
+    "owngame.g9k-share-bread.title":
+        "五つのパンと二匹の魚",
     "ach.title":
         "実績",
     "ach.count":
